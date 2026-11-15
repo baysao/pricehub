@@ -16,21 +16,21 @@ See: .paul/PROJECT.md (updated 2026-11-15)
 ## Current Position
 
 Milestone: v0.1 MVP Sandbox (v0.1.0)
-Phase: 1 of 7 (Contract annex & repo scaffold) — Applying
-Plan: 01-01 drafted; Tasks 1-2 applied; owner review checkpoint pending
-Status: APPLY in progress, blocked at checkpoint:human-verify (annex freeze)
-Last activity: 2026-11-15T23:58 — D-009 override recorded; 01-01 planned + drafted (CONTRACT.md 16 sections); owner gate next
+Phase: 1 of 7 (Contract annex & repo scaffold) — plan 1 of 2 unified
+Plan: 01-01 unified (CONTRACT.md frozen at owner review gate); next plan 01-02
+Status: Loop closed; ready to plan 01-02
+Last activity: 2026-11-16T00:10 — Unified 01-01: CONTRACT.md frozen (16 sections, R2 tables, WS reserved), reflect/rsi done
 
 Progress:
-- Milestone: [█░░░░░░░░░] 9% (2 of 22 plans unified)
-- Phase 1: [██░░░░░░░░] 20% (draft complete; freeze + scaffold remain)
+- Milestone: [█░░░░░░░░░] 14% (3 of 22 plans unified)
+- Phase 1: [█████░░░░░] 50% (1 of 2 plans)
 
 ## Loop Position
 
 Current loop state:
 ```
 PLAN ──▶ APPLY ──▶ UNIFY
-  ✓        ○        ○     [01-01 at owner review gate; Phase 0 exit still gated on operator evidence]
+  ✓        ✓        ✓     [01-01 closed; next: /paul:plan 01-02]
 ```
 
 ## Accumulated Context
@@ -79,11 +79,11 @@ None yet (first plan not created).
 
 ## Session Continuity
 
-Last session: 2026-11-15T23:58
-Stopped at: 01-01 owner review checkpoint pending (CONTRACT.md draft complete)
-Next action: Owner reviews CONTRACT.md (pick-one clauses + transition tables), then freeze; Task 3 checkpoint. Phase 0 exit still awaits operator evidence.
-Resume file: .paul/phases/01-contract-annex-scaffold/01-01-PLAN.md
-DUE NOW (2026-11-15): DEBT-001 operator assets before any deploy; Phase 0 exit = 9/9 ops/phase0 gates + DEBT-001. Annex freeze needs the owner review gate (Task 3).
+Last session: 2026-11-16T00:10
+Stopped at: Plan 01-01 unified; CONTRACT.md frozen v0.1.0
+Next action: Run /paul:plan 01-02 (compose files + CI pipeline, green from first commit); Phase 0 exit still awaits operator evidence (9/9 gates + DEBT-001)
+Resume file: .paul/phases/01-contract-annex-scaffold/01-01-SUMMARY.md
+DUE NOW (2026-11-16): DEBT-001 operator assets before any deploy; Phase 0 exit = 9/9 ops/phase0 gates + DEBT-001.
 Resume context: Design doc `.paul/design/specs/pricehub.md` is the build brief; review debt R1–R7 mapped into ROADMAP phase scopes
 
 ---

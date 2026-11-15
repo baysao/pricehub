@@ -1,6 +1,6 @@
 # CONTRACT.md: the pricehub contract annex
 
-**Status:** `draft: owner review pending`
+**Status:** `frozen: reviewed 2026-11-16 by operator (owner); v0.1.0 is the implemented contract`
 **Version:** 0.1.0 (annex versioning: every change to a normative section bumps the version and records the change in the changelog at the end; endpoints declare the annex version they implement)
 **Rule:** this annex is the source. Every customer-facing endpoint implements it; no endpoint ships without it. Conflicts between this annex and code are annex bugs or code bugs, never silent divergence.
 

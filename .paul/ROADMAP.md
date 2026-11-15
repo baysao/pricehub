@@ -60,7 +60,7 @@ Phases: 0 of 7 complete
 - `.gitignore`, `docker-compose.yml` (dev incl. collector-sim), `docker-compose.prod.yml`, CI workflow with storage-policy + idempotency suites wired
 
 **Plans:**
-- [ ] 01-01: CONTRACT.md annex (with owner review gate)
+- [x] 01-01: CONTRACT.md annex (with owner review gate)
 - [ ] 01-02: Compose files + CI pipeline (green from first commit — gates scoped to existing packages)
 
 ### Phase 2: Auth, tenancy & API keys

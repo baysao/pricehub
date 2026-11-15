@@ -18,10 +18,10 @@ phases = 7
 number = 1
 name = "Contract annex & repo scaffold"
 status = "in_progress"
-plans_completed = 0
+plans_completed = 1
 
 [loop]
-position = "APPLY"
+position = "IDLE"
 plan = "01-01"
 plan_path = "phases/01-contract-annex-scaffold/01-01-PLAN.md"
 
@@ -29,6 +29,6 @@ plan_path = "phases/01-contract-annex-scaffold/01-01-PLAN.md"
 groom = true
 
 [stats]
-total_plans = 2
+total_plans = 3
 total_phases = 0
-last_activity = "2026-11-15T23:58:00+07:00"
+last_activity = "2026-11-16T00:10:00+07:00"
