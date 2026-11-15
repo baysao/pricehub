@@ -15,15 +15,15 @@ status = "not_started"
 phases = 7
 
 [phase]
-number = 0
-name = "Gates & demand landing"
+number = 1
+name = "Contract annex & repo scaffold"
 status = "in_progress"
-plans_completed = 2
+plans_completed = 0
 
 [loop]
-position = "IDLE"
-plan = "00-02"
-plan_path = "phases/00-gates-demand-landing/00-02-PLAN.md"
+position = "APPLY"
+plan = "01-01"
+plan_path = "phases/01-contract-annex-scaffold/01-01-PLAN.md"
 
 [satellite]
 groom = true
@@ -31,4 +31,4 @@ groom = true
 [stats]
 total_plans = 2
 total_phases = 0
-last_activity = "2026-11-15T22:57:37+07:00"
+last_activity = "2026-11-15T23:58:00+07:00"

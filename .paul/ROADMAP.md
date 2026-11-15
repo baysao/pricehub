@@ -25,7 +25,7 @@ Phases: 0 of 7 complete
 | Phase | Name | Plans | Status | Completed |
 |-------|------|-------|--------|-----------|
 | 0 | Gates & demand landing (operator + landing page) | 2 | Plans done; phase exit gated on ops/phase0 (0/9) + DEBT-001/005 | - |
-| 1 | Contract annex & repo scaffold | 2 | Not started | - |
+| 1 | Contract annex & repo scaffold | 2 | In progress (01-01 at owner review) | - |
 | 2 | Auth, tenancy & API keys | 3 | Not started | - |
 | 3 | Billing (SePay/VietQR) | 4 | Not started | - |
 | 4 | Data plane (collector, ingest, cache, REST+SSE) | 4 | Not started | - |
