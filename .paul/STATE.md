@@ -18,8 +18,8 @@ See: .paul/PROJECT.md (updated 2026-11-15)
 Milestone: v0.1 MVP Sandbox (v0.1.0)
 Phase: 0 of 7 (Gates & demand landing) — plans 2 of 2 unified; phase exit gated on operator artifacts
 Plan: 00-02 unified; phase plan list complete
-Status: Loop closed; Phase 0 exit awaits ops/phase0 gates (0/9 verified by design), DEBT-001, DEBT-005
-Last activity: 2026-11-15T22:57 — Unified 00-02; phase-scope reflect panel + design-gate suite run; R-6/R-7, L-004/L-005, D-008, DEBT-005 filed
+Status: Loop closed; Phase 0 exit awaits ops/phase0 gates (0/9 verified by design), DEBT-001, DEBT-006
+Last activity: 2026-11-15T23:10 — Security review run (DEBT-005 discharged): SEC-001 fixed (CSP), SEC-003 fixed, SEC-002 → DEBT-006 (blocking phase-00-exit); R-8 encoded; 10 skill edits applied
 
 Progress:
 - Milestone: [█░░░░░░░░░] 9% (2 of 22 plans)
@@ -81,7 +81,7 @@ Last session: 2026-11-15T22:57
 Stopped at: Plan 00-02 unified; Phase 0 plan list complete (both loops closed)
 Next action: Plan Phase 1 (/paul:plan 01-01, contract annex) or operator work (fill ops/phase0 gates, DEBT-001 assets, DEBT-005 security review)
 Resume file: .paul/phases/00-gates-demand-landing/00-02-SUMMARY.md
-DUE NOW (2026-11-15): DEBT-001 operator assets before any deploy; DEBT-005 security review before Phase 0 exit; DEBT-002 experiment fires on the next design build.
+DUE NOW (2026-11-15): DEBT-001 operator assets before any deploy; DEBT-006 real Terms/Privacy/Status links before Phase 0 exit (blocking); DEBT-002 experiment fires on the next design build.
 Resume context: Design doc `.paul/design/specs/pricehub.md` is the build brief; review debt R1–R7 mapped into ROADMAP phase scopes
 
 ---

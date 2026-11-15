@@ -11,6 +11,7 @@ Skill mappings enforced by the PAUL loop. `Priority: required` rows are checked 
 
 - **R-6 — Standing user directives that change loop behavior are encoded at close-out.** An always/never directive ("auto approve, do not ask", "solve human checkpoints with browser evidence") becomes an `R-N` row here; a one-off judgment call becomes a `D-NN` row in `DECISIONS.md`. Rationale: a directive left in session memory re-arms the checkpoint the user already resolved.
 - **R-7 — Every verification or skill run recorded as "deferred to \<event\>" becomes a command-checked `[[debt]]` row at write time.** Rationale: an obligation living in a SUMMARY table decays exactly when it matures; the row is what the gates machine-check.
+- **R-8 — Standing directive (2026-11-15): "auto next, auto approve, do not ask."** Proceed through the loop without pausing for AskUserQuestion; agent-ownable decisions resolve by recorded ruling (D-NN) plus machine or browser evidence. Two hard limits the directive does not override: (1) human-only inputs (bank details, demand evidence, operator rulings on real money) stay debt rows, never fabricated; (2) framework gates that machine-check evidence (Gate 0 demand artifact, phase dependencies, `ops/phase0/check.py`) discharge only through their checks — approval cannot substitute for evidence. Rationale: the user delegated pace, not the kill-switches.
 
 ## Project Skill Map
 

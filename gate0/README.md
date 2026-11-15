@@ -42,3 +42,5 @@ Spec G6: ≥ 5 presales in real VND or ≥ 10 named commitments. The instrument 
 ## Deploy
 
 Static hosting, any host, no build step. Upload the `gate0/` folder; the page is self-contained apart from the Google Fonts CDN link. The instrument works identically from `file://` for testing.
+
+Host-side security headers the page cannot set itself (set them at the host, e.g. Caddy): enforce HTTPS with HSTS, and send `X-Frame-Options: DENY` (or a CSP `frame-ancestors 'none'` header; the meta CSP on the page cannot carry frame-ancestors). The page ships with a meta CSP locking scripts to inline-only and network access off; the host headers add transport and framing protection on top.

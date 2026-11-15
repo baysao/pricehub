@@ -57,3 +57,14 @@ origin = "00-02 unify (reflect panel, D-008)"
 owner = "agent"
 trigger = "phase:00"
 check = { type = "file_exists", path = ".paul/phases/00-gates-demand-landing/SECURITY-REVIEW.md" }
+status = "done"
+note = "Discharged 2026-11-15: guidance-mode review run per D-008, record at .paul/phases/00-gates-demand-landing/SECURITY-REVIEW.md; SEC-001 fixed (CSP), SEC-002 carried as DEBT-006 (blocking), SEC-003 fixed (README deploy note)"
+
+[[debt]]
+id = "DEBT-006"
+title = "SEC-002: real Terms/Privacy/Status destinations for the three dead footer links before the presale page takes real money (remove the links or point them at real pages)"
+kind = "decision"
+origin = "security review (SEC-002)"
+owner = "owner"
+blocking = "phase-00-exit"
+check = { type = "command", run = "bash -c \"! grep -q '<li><a href=\"#\"' gate0/index.html\"", expect = "exit 0" }
