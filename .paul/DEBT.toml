@@ -34,6 +34,8 @@ kind = "artifact"
 origin = "00-01 unify"
 owner = "owner"
 trigger = "event:first-commit"
+status = "done"
+note = "Discharged 2026-11-15: commit 6a7a74e (feat(gate0): Gate 0 demand instrument + PAUL loop state); check passes on all three tracked files"
 check = { type = "command", run = "bash -c \"git ls-files --error-unmatch gate0/index.html gate0/GATE0-TRACKER.csv gate0/README.md\"", expect = "exit 0" }
 
 [[debt]]
@@ -43,4 +45,15 @@ kind = "artifact"
 origin = "00-01 unify"
 owner = "owner"
 trigger = "event:first-commit"
+status = "done"
+note = "Discharged 2026-11-15: commit 6a7a74e; check passes on loop state + summary + instrument files"
 check = { type = "command", run = "bash -c \"git ls-files --error-unmatch .paul/STATE.md .paul/DECISIONS.md .paul/DEBT.toml .paul/phases/00-gates-demand-landing/00-01-SUMMARY.md gate0/index.html\"", expect = "exit 0" }
+
+[[debt]]
+id = "DEBT-005"
+title = "Guidance-mode /paul-security review of the presale surface (PII contact strings + real-money payment instructions + memo reconciliation key) before Phase 0 exit; record at .paul/phases/00-gates-demand-landing/SECURITY-REVIEW.md, findings become DEBT rows"
+kind = "decision"
+origin = "00-02 unify (reflect panel, D-008)"
+owner = "agent"
+trigger = "phase:00"
+check = { type = "file_exists", path = ".paul/phases/00-gates-demand-landing/SECURITY-REVIEW.md" }

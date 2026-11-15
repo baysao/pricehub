@@ -9,6 +9,9 @@ Skill mappings enforced by the PAUL loop. `Priority: required` rows are checked 
 
 *Rationale: a store nobody is told to read is a file, not a scheduler.*
 
+- **R-6 — Standing user directives that change loop behavior are encoded at close-out.** An always/never directive ("auto approve, do not ask", "solve human checkpoints with browser evidence") becomes an `R-N` row here; a one-off judgment call becomes a `D-NN` row in `DECISIONS.md`. Rationale: a directive left in session memory re-arms the checkpoint the user already resolved.
+- **R-7 — Every verification or skill run recorded as "deferred to \<event\>" becomes a command-checked `[[debt]]` row at write time.** Rationale: an obligation living in a SUMMARY table decays exactly when it matures; the row is what the gates machine-check.
+
 ## Project Skill Map
 
 | Skill | Work-type trigger | Priority | Checked | Notes |

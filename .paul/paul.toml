@@ -18,17 +18,17 @@ phases = 7
 number = 0
 name = "Gates & demand landing"
 status = "in_progress"
-plans_completed = 1
+plans_completed = 2
 
 [loop]
 position = "IDLE"
-plan = "00-01"
-plan_path = "phases/00-gates-demand-landing/00-01-PLAN.md"
+plan = "00-02"
+plan_path = "phases/00-gates-demand-landing/00-02-PLAN.md"
 
 [satellite]
 groom = true
 
 [stats]
-total_plans = 1
+total_plans = 2
 total_phases = 0
-last_activity = "2026-11-15T22:04:47+07:00"
+last_activity = "2026-11-15T22:57:37+07:00"

@@ -1,0 +1,41 @@
+{
+  "$description": "pricehub design tokens - W3C DTCG format. Source: DESIGN.md (QA-passed landing, dealt one-motif direction seed 1031134619). Authored manually 2026-11-15: the @google/design.md generator v0.4.0 exited 0 with empty output in this environment, so tokens were authored directly from the DESIGN.md values. Same source of truth, same values.",
+  "color": {
+    "bg": { "$type": "color", "$value": "#133621" },
+    "surface": { "$type": "color", "$value": "#1a4429" },
+    "ink": { "$type": "color", "$value": "#f4d96c" },
+    "accent": { "$type": "color", "$value": "#f4d96c" },
+    "muted": { "$type": "color", "$value": "#b3a55e" },
+    "mutedLight": { "$type": "color", "$value": "#c9bd6e" },
+    "accentInk": { "$type": "color", "$value": "#133621" }
+  },
+  "font": {
+    "display": { "$type": "fontFamily", "$value": ["Hanken Grotesk", "sans-serif"] },
+    "body": { "$type": "fontFamily", "$value": ["Hanken Grotesk", "sans-serif"] },
+    "mono": { "$type": "fontFamily", "$value": ["JetBrains Mono", "Roboto Mono", "monospace"] }
+  },
+  "weight": {
+    "display": { "$type": "fontWeight", "$value": 500 },
+    "body": { "$type": "fontWeight", "$value": 400 }
+  },
+  "dimension": {
+    "radius": { "$type": "dimension", "$value": "16px" },
+    "marginPage": { "$type": "dimension", "$value": "12px" },
+    "gapSection": { "$type": "dimension", "$value": "12px" },
+    "gapFeatureBand": { "$type": "dimension", "$value": "24px" },
+    "stripeBarWidth": { "$type": "dimension", "$value": "28px" },
+    "stripeBandHeight": { "$type": "dimension", "$value": "56px" }
+  },
+  "typography": {
+    "stepSmall": { "$type": "dimension", "$value": "clamp(13px, 12.6px + 0.1vw, 14px)" },
+    "stepBody": { "$type": "dimension", "$value": "clamp(16px, 15.5px + 0.25vw, 19px)" },
+    "stepLead": { "$type": "dimension", "$value": "clamp(20px, 18px + 0.7vw, 26px)" },
+    "stepHead": { "$type": "dimension", "$value": "clamp(28px, 20px + 2.8vw, 44px)" },
+    "stepDisplay": { "$type": "dimension", "$value": "clamp(56px, 40px + 6vw, 120px)" }
+  },
+  "motion": {
+    "crossfadeDuration": { "$type": "duration", "$value": "1.6s" },
+    "crossfadeHold": { "$type": "duration", "$value": "5.5s" },
+    "tickerSpeed": { "$type": "duration", "$value": "30s" }
+  }
+}

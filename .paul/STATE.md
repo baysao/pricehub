@@ -16,21 +16,21 @@ See: .paul/PROJECT.md (updated 2026-11-15)
 ## Current Position
 
 Milestone: v0.1 MVP Sandbox (v0.1.0)
-Phase: 0 of 7 (Gates & demand landing) — plan 1 of 2 unified
-Plan: 00-01 unified (SUMMARY reconciled); next plan 00-02
-Status: Loop closed, ready to plan 00-02
-Last activity: 2026-11-15T22:04 — Unified .paul/phases/00-gates-demand-landing/00-01-SUMMARY.md
+Phase: 0 of 7 (Gates & demand landing) — plans 2 of 2 unified; phase exit gated on operator artifacts
+Plan: 00-02 unified; phase plan list complete
+Status: Loop closed; Phase 0 exit awaits ops/phase0 gates (0/9 verified by design), DEBT-001, DEBT-005
+Last activity: 2026-11-15T22:57 — Unified 00-02; phase-scope reflect panel + design-gate suite run; R-6/R-7, L-004/L-005, D-008, DEBT-005 filed
 
 Progress:
-- Milestone: [█░░░░░░░░░] 5% (1 of 22 plans)
-- Phase 0: [█████░░░░░] 50% (1 of 2 plans)
+- Milestone: [█░░░░░░░░░] 9% (2 of 22 plans)
+- Phase 0: [██████████] plans complete; phase exit = 9/9 ops/phase0 gates verified + DEBT-001 + DEBT-005
 
 ## Loop Position
 
 Current loop state:
 ```
 PLAN ──▶ APPLY ──▶ UNIFY
-  ✓        ✓        ✓     [00-01 closed; next: /paul:plan 00-02]
+  ✓        ✓        ✓     [00-02 closed; Phase 0 plan list complete; next: Phase 1 planning or operator gates]
 ```
 
 ## Accumulated Context
@@ -77,11 +77,11 @@ None yet (first plan not created).
 
 ## Session Continuity
 
-Last session: 2026-11-15T22:04
-Stopped at: Plan 00-01 unified (loop closed); nothing committed yet
-Next action: Run /paul:plan 00-02 (Phase 0 verification checklist runner), or /paul:resume
-Resume file: .paul/phases/00-gates-demand-landing/00-01-SUMMARY.md
-DUE NOW (2026-11-15): DEBT-001 operator assets (bank QR + fields + receive channel) before any deploy; DEBT-003/004 commit gate0/ + .paul/ + .taste-skill/ evidence on first commit.
+Last session: 2026-11-15T22:57
+Stopped at: Plan 00-02 unified; Phase 0 plan list complete (both loops closed)
+Next action: Plan Phase 1 (/paul:plan 01-01, contract annex) or operator work (fill ops/phase0 gates, DEBT-001 assets, DEBT-005 security review)
+Resume file: .paul/phases/00-gates-demand-landing/00-02-SUMMARY.md
+DUE NOW (2026-11-15): DEBT-001 operator assets before any deploy; DEBT-005 security review before Phase 0 exit; DEBT-002 experiment fires on the next design build.
 Resume context: Design doc `.paul/design/specs/pricehub.md` is the build brief; review debt R1–R7 mapped into ROADMAP phase scopes
 
 ---
