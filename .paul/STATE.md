@@ -16,21 +16,21 @@ See: .paul/PROJECT.md (updated 2026-11-15)
 ## Current Position
 
 Milestone: v0.1 MVP Sandbox (v0.1.0)
-Phase: 1 of 7 (Contract annex & repo scaffold) — plan 1 of 2 unified
-Plan: 01-01 unified (CONTRACT.md frozen at owner review gate); next plan 01-02
-Status: Loop closed; ready to plan 01-02
-Last activity: 2026-11-16T00:10 — Unified 01-01: CONTRACT.md frozen (16 sections, R2 tables, WS reserved), reflect/rsi done
+Phase: 1 of 7 (Contract annex & repo scaffold) — plans 2 of 2 unified
+Plan: 01-02 unified (scaffold + CI, green by design); phase plan list complete
+Status: Loop closed; Phase 1 ready to exit pending the operator's first push (CI's real run)
+Last activity: 2026-11-16T00:35 — Unified 01-02 via kiri (D-010): both composes validate, 3 stubs build, CI wired with guards, docs-gate green
 
 Progress:
-- Milestone: [█░░░░░░░░░] 14% (3 of 22 plans unified)
-- Phase 1: [█████░░░░░] 50% (1 of 2 plans)
+- Milestone: [█░░░░░░░░░] 18% (4 of 22 plans unified)
+- Phase 1: [██████████] plans complete; CI's real run = first push
 
 ## Loop Position
 
 Current loop state:
 ```
 PLAN ──▶ APPLY ──▶ UNIFY
-  ✓        ✓        ✓     [01-01 closed; next: /paul:plan 01-02]
+  ✓        ✓        ✓     [01-02 closed; Phase 1 plan list complete]
 ```
 
 ## Accumulated Context
@@ -50,6 +50,7 @@ Full decision log: `.paul/PROJECT.md` → Key Decisions + `.paul/PLANNING.md` �
 | D-007: Checkpoints resolved by browser evidence; operator assets remain DEBT-001 | 0 | APPLY can complete; deploy still requires DEBT-001 assets |
 | D-008: Presale surface gets a guidance-mode security review before Phase 0 exit | 0 | Review run; SEC-001/003 fixed, SEC-002 → DEBT-006 (discharged) |
 | D-009: Annex drafted ahead of Gate 0 (owner sequencing override); freeze only at owner review gate | 1 | CONTRACT.md drafted with pending-Phase-0 placeholders; phase-exit gates unchanged |
+| D-010: Container interface = kiri locally, docker = fallback + CI runners | 1 | All local container ops via kiri; plans' docker verify commands run as kiri (recorded deviation) |
 
 ### Deferred Issues
 
@@ -79,10 +80,10 @@ None yet (first plan not created).
 
 ## Session Continuity
 
-Last session: 2026-11-16T00:10
-Stopped at: Plan 01-01 unified; CONTRACT.md frozen v0.1.0
-Next action: Run /paul:plan 01-02 (compose files + CI pipeline, green from first commit); Phase 0 exit still awaits operator evidence (9/9 gates + DEBT-001)
-Resume file: .paul/phases/01-contract-annex-scaffold/01-01-SUMMARY.md
+Last session: 2026-11-16T00:35
+Stopped at: Plan 01-02 unified; Phase 1 plan list complete (2/2)
+Next action: Operator pushes to origin (CI's real run); Phase 0 exit evidence (9/9 gates + DEBT-001); then /paul:plan 02-01 (OIDC + sessions + authz) — mind the Phase 1 exit gate (CONTRACT.md frozen + scaffold green: both met)
+Resume file: .paul/phases/01-contract-annex-scaffold/01-02-SUMMARY.md
 DUE NOW (2026-11-16): DEBT-001 operator assets before any deploy; Phase 0 exit = 9/9 ops/phase0 gates + DEBT-001.
 Resume context: Design doc `.paul/design/specs/pricehub.md` is the build brief; review debt R1–R7 mapped into ROADMAP phase scopes
 

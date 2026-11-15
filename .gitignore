@@ -1,0 +1,33 @@
+# Node
+node_modules/
+dist/
+
+# Builds
+build/
+*.exe
+
+# Env and secrets (never commit)
+.env
+.env.*
+!.env.example
+
+# Python
+collector/venv/
+venv/
+__pycache__/
+*.pyc
+.ruff_cache/
+
+# Go
+*.test
+coverage.out
+
+# MT5 terminal data (Windows VPS; never durable, never backed up here)
+MT5*/
+terminal_*/
+
+# Container tooling receipts
+.ds-receipts/
+
+# NOTE (spec line 269): .paul/, .taste-skill/, design-tokens.json, and gate0/
+# are design evidence and stay TRACKED. Do not add them here.

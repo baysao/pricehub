@@ -1,0 +1,62 @@
+# pricehub dev compose (spec target file 3): core-api, postgres:16, dashboard dev,
+# collector-sim (mock feed), optional webhook tunnel.
+# Data handling (CONTRACT.md section 11): postgres holds control-plane data only.
+# The only literal credential in this file is the dev-only postgres bootstrap.
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: pricehub
+      POSTGRES_PASSWORD: pricehub-dev-only
+      POSTGRES_DB: pricehub
+    volumes:
+      - ph_pg_dev:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pricehub -d pricehub"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    # 5432 stays internal in dev too; attach with: docker compose exec postgres psql
+
+  core-api:
+    build: ./go-core
+    environment:
+      POSTGRES_DSN: postgres://pricehub:pricehub-dev-only@postgres:5432/pricehub?sslmode=disable
+      LOG_LEVEL: debug
+      ANNEX_VERSION: "0.1.0"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "8080:8080"
+
+  dashboard:
+    build: ./dashboard
+    environment:
+      NEXT_PUBLIC_API_BASE: http://localhost:8080
+    ports:
+      - "3000:3000"
+
+  collector-sim:
+    build: ./collector-sim
+    environment:
+      CORE_INGEST_URL: http://core-api:8080/ingest
+      POLL_INTERVAL_MS: "1000"
+    depends_on:
+      - core-api
+
+  # Optional: expose the SePay webhook endpoint to the sandbox over a tunnel.
+  # Start with: docker compose --profile tunnel up webhook-tunnel
+  webhook-tunnel:
+    image: ngrok/ngrok:alpine
+    profiles: ["tunnel"]
+    command: ["start", "--all"]
+    environment:
+      # set NGROK_AUTHTOKEN in .env (gitignored) before starting this profile
+      NGROK_AUTHTOKEN: ${NGROK_AUTHTOKEN:-}
+    ports:
+      - "4040:4040"
+
+volumes:
+  ph_pg_dev:

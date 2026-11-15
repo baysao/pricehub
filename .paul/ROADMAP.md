@@ -25,7 +25,7 @@ Phases: 0 of 7 complete
 | Phase | Name | Plans | Status | Completed |
 |-------|------|-------|--------|-----------|
 | 0 | Gates & demand landing (operator + landing page) | 2 | Plans done; phase exit gated on ops/phase0 (0/9) + DEBT-001/005 | - |
-| 1 | Contract annex & repo scaffold | 2 | In progress (01-01 at owner review) | - |
+| 1 | Contract annex & repo scaffold | 2 | Plans done; CI's real run = first push | - |
 | 2 | Auth, tenancy & API keys | 3 | Not started | - |
 | 3 | Billing (SePay/VietQR) | 4 | Not started | - |
 | 4 | Data plane (collector, ingest, cache, REST+SSE) | 4 | Not started | - |
@@ -61,7 +61,7 @@ Phases: 0 of 7 complete
 
 **Plans:**
 - [x] 01-01: CONTRACT.md annex (with owner review gate)
-- [ ] 01-02: Compose files + CI pipeline (green from first commit — gates scoped to existing packages)
+- [x] 01-02: Compose files + CI pipeline (green from first commit — gates scoped to existing packages)
 
 ### Phase 2: Auth, tenancy & API keys
 

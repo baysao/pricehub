@@ -1,0 +1,127 @@
+# pricehub CI (spec target file 5): matrix build + test + lint for the three
+# components; storage-policy test + billing idempotency suite wired on every PR;
+# coverage gate >= 80% on billing/auth/entitlement/authz packages.
+# Green from first commit: component jobs carry hashFiles existence guards and
+# skip until their modules land (Phase 2+). Only the always-on jobs run today.
+
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  compose-validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate dev compose
+        run: docker compose -f docker-compose.yml config -q
+      - name: Validate prod compose
+        run: docker compose -f ops/compose/docker-compose.prod.yml config -q
+
+  docs-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: CONTRACT.md is frozen and structurally intact
+        run: |
+          grep -q "frozen: reviewed" CONTRACT.md || { echo "CONTRACT.md is not frozen"; exit 1; }
+          sections=$(grep -c '^## [0-9]' CONTRACT.md)
+          [ "$sections" -ge 16 ] || { echo "CONTRACT.md section count dropped: $sections"; exit 1; }
+          if grep -q "$(printf '\xe2\x80\x94')" CONTRACT.md; then echo "em dash in CONTRACT.md"; exit 1; fi
+          grep -q "Reserved appendix" CONTRACT.md || { echo "WS reserved appendix missing"; exit 1; }
+
+  go-core:
+    if: ${{ hashFiles('go-core/go.mod') != '' }}
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: go-core
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go-core/go.mod
+      - name: Build
+        run: go build ./...
+      - name: Vet
+        run: go vet ./...
+      - name: Lint
+        uses: golangci/golangci-lint-action@v6
+        with:
+          working-directory: go-core
+
+  # Storage-policy test + billing idempotency suite (spec: on every PR) live in the
+  # packages below; wired here, real when Phase 2/3 land them. Coverage gate >= 80%
+  # on billing/auth/entitlement/authz (spec line 272) enforced only once tests exist.
+  suites:
+    if: ${{ hashFiles('go-core/go.mod') != '' }}
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: go-core
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go-core/go.mod
+      - name: Test with coverage
+        run: go test -coverprofile=coverage.out ./internal/storage/... ./internal/billing/... ./internal/auth/... ./internal/authz/... ./internal/tenancy/...
+      - name: Coverage gate (billing, auth, entitlement, authz >= 80%)
+        run: |
+          total=$(go tool cover -func=coverage.out | tail -1 | awk '{print substr($3, 1, length($3)-1)}')
+          echo "total coverage: $total"
+          fail=0
+          for pkg in billing auth entitlement authz; do
+            pct=$(go tool cover -func=coverage.out | awk -v p="/$pkg/" '$1 ~ p {last=$3} END {print substr(last, 1, length(last)-1)}')
+            if [ -z "$pct" ]; then echo "package $pkg has no coverage rows"; fail=1; continue; fi
+            pass=$(awk -v a="$pct" 'BEGIN{print (a >= 80.0) ? 1 : 0}')
+            if [ "$pass" != "1" ]; then echo "package $pkg coverage $pct < 80"; fail=1; fi
+          done
+          exit $fail
+
+  collector:
+    if: ${{ hashFiles('collector/pyproject.toml') != '' }}
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: collector
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install ruff pytest
+          pip install -e .
+      - name: Lint
+        run: ruff check .
+      - name: Test
+        run: pytest
+
+  dashboard:
+    if: ${{ hashFiles('dashboard/package.json') != '' }}
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: dashboard
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: dashboard/package-lock.json
+      - name: Install
+        run: npm ci
+      - name: Typecheck
+        run: npx tsc --noEmit
+      - name: Lint
+        run: npx eslint .
+      - name: Build
+        run: npm run build

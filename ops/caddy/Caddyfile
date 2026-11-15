@@ -1,0 +1,15 @@
+# pricehub TLS termination (spec item 54).
+# Public plane only: the internal (ingest) and admin planes are not routed here.
+
+api.pricehub.vn {
+	tls acme@example.com
+	encode zstd
+
+	handle /api/* {
+		reverse_proxy core-api:8080
+	}
+
+	handle {
+		reverse_proxy dashboard:3000
+	}
+}

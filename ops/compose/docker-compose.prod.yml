@@ -1,0 +1,71 @@
+# pricehub prod compose (spec target file 4): core-api, postgres (volume + backup
+# mounts), dashboard, caddy TLS, alert-bot sidecar. Secrets come from the ops .env
+# file referenced below; no literal credentials here. 5432 and the ingest plane
+# are not published: internal/admin planes stay behind caddy or off-host.
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    env_file:
+      - path: .env.prod
+        required: false
+    volumes:
+      - ph_pg_prod:/var/lib/postgresql/data
+      - ../../ops/backup:/backup
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-pricehub}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  core-api:
+    build: ../../go-core
+    restart: unless-stopped
+    env_file:
+      - path: .env.prod
+        required: false
+    environment:
+      ANNEX_VERSION: "0.1.0"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    # no public ports: caddy fronts it on the docker network
+
+  dashboard:
+    build: ../../dashboard
+    restart: unless-stopped
+    env_file:
+      - path: .env.prod
+        required: false
+    depends_on:
+      - core-api
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ../../ops/caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - ph_caddy_data:/data
+      - ph_caddy_config:/config
+    depends_on:
+      - core-api
+      - dashboard
+
+  alert-bot:
+    build: ../../ops/alert-bot
+    profiles: ["alerts"]
+    restart: unless-stopped
+    env_file:
+      - path: .env.prod
+        required: false
+    # Telegram/Lark dispatch wiring lands in Phase 6 (spec item 32); the sidecar
+    # topology exists here so prod builds stay coherent.
+
+volumes:
+  ph_pg_prod:
+  ph_caddy_data:
+  ph_caddy_config:
