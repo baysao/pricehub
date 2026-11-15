@@ -471,6 +471,8 @@ Ví dụ trên chỉ minh họa schema, không biểu thị loại sản phẩm 
 
 ### 9.4 WebSocket
 
+> **Sửa đổi 2026-11-15 (theo design spec `.paul/design/specs/pricehub.md`):** V1 triển khai REST + SSE (stream một chiều, best-effort như định nghĩa bên dưới); WebSocket hoãn lại và chỉ mở khi có khách hàng trả phí cần push. Nội dung §9.4 dưới đây giữ nguyên làm tham chiếu ban đầu; schema thông điệp WS chuyển thành phụ lục dự phòng trong `CONTRACT.md`.
+
 ```text
 wss://api.example.com/v1/stream
 ```
