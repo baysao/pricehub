@@ -1,0 +1,105 @@
+// Command core is the pricehub core API entrypoint (spec target file 8).
+// Wiring order: config -> pgx pool -> migrations (embedded, ordered,
+// schema_migrations-recorded; startup fails on a migration error) -> mux -> serve.
+package main
+
+import (
+	"context"
+	"errors"
+	"log/slog"
+	"net/http"
+	"os"
+	"time"
+
+	"github.com/golang-migrate/migrate/v4"
+	_ "github.com/golang-migrate/migrate/v4/database/pgx/v5"
+	"github.com/golang-migrate/migrate/v4/source/iofs"
+	"github.com/jackc/pgx/v5/pgxpool"
+
+	core "pricehub/core"
+	"pricehub/core/internal/auth"
+	"pricehub/core/internal/authz"
+	"pricehub/core/internal/config"
+	"pricehub/core/internal/health"
+	"pricehub/core/internal/httpx"
+)
+
+func main() {
+	cfg, err := config.Parse()
+	if err != nil {
+		slog.Error("config", "err", err.Error())
+		os.Exit(1)
+	}
+	logger := slog.New(slog.NewJSONHandler(os.Stdout, &slog.HandlerOptions{Level: logLevel(cfg.LogLevel)}))
+	slog.SetDefault(logger)
+
+	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
+	pool, err := pgxpool.New(ctx, cfg.PostgresDSN)
+	cancel()
+	if err != nil {
+		slog.Error("pgx pool", "err", err.Error())
+		os.Exit(1)
+	}
+	defer pool.Close()
+
+	if err := runMigrations(cfg.PostgresDSN); err != nil {
+		slog.Error("migrations", "err", err.Error())
+		os.Exit(1)
+	}
+	slog.Info("migrations applied")
+
+	mux := http.NewServeMux()
+	health.Mount(mux, pool, config.Complete)
+
+	sessions := auth.NewSessionStore(pool, cfg.SessionTTL)
+	auth.Mount(mux, cfg.GoogleClientID, cfg.GoogleClientSecret, cfg.OAuthRedirectURL, cfg.OAuthStateKey, sessions, pool, auth.GoogleDefaults())
+	authz.Mount(mux, sessions, pool)
+	// Tenancy, billing, entitlement, and market-data mounts land in 02-02+.
+
+	handler := httpx.RequestID(mux)
+	srv := &http.Server{Addr: ":8080", Handler: handler, ReadHeaderTimeout: 10 * time.Second}
+	slog.Info("core listening", "addr", ":8080", "annex", cfg.AnnexVersion)
+	if err := srv.ListenAndServe(); err != nil && !errors.Is(err, http.ErrServerClosed) {
+		slog.Error("serve", "err", err.Error())
+		os.Exit(1)
+	}
+}
+
+func runMigrations(dsn string) error {
+	src, err := iofs.New(core.MigrationsFS, "migrations")
+	if err != nil {
+		return err
+	}
+	m, err := migrate.NewWithSourceInstance("iofs", src, "pgx5://"+dsnAfterScheme(dsn))
+	if err != nil {
+		return err
+	}
+	defer func() { _, _ = m.Close() }()
+	if err := m.Up(); err != nil && !errors.Is(err, migrate.ErrNoChange) {
+		return err
+	}
+	return nil
+}
+
+// dsnAfterScheme rewrites postgres:// to the pgx5 driver form migrate expects.
+func dsnAfterScheme(dsn string) string {
+	for _, p := range []string{"postgres://", "postgresql://"} {
+		if len(dsn) >= len(p) && dsn[:len(p)] == p {
+			return dsn[len(p):]
+		}
+	}
+	return dsn
+}
+
+func logLevel(s string) slog.Level {
+	switch s {
+	case "debug":
+		return slog.LevelDebug
+	case "warn":
+		return slog.LevelWarn
+	case "error":
+		return slog.LevelError
+	default:
+		return slog.LevelInfo
+	}
+}

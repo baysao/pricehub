@@ -17,11 +17,11 @@ phases = 7
 [phase]
 number = 2
 name = "Auth, tenancy & API keys"
-status = "planning"
-plans_completed = 0
+status = "in_progress"
+plans_completed = 1
 
 [loop]
-position = "PLAN"
+position = "IDLE"
 plan = "02-01"
 plan_path = "phases/02-auth-tenancy-keys/02-01-PLAN.md"
 
@@ -29,6 +29,6 @@ plan_path = "phases/02-auth-tenancy-keys/02-01-PLAN.md"
 groom = true
 
 [stats]
-total_plans = 4
+total_plans = 5
 total_phases = 0
-last_activity = "2026-11-16T00:45:00+07:00"
+last_activity = "2026-11-16T01:20:00+07:00"

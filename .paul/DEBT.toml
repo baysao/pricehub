@@ -70,3 +70,12 @@ blocking = "phase-00-exit"
 status = "done"
 note = "Discharged 2026-11-15 by the row's sanctioned removal path: the three dead links removed (HTML comment in the footer records that real pages arrive with the Phase 2 consent gate, spec CUJ1); check passes bare, footer regression clean. Re-add links only when real destinations exist."
 check = { type = "command", run = "bash -c \"! grep -q '<li><a href=\"#\"' gate0/index.html\"", expect = "exit 0" }
+
+[[debt]]
+id = "DEBT-007"
+title = "SEC-007: wire RequireCSRF onto POST /v1/auth/logout and every 02-02 state-changing route (middleware exists in internal/auth/csrf.go, nothing uses it yet)"
+kind = "tech"
+origin = "02-01 security review (SEC-007)"
+owner = "agent"
+trigger = "phase:02"
+check = { type = "command", run = "bash -c \"grep -q RequireCSRF go-core/internal/auth/oidc.go\"", expect = "exit 0" }

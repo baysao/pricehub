@@ -16,21 +16,21 @@ See: .paul/PROJECT.md (updated 2026-11-15)
 ## Current Position
 
 Milestone: v0.1 MVP Sandbox (v0.1.0)
-Phase: 2 of 7 (Auth, tenancy & API keys) — Planning
-Plan: 02-01 created (OIDC + sessions + authz; first real go-core code), awaiting APPLY
-Status: PLAN created, ready for APPLY
-Last activity: 2026-11-16T00:45 — Created .paul/phases/02-auth-tenancy-keys/02-01-PLAN.md (session store + library decisions made in-plan per ROADMAP)
+Phase: 2 of 7 (Auth, tenancy & API keys) — plan 1 of 3 unified
+Plan: 02-01 unified (OIDC + sessions + authz live; CI go-core/suites jobs active)
+Status: Loop closed; ready to plan 02-02 (tenancy models/migrations + member/role APIs)
+Last activity: 2026-11-16T01:20 — Applied 02-01: go-core compiles, 15 tests green (auth 81.9%, authz 96.8%), security review done (DEBT-007 filed)
 
 Progress:
-- Milestone: [█░░░░░░░░░] 18% (4 of 22 plans unified)
-- Phase 2: [░░░░░░░░░░] 0%
+- Milestone: [██░░░░░░░░] 23% (5 of 22 plans unified)
+- Phase 2: [███░░░░░░░] 33% (1 of 3 plans)
 
 ## Loop Position
 
 Current loop state:
 ```
 PLAN ──▶ APPLY ──▶ UNIFY
-  ✓        ○        ○     [02-01 plan created, awaiting APPLY]
+  ✓        ✓        ✓     [02-01 closed; next: /paul:plan 02-02]
 ```
 
 ## Accumulated Context
@@ -81,10 +81,10 @@ None yet (first plan not created).
 
 ## Session Continuity
 
-Last session: 2026-11-16T00:45
-Stopped at: Plan 02-01 created (first real go-core code: OIDC + sessions + authz)
-Next action: Run /paul:apply on .paul/phases/02-auth-tenancy-keys/02-01-PLAN.md — 5 tasks, ~1-2h build, CI go-core/suites jobs activate on this commit
-Resume file: .paul/phases/02-auth-tenancy-keys/02-01-PLAN.md
+Last session: 2026-11-16T01:20
+Stopped at: Plan 02-01 unified (go-core auth/authz live, CI active)
+Next action: /paul:plan 02-02 (tenancy models/migrations + member/role APIs) — also discharges DEBT-007 by wiring RequireCSRF; Phase 0 exit still awaits operator evidence
+Resume file: .paul/phases/02-auth-tenancy-keys/02-01-SUMMARY.md
 DUE NOW (2026-11-16): DEBT-001 operator assets before any deploy; Phase 0 exit = 9/9 ops/phase0 gates + DEBT-001.
 Resume context: Design doc `.paul/design/specs/pricehub.md` is the build brief; review debt R1–R7 mapped into ROADMAP phase scopes
 
