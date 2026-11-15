@@ -117,3 +117,31 @@ func TestRequireRoleMiddleware(t *testing.T) {
 		t.Errorf("admin on admin: want 200, got %d", rec.Code)
 	}
 }
+
+// Mount registers the wiring-proof route behind the resolver: covered here
+// with a test resolver (the DB-backed resolvers live in the tenancy package).
+func TestMountAdminPing(t *testing.T) {
+	resolver := func(r *http.Request) (Role, error) {
+		if r.Header.Get("X-Test-Role") == "" {
+			return "", errors.New("no session")
+		}
+		return Role(r.Header.Get("X-Test-Role")), nil
+	}
+	mux := http.NewServeMux()
+	Mount(mux, resolver)
+	rec := httptest.NewRecorder()
+	req := httptest.NewRequest("GET", "/v1/admin/ping", nil)
+	req.Header.Set("X-Test-Role", "owner")
+	mux.ServeHTTP(rec, req)
+	if rec.Code != http.StatusOK {
+		t.Fatalf("owner ping: want 200, got %d", rec.Code)
+	}
+	var body map[string]any
+	if err := json.Unmarshal(rec.Body.Bytes(), &body); err != nil {
+		t.Fatal(err)
+	}
+	data, _ := body["data"].(map[string]any)
+	if data == nil || data["pong"] != true {
+		t.Errorf("ping body wrong: %s", rec.Body.String())
+	}
+}

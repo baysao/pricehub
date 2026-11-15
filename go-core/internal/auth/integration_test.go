@@ -143,7 +143,8 @@ func TestCallbackHappyPath(t *testing.T) {
 	mux := http.NewServeMux()
 	Mount(mux, "test-client", "secret", "http://localhost:8080/v1/auth/callback",
 		"0123456789abcdef0123456789abcdef", store, pool,
-		Endpoints{AuthURL: m.srv.URL + "/auth", TokenURL: m.srv.URL + "/token", Issuer: m.issuer, JWKSURL: m.srv.URL + "/jwks"})
+		Endpoints{AuthURL: m.srv.URL + "/auth", TokenURL: m.srv.URL + "/token", Issuer: m.issuer, JWKSURL: m.srv.URL + "/jwks"},
+		nil)
 	decodeFlow := &Flow{StateKey: []byte("0123456789abcdef0123456789abcdef"), Now: time.Now}
 
 	// Login: capture the signed state cookie through the mounted mux.

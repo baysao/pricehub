@@ -38,7 +38,10 @@ func GoogleDefaults() Endpoints {
 	}
 }
 
-// Flow carries the login wiring; construct with NewFlow.
+// Flow carries the login wiring; construct with NewFlow. Provision, when set,
+// runs after user upsert on a fresh signup (CUJ1: default workspace + Owner
+// membership + first project) — it is owned by the tenancy plane, injected as
+// a func so auth does not import tenancy.
 type Flow struct {
 	ClientID     string
 	ClientSecret string
@@ -49,6 +52,7 @@ type Flow struct {
 	EP           Endpoints
 	JWKS         *jwksCache
 	Now          func() time.Time
+	Provision    func(ctx context.Context, userID, email string) error
 }
 
 func NewFlow(clientID, clientSecret, redirectURL, stateKey string, store *SessionStore, pool *pgxpool.Pool, ep Endpoints) *Flow {
@@ -189,6 +193,12 @@ func (f *Flow) Callback(w http.ResponseWriter, r *http.Request) {
 		httpx.WriteError(w, r, http.StatusInternalServerError, httpx.CodeInternal, "Could not persist user.", nil)
 		return
 	}
+	if f.Provision != nil {
+		if err := f.Provision(ctx, userID, claims.Email); err != nil {
+			httpx.WriteError(w, r, http.StatusInternalServerError, httpx.CodeInternal, "Could not provision the default workspace.", nil)
+			return
+		}
+	}
 	sid, csrf, err := f.Store.Create(ctx, userID)
 	if err != nil {
 		httpx.WriteError(w, r, http.StatusInternalServerError, httpx.CodeInternal, "Could not create session.", nil)
@@ -234,11 +244,13 @@ func (f *Flow) Me(w http.ResponseWriter, r *http.Request) {
 }
 
 // Mount registers the /v1/auth routes. Production passes GoogleDefaults().
-func Mount(mux *http.ServeMux, clientID, clientSecret, redirectURL, stateKey string, store *SessionStore, pool *pgxpool.Pool, ep Endpoints) {
+// Logout is CSRF-wrapped: it is a state-changing route (SEC-007/DEBT-007).
+func Mount(mux *http.ServeMux, clientID, clientSecret, redirectURL, stateKey string, store *SessionStore, pool *pgxpool.Pool, ep Endpoints, provision func(ctx context.Context, userID, email string) error) {
 	f := NewFlow(clientID, clientSecret, redirectURL, stateKey, store, pool, ep)
+	f.Provision = provision
 	mux.HandleFunc("GET /v1/auth/login", f.Login)
 	mux.HandleFunc("GET /v1/auth/callback", f.Callback)
-	mux.HandleFunc("POST /v1/auth/logout", f.Logout)
+	mux.Handle("POST /v1/auth/logout", RequireCSRF(store)(http.HandlerFunc(f.Logout)))
 	mux.HandleFunc("GET /v1/me", f.Me)
 }
 

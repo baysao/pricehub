@@ -22,6 +22,7 @@ import (
 	"pricehub/core/internal/config"
 	"pricehub/core/internal/health"
 	"pricehub/core/internal/httpx"
+	"pricehub/core/internal/tenancy"
 )
 
 func main() {
@@ -52,8 +53,20 @@ func main() {
 	health.Mount(mux, pool, config.Complete)
 
 	sessions := auth.NewSessionStore(pool, cfg.SessionTTL)
-	auth.Mount(mux, cfg.GoogleClientID, cfg.GoogleClientSecret, cfg.OAuthRedirectURL, cfg.OAuthStateKey, sessions, pool, auth.GoogleDefaults())
-	authz.Mount(mux, sessions, pool)
+	tenants := tenancy.NewTenantStore(pool)
+	auth.Mount(mux, cfg.GoogleClientID, cfg.GoogleClientSecret, cfg.OAuthRedirectURL, cfg.OAuthStateKey, sessions, pool, auth.GoogleDefaults(),
+		func(ctx context.Context, userID, email string) error {
+			_, _, _, err := tenants.ProvisionSignup(ctx, userID, email)
+			return err
+		})
+	authz.Mount(mux, func(r *http.Request) (authz.Role, error) {
+		sess, err := sessions.FromRequest(r.Context(), r)
+		if err != nil {
+			return "", err
+		}
+		return tenants.AnyAdminRole(r.Context(), sess.UserID)
+	})
+	tenancy.Mount(mux, sessions, tenants)
 	// Tenancy, billing, entitlement, and market-data mounts land in 02-02+.
 
 	handler := httpx.RequestID(mux)

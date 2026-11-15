@@ -5,12 +5,8 @@ package authz
 
 import (
 	"context"
-	"errors"
 	"net/http"
 
-	"github.com/jackc/pgx/v5/pgxpool"
-
-	"pricehub/core/internal/auth"
 	"pricehub/core/internal/httpx"
 )
 
@@ -53,26 +49,9 @@ func Allowed(role Role, action Action) bool {
 }
 
 // RoleResolver returns the caller's role, or an error when unauthenticated.
+// Resolvers are supplied by the plane that owns the role source (tenancy owns
+// memberships; the admin plane uses any-admin semantics, reserved per OQ18).
 type RoleResolver func(r *http.Request) (Role, error)
-
-// FromSession resolves the role via the session store + the users table.
-// PROVISIONAL: reads users.legacy_role until 02-02 replaces it with the
-// membership join (see migrations/0001_users_sessions.up.sql).
-func FromSession(store *auth.SessionStore, pool *pgxpool.Pool) RoleResolver {
-	return func(r *http.Request) (Role, error) {
-		sess, err := store.FromRequest(r.Context(), r)
-		if err != nil {
-			return "", errors.New("no session")
-		}
-		var role string
-		err = pool.QueryRow(r.Context(),
-			`SELECT COALESCE(legacy_role, '') FROM users WHERE id = $1`, sess.UserID).Scan(&role)
-		if err != nil {
-			return "", errors.New("user lookup failed")
-		}
-		return Role(role), nil
-	}
-}
 
 // RequireRole denies with the CONTRACT.md 403 forbidden envelope unless
 // Allowed(role, action). Unauthenticated callers get 401 unauthenticated.
@@ -106,8 +85,7 @@ func RoleFromCtx(ctx context.Context) Role {
 // Mount registers the wiring-proof route: a real admin-plane endpoint replaces
 // it when the reconcile queue lands (03-03); it exists so the middleware is
 // proven end to end behind an authenticated session.
-func Mount(mux *http.ServeMux, store *auth.SessionStore, pool *pgxpool.Pool) {
-	resolve := FromSession(store, pool)
+func Mount(mux *http.ServeMux, resolve RoleResolver) {
 	mux.Handle("GET /v1/admin/ping", RequireRole(resolve, ActionAdmin)(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		httpx.WriteJSON(w, r, http.StatusOK, map[string]any{"pong": true, "role": string(RoleFromCtx(r.Context()))})
 	})))
