@@ -16,21 +16,21 @@ See: .paul/PROJECT.md (updated 2026-11-15)
 ## Current Position
 
 Milestone: v0.1 MVP Sandbox (v0.1.0)
-Phase: 2 of 7 (Auth, tenancy & API keys) — plan 2 of 3 unified
-Plan: 02-02 unified (tenancy live; DEBT-007 discharged; legacy_role gone)
-Status: Loop closed; ready to plan 02-03 (API keys + activation events + isolation tests)
-Last activity: 2026-11-16T02:00 — Applied 02-02: tenancy plane live (workspaces/memberships/projects, signup provisioning, member/role APIs), coverage tenancy 81.5%/authz 100%, security fixes SEC-012/013 in place
+Phase: 2 of 7 (Auth, tenancy & API keys) — plans 3 of 3 unified; PHASE 2 COMPLETE
+Plan: 02-03 unified (API keys + activation events + isolation tests)
+Status: Loop closed; PHASE 2 COMPLETE — Phase 3 (billing) unblocked; Phase 0 exit still awaits operator evidence
+Last activity: 2026-11-16T02:30 — Applied 02-03: API keys hashed/shown-once, Bearer middleware, G3 funnel events, /v1/usage, isolation tests (apikeys 80.1%)
 
 Progress:
-- Milestone: [██░░░░░░░░] 27% (6 of 22 plans unified)
-- Phase 2: [██████░░░░] 67% (2 of 3 plans)
+- Milestone: [███░░░░░░░] 32% (7 of 22 plans unified)
+- Phase 2: [██████████] plans complete; phase exit = /paul:complete-phase (gates: none blocking)
 
 ## Loop Position
 
 Current loop state:
 ```
 PLAN ──▶ APPLY ──▶ UNIFY
-  ✓        ✓        ✓     [02-02 closed; next: /paul:plan 02-03]
+  ✓        ✓        ✓     [02-03 closed; PHASE 2 COMPLETE; next: Phase 3 planning]
 ```
 
 ## Accumulated Context
@@ -81,10 +81,10 @@ None yet (first plan not created).
 
 ## Session Continuity
 
-Last session: 2026-11-16T02:00
-Stopped at: Plan 02-02 unified (tenancy plane live, DEBT-007 discharged)
-Next action: /paul:plan 02-03 (API keys + activation events + isolation tests) — completes Phase 2; Phase 0 exit still awaits operator evidence
-Resume file: .paul/phases/02-auth-tenancy-keys/02-02-SUMMARY.md
+Last session: 2026-11-16T02:30
+Stopped at: Plan 02-03 unified; PHASE 2 COMPLETE (3/3)
+Next action: Phase 3 planning (billing: plans/PaymentIntent machine, SePay webhook, reconcile, idempotency suite); Phase 0 exit still awaits operator evidence
+Resume file: .paul/phases/02-auth-tenancy-keys/02-03-SUMMARY.md
 DUE NOW (2026-11-16): DEBT-001 operator assets before any deploy; Phase 0 exit = 9/9 ops/phase0 gates + DEBT-001.
 Resume context: Design doc `.paul/design/specs/pricehub.md` is the build brief; review debt R1–R7 mapped into ROADMAP phase scopes
 

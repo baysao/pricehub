@@ -26,7 +26,7 @@ Phases: 0 of 7 complete
 |-------|------|-------|--------|-----------|
 | 0 | Gates & demand landing (operator + landing page) | 2 | Plans done; phase exit gated on ops/phase0 (0/9) + DEBT-001/005 | - |
 | 1 | Contract annex & repo scaffold | 2 | Plans done; CI's real run = first push | - |
-| 2 | Auth, tenancy & API keys | 3 | In progress (2 of 3 plans) | - |
+| 2 | Auth, tenancy & API keys | 3 | Plans complete (phase exit pending) | - |
 | 3 | Billing (SePay/VietQR) | 4 | Not started | - |
 | 4 | Data plane (collector, ingest, cache, REST+SSE) | 4 | Not started | - |
 | 5 | Dashboard (8 views, vi/en) | 4 | Not started | - |
@@ -75,7 +75,7 @@ Phases: 0 of 7 complete
 **Plans:**
 - [x] 02-01: OIDC + sessions + authz roles
 - [x] 02-02: Tenancy models/migrations + member/role APIs
-- [ ] 02-03: API keys + activation events + isolation tests
+- [x] 02-03: API keys + activation events + isolation tests
 
 ### Phase 3: Billing (SePay/VietQR)
 

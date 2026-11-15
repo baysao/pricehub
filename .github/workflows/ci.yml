@@ -86,7 +86,7 @@ jobs:
           go-version-file: go-core/go.mod
       - name: Test with coverage (per package; gates scoped to existing packages)
         run: |
-          for pkg in storage billing auth authz tenancy; do
+          for pkg in storage billing auth authz tenancy apikeys; do
             if [ ! -d "internal/$pkg" ]; then echo "package $pkg: not present yet, skipping"; continue; fi
             go test -coverprofile="cover_$pkg.out" "./internal/$pkg/..."
             pct=$(go tool cover -func="cover_$pkg.out" | tail -1 | awk '{print substr($3, 1, length($3)-1)}')

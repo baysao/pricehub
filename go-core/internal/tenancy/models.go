@@ -85,6 +85,14 @@ func (s *TenantStore) ProvisionSignup(ctx context.Context, userID, email string)
 	if err != nil {
 		return Workspace{}, Project{}, false, err
 	}
+	// G3 funnel: the signup event is atomic with provisioning (first-only per
+	// workspace; the events table is shared funnel infra written by tenancy for
+	// signup and by the key plane for first_api_call).
+	if _, err = tx.Exec(ctx,
+		`INSERT INTO events (workspace_id, kind) VALUES ($1, 'signup')
+		 ON CONFLICT (workspace_id, kind) DO NOTHING`, ws.ID); err != nil {
+		return Workspace{}, Project{}, false, err
+	}
 	if err = tx.Commit(ctx); err != nil {
 		return Workspace{}, Project{}, false, err
 	}
