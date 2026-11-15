@@ -15,10 +15,10 @@ status = "not_started"
 phases = 7
 
 [phase]
-number = 1
-name = "Contract annex & repo scaffold"
-status = "in_progress"
-plans_completed = 2
+number = 2
+name = "Auth, tenancy & API keys"
+status = "planning"
+plans_completed = 0
 
 [loop]
 position = "IDLE"
@@ -31,4 +31,4 @@ groom = true
 [stats]
 total_plans = 4
 total_phases = 0
-last_activity = "2026-11-16T00:35:00+07:00"
+last_activity = "2026-11-16T00:45:00+07:00"
