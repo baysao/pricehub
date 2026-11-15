@@ -63,3 +63,9 @@ with a new entry that names the old id. -->
 - **Decision:** All local container operations (compose config, build, run) go through `kiri` (docker-compatible CLI; `.paul/config.md` tools.container = kiri). The docker CLI is the fallback only when kiri is unreachable. GitHub Actions runners keep `docker compose` — kiri is not available there. Plans' verify commands that say `docker compose` run locally as `kiri compose`, recorded as an auto-fixed deviation, not a plan rewrite.
 - **Why:** Owner directive ("we use kiri replace docker") + existing config.md setting; the local docker daemon is not running and need not be.
 - **Evidence:** `kiri --help` (docker command compatibility: build, compose, run, ps); owner interruption 2026-11-16 during 01-02 verification.
+
+## D-011: Production service domain is pricehub.giaodich.online
+- **Date:** 2026-11-16  **Plan:** 01-02 (post-unify, owner directive)  **Status:** decided
+- **Decision:** The production service (core API + dashboard behind caddy) serves at `pricehub.giaodich.online`. The caddy site block uses that hostname with ACME TLS; the ACME contact email stays an operator-fill placeholder in the Caddyfile. Any earlier placeholder hostname (api.pricehub.vn) is superseded.
+- **Why:** Owner directive; the domain belongs to the operator's giaodich.online zone, so DNS + TLS ownership already exists.
+- **Evidence:** Owner directive 2026-11-16; ops/caddy/Caddyfile updated in the same commit.

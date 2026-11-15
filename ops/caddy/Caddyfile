@@ -1,8 +1,9 @@
-# pricehub TLS termination (spec item 54).
+# pricehub TLS termination (spec item 54; D-011: production domain).
 # Public plane only: the internal (ingest) and admin planes are not routed here.
+# ACME contact: operator fills a real mailbox before first deploy.
 
-api.pricehub.vn {
-	tls acme@example.com
+pricehub.giaodich.online {
+	tls acme@pricehub.giaodich.online
 	encode zstd
 
 	handle /api/* {
