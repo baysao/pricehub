@@ -67,4 +67,6 @@ kind = "decision"
 origin = "security review (SEC-002)"
 owner = "owner"
 blocking = "phase-00-exit"
+status = "done"
+note = "Discharged 2026-11-15 by the row's sanctioned removal path: the three dead links removed (HTML comment in the footer records that real pages arrive with the Phase 2 consent gate, spec CUJ1); check passes bare, footer regression clean. Re-add links only when real destinations exist."
 check = { type = "command", run = "bash -c \"! grep -q '<li><a href=\"#\"' gate0/index.html\"", expect = "exit 0" }
