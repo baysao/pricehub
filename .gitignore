@@ -21,6 +21,7 @@ __pycache__/
 # Go
 *.test
 coverage.out
+cover_*.out
 
 # MT5 terminal data (Windows VPS; never durable, never backed up here)
 MT5*/
