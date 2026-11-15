@@ -1,0 +1,6 @@
+# GATE0-TRACKER.csv — Gate 0 demand artifact tracker (pricehub)
+# Columns match every field the page's submission template emits. One row per submission (commitment or presale).
+# status vocabulary: new / paid / commitment / closed-lost
+# Counting rules: see gate0/README.md
+recorded_at,contact_channel,contact_handle,feed_requested,provenance_sensitivity,commitment_type,memo_code,amount_vnd,transfer_confirmed,confirmation_date,status,notes
+# 2026-11-16T09:00:00+07:00,zalo,0901234567,EXN,nice,presale,PHEXN261116,750000,y,2026-11-16,paid,example row: remove the leading # and edit the values when recording the first real entry

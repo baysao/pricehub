@@ -1,0 +1,20 @@
+# .paul/ledger.toml — Session history for cost/time attribution
+# Append-only. One row per session, for cost/time attribution.
+
+[[entry]]
+action = "plan"
+phase = 0
+plan = "00-01"
+at = "2026-11-15T20:45:53+07:00"
+
+[[entry]]
+action = "apply"
+phase = 0
+plan = "00-01"
+at = "2026-11-15T21:26:12+07:00"
+
+[[entry]]
+action = "unify"
+phase = 0
+plan = "00-01"
+at = "2026-11-15T22:04:47+07:00"

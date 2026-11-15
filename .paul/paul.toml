@@ -1,0 +1,34 @@
+name = "pricehub"
+version = "0.0.0"
+status = "active"
+path = "pricehub"
+tags = []
+
+[paul]
+version = "1.4"
+source = "https://chrisai.cv/skool"
+
+[milestone]
+name = "v0.1 MVP Sandbox"
+version = "0.1.0"
+status = "not_started"
+phases = 7
+
+[phase]
+number = 0
+name = "Gates & demand landing"
+status = "in_progress"
+plans_completed = 1
+
+[loop]
+position = "IDLE"
+plan = "00-01"
+plan_path = "phases/00-gates-demand-landing/00-01-PLAN.md"
+
+[satellite]
+groom = true
+
+[stats]
+total_plans = 1
+total_phases = 0
+last_activity = "2026-11-15T22:04:47+07:00"

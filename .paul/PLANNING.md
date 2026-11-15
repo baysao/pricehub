@@ -12,7 +12,7 @@ seed_source: "https://chrisai.cv/skool"
 > Building a normalized multi-broker market data API (REST + SSE; WebSocket deferred behind a paying-customer trigger) over company-operated MetaTrader 5 terminals for Vietnamese fintech developers and businesses — one schema for many brokers, a Google-login dashboard, and Vietnam-native payments (VietQR/MoMo/ZaloPay).
 
 **Created:** 2026-11-15
-**Revised:** 2026-11-15 — EGM Goldfish resolve applied (21 fixes; report: `.paul/design/reviews/pricehub/goldfish_review_report.md`); same day — WS→SSE amendment per design-spec ruling (WebSocket deferred behind a paying-customer trigger; spec: `.paul/design/specs/pricehub.md`)
+**Revised:** 2026-11-15 — EGM Goldfish resolve applied (21 fixes; report: `.paul/design/reviews/pricehub/goldfish_review_report.md`); same day — WS→SSE amendment per design-spec ruling (WebSocket deferred behind a paying-customer trigger; spec: `.paul/design/specs/pricehub.md`); same day — **OQ7/OQ8/OQ17 resolved** (flat ~$30/mo all-feeds plan, 7-day trial, zero-grace trial expiry + 72-h payer renewal window, call-counter metering; Design Decision #15)
 **Type:** Application
 **Stack:** Go (core API/stream gateway) · Python + mt5api (Windows collector) · TypeScript/Next.js (dashboard) · PostgreSQL (control plane only) · in-process RAM quote cache · Docker Compose on Vietnam-region VPS
 **Skill Loadout:** PAUL (managed build) · ui-ux-pro-max (optional, frontend phases) · AEGIS declined by user decision
@@ -69,7 +69,7 @@ Developers and businesses that need market prices (dashboards, apps, alerts) mus
 - **Current:** none — new capability
 - **Target:** < 10 minutes for 60% of new signups in month 1
 - **Measured:** server-side event log (auth, key creation, first 200 on data endpoint), reviewed weekly; no quote payloads logged
-- **Precondition:** this metric stands **only if Open Question #7 resolves to a trial/free tier** (live access without payment). If OQ7 resolves to "no trial," the metric is redefined before Phase 1 build: either "signup → first call within 24 h of payment confirmation" or a synthetic demo feed is added for the first-call path. Without a trial, a manual VietQR payment cannot fit inside 10 minutes and the metric is unachievable by design.
+- **Precondition (resolved 2026-11-15):** the metric **stands** — OQ7 resolved to a 7-day live-data trial, so the first authenticated call fits inside 10 minutes. Metric-definition note (review): multi-account trial churn inflates the signup denominator — document the noise in the metric definition rather than building anti-abuse machinery before a real abuser exists.
 
 ### Secondary Metrics
 
@@ -313,7 +313,7 @@ Degradation rules: MT5 feed down → per-feed status, no cross-broker fallback; 
 - **Build:** one of — a priced landing page with a waitlist; or qualified discovery conversations in VN fintech/quant/signal-dev communities; or best: a concierge presale (one feed, one endpoint, manual SePay invoice, hand-issued API key).
 - **Testable:** a written demand artifact exists.
 - **Outcome:** evidence that anyone wants to pay, before the platform is built.
-- **Accept:** ≥ 5 presales (real VND transferred) or ≥ 10 named commitments from the target community — recorded before Phase 0's supply work begins. Gate 0 can kill the project while it is still free to kill; its outcome also rules on the deferred strategic alternatives (Product-B billing-rail wedge; minimum-slice re-scope) recorded in `.paul/design/concepts_brief.md`.
+- **Accept:** ≥ 5 presales (real VND transferred) or ≥ 10 named commitments from the target community — recorded before Phase 0's supply work begins. **The instrument is per-feed-shaped (adopted from review):** the presale/landing asks "which feed do you need first?" (GTC / Exness / Vantage / …) — the pick is the demand attribution that a flat all-feeds price cannot provide, and it is what lets Gate 0 settle Alternative A (buy vs operate). Gate 0 can kill the project while it is still free to kill; its outcome also rules on the deferred strategic alternatives (Product-B billing-rail wedge; minimum-slice re-scope) recorded in `.paul/design/concepts_brief.md`.
 
 ### Phase 0: Validation & partner verification (no customer-facing code)
 
@@ -445,7 +445,8 @@ Degradation rules: MT5 feed down → per-feed status, no cross-broker fallback; 
 11. **MoMo/ZaloPay hidden until merchant-approved** — channel appears in checkout only after production integration + webhook verification (PRD PAY-01, §18).
 12. **Gate 0 demand artifact precedes Phase 0 spend** — cheap, reversible demand test (landing page / presale / discovery conversations); its outcome also rules on the deferred Product-B wedge and minimum-slice alternatives.
 13. **Contract annex before endpoint code** — one artifact (error model, SSE stream contract with WS schemas reserved, closed transition tables, metric definitions, alerting) prevents half the identified contract gaps from becoming improvisation decisions.
-14. **Phase 2 feed expansion is demand-gated, not verification-gated** — feed N added only when feed N−1's revenue covers its marginal cost, or the operator explicitly accepts the loss.
+14. **Phase 2 feed expansion is demand-gated, not verification-gated** — expansion proceeds when aggregate MRR covers the fleet's marginal cost, or the operator explicitly accepts the loss. Per-feed demand attribution comes from the edges, not billing: the Gate 0 presale feed-pick and per-feed usage counters (amended 2026-11-15 after OQ7 resolution — flat all-feeds billing has no per-feed revenue line).
+15. **OQ7 resolution — monetization shape (2026-11-15):** single flat plan, ~US$30/month (pinned to integer VND ≈750,000 before checkout build), **all live feeds included** — workspace-level all-feeds grant checked against the plan spec at request time; 7-day trial entitlement granted at signup (no card capture — per-invoice rails); trial expiry = **zero-grace full dark** (no free tier); **paying-customer renewal = 72-hour "renewal due" serve window post-`current_period_end`** (the `past_due` edge lives — zero grace applies to trial expiry only, adopted from review); metering = call counter for the usage view + one per-plan rate limit (mechanism in the contract annex; values are plan config until usage data exists). Landing line sells the differentiator, not breadth: "Exness's own XAUUSD quotes, provenance-tagged — 750,000₫/month after your 7-day trial."
 
 ---
 
@@ -457,8 +458,8 @@ Degradation rules: MT5 feed down → per-feed status, no cross-broker fallback; 
 4. Distribution-rights scope per feed: end-user display, regions, downstream redistribution (§17.7) — Phase 0 (formality per operator ruling).
 5. MT5 terminal disk-write findings and final storage-claim wording (§17.8) — Phase 0.
 6. International customers in V1: confirm VN-only default (§17.9) — before Phase 2.
-7. **Pricing, plans, cycles, trial/free tier, AND the metering unit** (per call / per symbol / stream session-minutes; quota dimensions: rate, concurrent stream sessions, symbols/request) — moved up: **before metric approval and Phase 1 checkout build** (was: before checkout build).
-8. Grace period after subscription expiry (§17.11) — before Phase 2.
+7. **RESOLVED 2026-11-15** — single flat plan ~US$30/mo (integer VND pinned before checkout), all live feeds included, 7-day trial at signup (no card), metering = call counter + per-plan rate limit (values = config). See Design Decision #15. Remaining sub-item: pin the exact integer VND price before Phase 1 checkout build.
+8. **RESOLVED 2026-11-15** — trial expiry: zero-grace full dark; paying-customer renewal: 72-hour "renewal due" serve window post-`current_period_end` (adopted from review — manual bank rails lag days). See Design Decision #15.
 9. Refund / short-pay / overpay / late-payment policy (§17.12) — before Phase 2.
 10. Invoice/e-invoice compliance and business-info collection, **including the Invoice entity numbering scheme** (§17.13) — before Phase 2.
 11. Dashboard default locale (vi assumed) — before Phase 1 UI build.
@@ -467,7 +468,7 @@ Degradation rules: MT5 feed down → per-feed status, no cross-broker fallback; 
 14. `feed_id`↔provider binding: permanent SKU with disclosed provider swap, or bound forever — before Phase 2 public launch.
 15. Fallback receiving account / business account for billing-SPOF mitigation — before Phase 2.
 16. VN-only enforcement point: pre-signup copy vs checkout vs geo-block; what a non-VN visitor sees at each step — before Phase 1 UI build.
-17. Pre-payment evaluation surface: which endpoints a zero-entitlement account can query and with what data (trial decision in OQ7 interacts) — with OQ7.
+17. **RESOLVED 2026-11-15** — the 7-day trial IS the pre-payment evaluation surface: live queries on all feeds during trial; post-trial zero-entitlement = dark (data plane only — dashboard/billing stay reachable). Operator option noted: playground against a collector-sim demo feed for expired accounts.
 18. Admin view scope: operator staff in a separate workspace vs elevated customers — before Phase 1 dashboard build.
 
 ---

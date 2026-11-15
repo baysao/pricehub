@@ -1,0 +1,137 @@
+---
+description: "Normalized multi-broker market data API (MT5 feeds) with Vietnam-native billing, sold per feed"
+type: Project
+about: "pricehub"
+---
+
+# pricehub
+
+## What This Is
+
+A market-data SaaS for Vietnamese fintech developers: the company operates MetaTrader 5 terminals connected to broker feeds (candidates: GTC, Markets4you, Exness, Vantage, RoboForex), normalizes their quotes into one versioned API schema, and sells access per **feed** (one provider + one MT5 server + one account pool) through REST and best-effort SSE, with server-verified Vietnam-native billing (dynamic VietQR via SePay; MoMo/ZaloPay only after merchant approval).
+
+## Core Value
+
+VN fintech developers get broker-specific XAUUSD/BTCUSD quotes from many feeds through one API with per-quote provenance — without operating MT5 infrastructure — and can pay with VietQR/MoMo/ZaloPay when foreign billing rails exclude them.
+
+## Current State
+
+| Attribute | Value |
+|-----------|-------|
+| Type | Application |
+| Version | 0.0.0 |
+| Status | Initializing (planning graduated 2026-11-15) |
+| Last Updated | 2026-11-15 |
+
+## Requirements
+
+### Core Features
+
+- Google OIDC signup/login → workspace + roles + API keys (hashed, shown once); activation metric: signup → first authenticated call < 10 min for 60% of month-1 signups (conditional on OQ7 trial decision)
+- Feed data plane: verified feed serves XAUUSD/BTCUSD via REST latest-quote + best-effort SSE; per-quote provenance (provider, feed, route generation, three timestamps, ages, statuses); in-feed failover emitting `source_changed`; Bid/Ask never mixed across routes/brokers
+- Billing: dynamic VietQR checkout (env-pinned order_code, integer minor units), SePay webhook idempotent activation only on backend-confirmed payment, reconciliation cron covering expired-unreconciled orders, admin queue with AuditEvent
+- No durable market-data payloads anywhere (RAM cache only, precise invariant enforced by test); contract annex (`CONTRACT.md`) precedes all endpoint code
+- Honest product surface: must-SAY disclosure checklist mapped to customer surfaces; vi/en dashboard with 8 views
+
+### Validated (Shipped)
+
+None yet.
+
+### Active (In Progress)
+
+None yet.
+
+### Planned (Next)
+
+- Phase 0: Gate 0 demand artifact (≥ 5 presales or ≥ 10 named commitments) + Phase 0 partner verification gates (see ROADMAP)
+- Phase 1+: contract annex, auth/tenancy, billing, data plane, dashboard, ops — see ROADMAP
+
+### Out of Scope
+
+- Trading/order placement; cross-broker composite feed or best bid/offer
+- Tick history/candles storage, replay, tick-completeness guarantees; customer SLA
+- Auto-renewing subscriptions via QR/wallet (per-invoice, manual renewal)
+- International customers + card payments (Phase 3); customer-operated MT5 (Phase 3); MFA/SSO (P1)
+- Deferred per operator ruling, revisited after Gate 0: Product-B billing-rail pivot; minimum-slice re-scope
+
+## Target Users
+
+**Primary:** VN fintech developers building dashboards/apps/alerts — comfortable with REST/WebSocket, need per-feed quotes with clear freshness semantics.
+**Secondary:** Businesses integrating multiple broker feeds with one schema and one bill; workspace owners/billing admins paying via bank QR.
+
+## Context
+
+**Business Context:** Operator holds broker accounts and asserts redistribution rights are settled (user-owned risk, documented per feed in Phase 0 as formality). Demand is unvalidated — Gate 0 precedes all verification spend. Payment rails: SePay (free tier 50 txns/mo, then 120k VND/mo) + dynamic VietQR; receiving-bank compatibility is a Phase 0 gate.
+**Technical Context:** Greenfield monorepo (Go core / Python collector / Next.js dashboard — see ROADMAP). MT5 runs only on Windows; collector is outbound-only. VN-region VPS hosting first. Design doc: `.paul/design/specs/pricehub.md` (single source for the build); EGM review reports under `.paul/design/reviews/pricehub/`.
+
+## Constraints
+
+### Technical Constraints
+
+- MT5 terminals require Windows VPS (VN region); collector dials out over TLS only — no inbound ports; broker credentials never leave the VPS
+- No market-data payloads in any durable store (DB, backups, logs, queues) — automated storage-policy test
+- Collector↔core ingest protocol versioned with N-1 window; customer APIs all under `/v1`
+- Single-VPS ceilings documented not promised (egress-bound, ~1,000+ concurrent streams known limit)
+
+### Business Constraints
+
+- Gate 0 demand artifact gates all Phase 0 spend; Phase 2 feed expansion is demand-gated (~400–600k VND/mo marginal cost per consolidated VPS ≈ 2–3 subscribers at 199k VND ARPU)
+- Payment channels hidden until merchant-approved + production-webhook-tested
+- SePay free tier = 50 inbound transactions/month; Google OAuth consent screen must be published to Production before Phase 1 signup traffic
+
+### Compliance Constraints
+
+- VN e-invoice compliance before Phase 2 (Invoice numbering scheme decision, OQ10)
+- Financial records (payments/invoices) retained per law — immutable plan versions; market-data exclusion unaffected
+
+## Key Decisions
+
+| Decision | Rationale | Date | Status |
+|----------|-----------|------|--------|
+| Unified = normalization + in-feed failover, no cross-broker mixing | Provenance honesty; composite is P2 with own PRD | 2026-11-15 | Active |
+| Stack split: Python/mt5api collector (Windows), Go core, Next.js dashboard | MT5 constraint + team skills (Go/TS) + workload fit | 2026-11-15 | Active |
+| VN-region VPS first, global later | Latency/residency/cost; Docker keeps core portable | 2026-11-15 | Active |
+| SePay + dynamic VietQR for bank channel | Near-zero cost, sandbox, backend-confirmed payment; aggregator fees deferred | 2026-11-15 | Active |
+| Entitlement only after server-confirmed payment | Redirect/screenshot/claim never activates | 2026-11-15 | Active |
+| No durable market-data payloads (RAM cache, TTL 30 s default) | PRD storage policy; precise metadata carve-out wording | 2026-11-15 | Active |
+| Collector outbound-only; three auth planes (OIDC session / API key / stream token) | PRD DATA-03; Google tokens never substitute API keys | 2026-11-15 | Active |
+| V1 WebSocket deferred → REST + SSE | Operator ruling 2026-11-15; WS = largest speculative surface; annex keeps WS schemas reserved | 2026-11-15 | Active |
+| Gate 0 demand artifact before Phase 0 spend; Phase 2 expansion demand-gated | Cheapest kill-switch; economics discipline | 2026-11-15 | Active |
+| Contract annex before endpoint code | One artifact prevents the identified contract gaps | 2026-11-15 | Active |
+
+## Success Metrics
+
+| Metric | Target | Current | Status |
+|--------|--------|---------|--------|
+| Activation (signup → first authenticated call) | < 10 min, 60% of month-1 signups (conditional on OQ7 trial) | - | Not started |
+| `needs_reconciliation` rate | < 5% of payments monthly | - | Not started |
+| Poll success per feed (internal, not SLA) | ≥ 99% while market open (definition per contract annex) | - | Not started |
+| Gate 0 demand artifact | ≥ 5 presales (real VND) or ≥ 10 named commitments | 0 | In progress (Phase 0) |
+
+## Tech Stack / Tools
+
+| Layer | Technology | Notes |
+|-------|------------|-------|
+| Collector | Python + `mt5api` (Windows VPS, VN region) | Evaluated in Phase 0; swappable adapter |
+| Core API | Go (Linux VPS, Docker Compose) | REST + SSE + billing; PostgreSQL control plane only |
+| Dashboard | Next.js + Tailwind + shadcn/ui (vi/en) | Visual direction: one-motif seed 1031134619 (`.taste-skill/direction.json`) |
+| Payments | SePay webhook + dynamic VietQR | MoMo/ZaloPay after merchant approval |
+| Auth | Google OIDC (PKCE) | Session cookies; consent screen published to Production |
+| Hosting | VN-region VPS (Linux + Windows) | Docker Compose; Caddy TLS; externally hosted status page |
+
+## Links
+
+| Resource | Path/URL |
+|----------|----------|
+| Design doc (build brief) | `.paul/design/specs/pricehub.md` |
+| Planning depth | `.paul/PLANNING.md` |
+| EGM review reports | `.paul/design/reviews/pricehub/` |
+| PRD / payment research | `docs/prd.md` / `docs/qr.md` |
+| Visual direction | `.taste-skill/direction.json` |
+
+## Skill Integration Quick Reference
+
+Active map: `.paul/SPECIAL-FLOWS.md` (pstack preset + uxui kit preset, applied 2026-11-15). Required rows: poteto-mode (apply-start), architect (per-task), cstack-reflect (post-apply), reflect (unify), and the uxui design rows on UI phases. Session rules R-4/R-5: deferred work → `.paul/DEBT.toml`; evaluate the store at every gate.
+
+---
+*Created: 2026-11-15 (populated from SEED PLANNING.md + EGM design doc)*

@@ -3,6 +3,25 @@
 * **Author:** Vu Tran (operator) — SEED ideation + EGM brainstorm
 * **Date:** 2026-11-15
 
+---
+
+## Round 2 — OQ7 pricing/trial/metering drill (2026-11-15)
+
+**Hypothesis ruled in drill:** single flat plan ~US$30/mo (integer VND ≈750–780k pinned before checkout), all live feeds included; 7-day trial entitlement at signup (no card), full dark on expiry, no grace, no free tier; metering = call counter + one per-plan rate limit. Resolves OQ7/OQ8/OQ17.
+
+**Zoom-out lens findings (full report in session; other lenses paused by operator) — operator ruled 2026-11-15: the two must-not-survive items ADOPTED (per-feed-shaped Gate 0 instrument; 72-h payer renewal window, trial stays zero-grace); the four parked recommendations remain pending ruling:**
+
+- **Must-not-survive #1 — Gate 0 instrument mismatch (conditional blocker):** a flat "every feed included" presale validates generic data demand (aggregators serve it at $10–80/mo), not broker-specific demand — it cannot settle Alternative A. Fix at zero cost: make the Gate 0 artifact per-feed-shaped ("which feed do you need first?" is the demand attribution), use the concierge presale (per-feed by construction), or defer OQ7 *structure* until after Gate 0 (the plan's own deadline is "before Phase 1 checkout," which Gate 0 precedes).
+- **Must-not-survive #2 — zero grace for the payer cohort:** correct for trial-expired-never-paid; self-inflicted churn for customers who already paid on manual per-invoice rails (bank transfers lag days). Fix: one extra transition edge — 72 h serve window post-`current_period_end` for payers ("renewal due" status) — vs zero grace for trial expiry. If grace is truly zero, `past_due` is a dead state: delete or mark reserved-with-no-edges.
+- **M — Landing line "every feed included"** collides with feed-as-product disclosure (catalog size 1: "every" = 1) and fights the feed-2 gate (bundle ratchet). Sell the differentiator instead: "Exness's own XAUUSD quotes, provenance-tagged, 750,000₫/month after a 7-day trial"; scope breadth claim to the live catalog; future-feeds promise at most ToS-level.
+- **M — Don't materialize all-feeds entitlement per feed:** resolve at check time from the plan spec (`plan.all_feeds → grant any live feed`); materialize the day a second SKU shape exists. Avoids the "feed live, rows missing" 403 failure mode and the backfill hook.
+- **M — Trial abuse is benign; notification is the hole:** accept metric noise (document in metric definition); no ban surface until a real abuser exists; **pull OQ13 (email provider) forward to "before trial launch"** — a trialist who integrates on day 5 discovers expiry through a dead integration.
+- **N — "One rate-limit number" is false simplification:** rate limit, concurrent-stream cap, and symbols/request are separate knobs; pin the *mechanism* in the annex, keep values as plan/feed config until usage data exists.
+- **N — 750k anchor is cost-derived:** true break-even nearer 2–3 subscribers (shared fixed costs); let Gate 0's feed-pick data inform the final structure (flat vs per-feed SKU).
+- **N (operator's call):** Overview playground can point at the collector-sim as a non-purchasable demo feed — keeps expired accounts a working "see it run" surface for near-zero code.
+
+**What survives:** one plan before demand data; monthly-only; live-data trial resolving OQ17; metering-as-counter (no overage); full dark as the *default* posture; per-invoice no-card constraint respected end to end.
+
 ## Overview
 
 pricehub is a market-data SaaS for Vietnamese fintech developers. The operator runs MetaTrader 5 terminals connected to 4–5 broker feeds (candidates: GTC, Markets4you, Exness, Vantage, RoboForex) and sells normalized XAUUSD/BTCUSD quotes through one versioned REST/WebSocket API. Customers get per-feed provenance (provider, feed, route, timestamps, data age), a Google-login dashboard, API-key access, and Vietnam-native billing (dynamic VietQR via SePay webhook for the bank channel; MoMo/ZaloPay only after merchant approval).

@@ -1,0 +1,2924 @@
+{
+ "url": "gate0/index.html",
+ "at": "2026-11-15T14:14:09.789Z",
+ "allow": [],
+ "viewports": [
+  {
+   "width": 1440,
+   "height": 900,
+   "load": "load",
+   "screens": 6,
+   "filled": [
+    0.8,
+    0.34,
+    0.61,
+    0.33,
+    0.75,
+    0.76
+   ],
+   "motion": {
+    "elements": 1,
+    "css": 1,
+    "transitions": 0,
+    "scripted": 0,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 1440,
+     "h": 900
+    },
+    "page": {
+     "height": 4872,
+     "screens": 5.4,
+     "words": 590,
+     "img": 0,
+     "video": 0,
+     "canvas": 0,
+     "svg": 11,
+     "sections": 8,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 2,
+     "uiAbuse": false,
+     "realPictures": 0,
+     "videoCount": 0,
+     "uiPictures": 1,
+     "pictureSamples": [],
+     "blendText": 0,
+     "sideScrollers": 0,
+     "brokenImages": [],
+     "emoji": [],
+     "videosNoPoster": 0
+    },
+    "hero": {
+     "text": "1.2M+",
+     "words": 1,
+     "chars": 5,
+     "lines": 1,
+     "size": 56,
+     "vw": 3.9,
+     "font": "JetBrains Mono",
+     "weight": 500,
+     "tracking": 0,
+     "leading": 1.1,
+     "upper": false,
+     "italic": false,
+     "mono": true,
+     "align": "left",
+     "position": "left",
+     "widthRatio": 0.23,
+     "top": 602,
+     "tag": "span",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "Giá XAUUSD từ chính Exness, gắn nguồn gốc rõ ràng",
+     "words": 10,
+     "lines": 2,
+     "size": 43.2,
+     "font": "Hanken Grotesk"
+    },
+    "headings": [
+     {
+      "text": "Giá XAUUSD từ chính Exness, gắn nguồn gốc rõ ràng",
+      "words": 10,
+      "chars": 49,
+      "lines": 2,
+      "size": 43.2,
+      "vw": 3,
+      "font": "Hanken Grotesk",
+      "weight": 500,
+      "tracking": 0,
+      "leading": 1.15,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.41,
+      "top": 213,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "3,021.12",
+      "words": 1,
+      "chars": 8,
+      "lines": 1,
+      "size": 32,
+      "vw": 2.2,
+      "font": "JetBrains Mono",
+      "weight": 500,
+      "tracking": 0,
+      "leading": 1.6,
+      "upper": false,
+      "italic": false,
+      "mono": true,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.11,
+      "top": 214,
+      "tag": "span",
+      "kind": "heading"
+     },
+     {
+      "text": "3,021.34",
+      "words": 1,
+      "chars": 8,
+      "lines": 1,
+      "size": 32,
+      "vw": 2.2,
+      "font": "JetBrains Mono",
+      "weight": 500,
+      "tracking": 0,
+      "leading": 1.6,
+      "upper": false,
+      "italic": false,
+      "mono": true,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.11,
+      "top": 214,
+      "tag": "span",
+      "kind": "heading"
+     },
+     {
+      "text": "3,021.23",
+      "words": 1,
+      "chars": 8,
+      "lines": 1,
+      "size": 32,
+      "vw": 2.2,
+      "font": "JetBrains Mono",
+      "weight": 500,
+      "tracking": 0,
+      "leading": 1.6,
+      "upper": false,
+      "italic": false,
+      "mono": true,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.11,
+      "top": 214,
+      "tag": "span",
+      "kind": "heading"
+     },
+     {
+      "text": "1.2M+",
+      "words": 1,
+      "chars": 5,
+      "lines": 1,
+      "size": 56,
+      "vw": 3.9,
+      "font": "JetBrains Mono",
+      "weight": 500,
+      "tracking": 0,
+      "leading": 1.1,
+      "upper": false,
+      "italic": false,
+      "mono": true,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.23,
+      "top": 602,
+      "tag": "span",
+      "kind": "heading"
+     },
+     {
+      "text": "4",
+      "words": 1,
+      "chars": 1,
+      "lines": 1,
+      "size": 56,
+      "vw": 3.9,
+      "font": "JetBrains Mono",
+      "weight": 500,
+      "tracking": 0,
+      "leading": 1.1,
+      "upper": false,
+      "italic": false,
+      "mono": true,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.23,
+      "top": 602,
+      "tag": "span",
+      "kind": "statement"
+     },
+     {
+      "text": "99.2%",
+      "words": 1,
+      "chars": 5,
+      "lines": 1,
+      "size": 56,
+      "vw": 3.9,
+      "font": "JetBrains Mono",
+      "weight": 500,
+      "tracking": 0,
+      "leading": 1.1,
+      "upper": false,
+      "italic": false,
+      "mono": true,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.23,
+      "top": 602,
+      "tag": "span",
+      "kind": "statement"
+     },
+     {
+      "text": "218ms",
+      "words": 1,
+      "chars": 5,
+      "lines": 1,
+      "size": 56,
+      "vw": 3.9,
+      "font": "JetBrains Mono",
+      "weight": 500,
+      "tracking": 0,
+      "leading": 1.1,
+      "upper": false,
+      "italic": false,
+      "mono": true,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.23,
+      "top": 602,
+      "tag": "span",
+      "kind": "statement"
+     },
+     {
+      "text": "Ba điều chúng tôi cam kết",
+      "words": 6,
+      "chars": 25,
+      "lines": 1,
+      "size": 44,
+      "vw": 3.1,
+      "font": "Hanken Grotesk",
+      "weight": 500,
+      "tracking": 0,
+      "leading": 1.15,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.93,
+      "top": 851,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Giá từ đúng feed broker bạn chọn, không trộn lẫn",
+      "words": 10,
+      "chars": 48,
+      "lines": 2,
+      "size": 36,
+      "vw": 2.5,
+      "font": "Hanken Grotesk",
+      "weight": 500,
+      "tracking": 0,
+      "leading": 1.15,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.42,
+      "top": 946,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Failover trong cùng feed, báo source_changed khi đổi route",
+      "words": 9,
+      "chars": 58,
+      "lines": 2,
+      "size": 36,
+      "vw": 2.5,
+      "font": "Hanken Grotesk",
+      "weight": 500,
+      "tracking": 0,
+      "leading": 1.15,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.42,
+      "top": 1054,
+      "mixedFonts": [
+       "Hanken Grotesk",
+       "JetBrains Mono"
+      ],
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Không lưu lịch sử: bạn tự persist trên hệ thống của mình",
+      "words": 12,
+      "chars": 56,
+      "lines": 2,
+      "size": 36,
+      "vw": 2.5,
+      "font": "Hanken Grotesk",
+      "weight": 500,
+      "tracking": 0,
+      "leading": 1.15,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.42,
+      "top": 1162,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Lấy giá mới nhất, hoặc nhận luồng realtime",
+      "words": 8,
+      "chars": 42,
+      "lines": 2,
+      "size": 44,
+      "vw": 3.1,
+      "font": "Hanken Grotesk",
+      "weight": 500,
+      "tracking": 0,
+      "leading": 1.15,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.38,
+      "top": 1366,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Bạn cần feed nào trước?",
+      "words": 5,
+      "chars": 23,
+      "lines": 1,
+      "size": 44,
+      "vw": 3.1,
+      "font": "Hanken Grotesk",
+      "weight": 500,
+      "tracking": 0,
+      "leading": 1.15,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.93,
+      "top": 1883,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "750.000₫",
+      "words": 1,
+      "chars": 8,
+      "lines": 1,
+      "size": 128,
+      "vw": 8.9,
+      "font": "JetBrains Mono",
+      "weight": 500,
+      "tracking": -0.02,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": true,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.41,
+      "top": 2320,
+      "tag": "p",
+      "kind": "statement"
+     },
+     {
+      "text": "mỗi tháng, mọi feed đang live",
+      "words": 6,
+      "chars": 29,
+      "lines": 1,
+      "size": 36,
+      "vw": 2.5,
+      "font": "Hanken Grotesk",
+      "weight": 500,
+      "tracking": 0,
+      "leading": 1.6,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.33,
+      "top": 2464,
+      "tag": "p",
+      "kind": "statement"
+     },
+     {
+      "text": "Câu hỏi thường gặp",
+      "words": 4,
+      "chars": 18,
+      "lines": 1,
+      "size": 44,
+      "vw": 3.1,
+      "font": "Hanken Grotesk",
+      "weight": 500,
+      "tracking": 0,
+      "leading": 1.15,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.93,
+      "top": 2933,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Feed là gì?",
+      "words": 3,
+      "chars": 11,
+      "lines": 1,
+      "size": 28,
+      "vw": 1.9,
+      "font": "Hanken Grotesk",
+      "weight": 500,
+      "tracking": 0,
+      "leading": 1.15,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.58,
+      "top": 3080,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Dùng thử hoạt động thế nào?",
+      "words": 6,
+      "chars": 27,
+      "lines": 1,
+      "size": 28,
+      "vw": 1.9,
+      "font": "Hanken Grotesk",
+      "weight": 500,
+      "tracking": 0,
+      "leading": 1.15,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.58,
+      "top": 3322,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Tại sao không có lịch sử giá?",
+      "words": 7,
+      "chars": 29,
+      "lines": 1,
+      "size": 28,
+      "vw": 1.9,
+      "font": "Hanken Grotesk",
+      "weight": 500,
+      "tracking": 0,
+      "leading": 1.15,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.58,
+      "top": 3564,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Giữ chỗ cho feed của bạn trước ngày ra mắt.",
+      "words": 10,
+      "chars": 43,
+      "lines": 1,
+      "size": 48,
+      "vw": 3.3,
+      "font": "Hanken Grotesk",
+      "weight": 500,
+      "tracking": 0,
+      "leading": 1.3,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.93,
+      "top": 3851,
+      "tag": "p",
+      "kind": "statement"
+     }
+    ],
+    "headingSummary": {
+     "count": 21,
+     "maxLines": 2,
+     "over2Lines": 0,
+     "statements": 6,
+     "centered": 2,
+     "medianWords": 6,
+     "mixedFontHeadings": 1
+    },
+    "type": {
+     "families": [
+      {
+       "family": "Hanken Grotesk",
+       "share": 0.61,
+       "mono": false
+      },
+      {
+       "family": "JetBrains Mono",
+       "share": 0.39,
+       "mono": true
+      }
+     ],
+     "familyCount": 2,
+     "sizes": [
+      13,
+      14,
+      16,
+      18,
+      28,
+      31,
+      36,
+      43,
+      44,
+      48,
+      56,
+      128
+     ],
+     "sizeCount": 12,
+     "notLoaded": [],
+     "body": {
+      "font": "Hanken Grotesk",
+      "size": 16,
+      "leading": 1.6,
+      "weight": 400,
+      "tracking": 0,
+      "contrast": 5.4
+     },
+     "measureChars": 76,
+     "max": {
+      "size": 128,
+      "vw": 8.9,
+      "font": "JetBrains Mono",
+      "text": "750.000₫"
+     },
+     "monoShare": 0.39,
+     "monoProseShare": 0.29,
+     "monoFamilies": [
+      "JetBrains Mono"
+     ],
+     "monoSamples": [
+      "live",
+      "XAUUSD 3,021.12 / 3,021.34 GTC",
+      "· age 185ms · route gen 4 ·",
+      "XAUUSD 3,021.08 / 3,021.30 Exness",
+      "· age 212ms · route gen 2 ·",
+      "BTCUSD 97,412.50 / 97,413.10 Vantage"
+     ],
+     "microLabels": 0,
+     "microLabelShare": 0,
+     "microSamples": [],
+     "upperShare": 0.05,
+     "centerShare": 0.1,
+     "smallText": 0
+    },
+    "eyebrows": [
+     {
+      "text": "pricehub",
+      "above": "Giá XAUUSD từ chính Exness, gắn nguồn gố",
+      "upper": false,
+      "tracked": false,
+      "mono": false,
+      "pill": false,
+      "size": 18,
+      "top": 160
+     },
+     {
+      "text": "How it works",
+      "above": "Ba điều chúng tôi cam kết",
+      "upper": false,
+      "tracked": false,
+      "mono": true,
+      "pill": false,
+      "size": 13,
+      "top": 822
+     },
+     {
+      "text": "API",
+      "above": "Lấy giá mới nhất, hoặc nhận luồng realti",
+      "upper": true,
+      "tracked": false,
+      "mono": true,
+      "pill": false,
+      "size": 13,
+      "top": 1337
+     },
+     {
+      "text": "Feeds",
+      "above": "Bạn cần feed nào trước?",
+      "upper": false,
+      "tracked": false,
+      "mono": true,
+      "pill": false,
+      "size": 13,
+      "top": 1854
+     },
+     {
+      "text": "Pricing",
+      "above": "750.000₫",
+      "upper": false,
+      "tracked": false,
+      "mono": true,
+      "pill": false,
+      "size": 13,
+      "top": 2283
+     },
+     {
+      "text": "FAQ",
+      "above": "Câu hỏi thường gặp",
+      "upper": true,
+      "tracked": false,
+      "mono": true,
+      "pill": false,
+      "size": 13,
+      "top": 2904
+     },
+     {
+      "text": "feed",
+      "above": "Feed là gì?",
+      "upper": false,
+      "tracked": false,
+      "mono": true,
+      "pill": true,
+      "size": 13,
+      "top": 3016
+     },
+     {
+      "text": "trial",
+      "above": "Dùng thử hoạt động thế nào?",
+      "upper": false,
+      "tracked": false,
+      "mono": true,
+      "pill": true,
+      "size": 13,
+      "top": 3257
+     },
+     {
+      "text": "history",
+      "above": "Tại sao không có lịch sử giá?",
+      "upper": false,
+      "tracked": false,
+      "mono": true,
+      "pill": true,
+      "size": 13,
+      "top": 3499
+     }
+    ],
+    "numbered": [],
+    "color": {
+     "bodyBg": "#133621",
+     "bodyBgHsl": {
+      "h": 144,
+      "s": 0.48,
+      "l": 0.14
+     },
+     "dark": true,
+     "sectionBgs": [
+      {
+       "color": "#1a4429",
+       "top": 1774,
+       "hsl": {
+        "h": 141,
+        "s": 0.45,
+        "l": 0.18
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#f4d96c",
+       "share": 0.69
+      },
+      {
+       "color": "#b8aa62",
+       "share": 0.16
+      },
+      {
+       "color": "#b3a55e",
+       "share": 0.13
+      },
+      {
+       "color": "#133621",
+       "share": 0.02
+      }
+     ],
+     "button": {
+      "bg": "#133621",
+      "hsl": {
+       "h": 144,
+       "s": 0.48,
+       "l": 0.14
+      },
+      "fg": "#f4d96c"
+     },
+     "lowContrast": []
+    },
+    "buttons": {
+     "count": 9,
+     "inHero": 2,
+     "radius": 16,
+     "height": 44,
+     "withShadow": 0,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "Tạm dừng",
+      "Dùng thử miễn phí 7 ngày"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 0,
+     "shadowOverlay": 0,
+     "shadowSamples": [],
+     "gradients": 0,
+     "scrims": 0,
+     "gradientSamples": [],
+     "gradientText": 0,
+     "hairlines": 5,
+     "hairlineSamples": [
+      "li.feature 1344px",
+      "li.feature 1344px",
+      "li.feature 1344px",
+      "div.tablist 754px",
+      "footer.footer 1440px"
+     ],
+     "outlinedBoxes": 6,
+     "dashed": 0,
+     "blurred": 0,
+     "roundedBoxes": 10,
+     "boxRadius": 16,
+     "squareMedia": 0,
+     "roundedMedia": 0,
+     "mediaRadius": 0,
+     "textShadow": 0,
+     "cardRows": [
+      {
+       "count": 4,
+       "iconTopped": true,
+       "rounded": true,
+       "top": 1965
+      }
+     ]
+    },
+    "heroMedia": [],
+    "nav": {
+     "links": 0,
+     "fixed": false,
+     "height": 44,
+     "floatingPill": false,
+     "blur": false
+    },
+    "fontsLoaded": [
+     "hanken grotesk",
+     "jetbrains mono"
+    ]
+   },
+   "layout": {
+    "viewport": {
+     "w": 1440,
+     "h": 900
+    },
+    "pageH": 4872,
+    "margins": {
+     "left": 48,
+     "right": 48
+    },
+    "sections": [
+     {
+      "sel": "section.hero",
+      "tag": "section",
+      "top": 48,
+      "height": 514,
+      "words": 62,
+      "media": 1,
+      "middle": 90,
+      "heading": {
+       "text": "Giá XAUUSD từ chính Exness, gắn nguồn gốc rõ ràng",
+       "size": 43,
+       "tag": "h1"
+      },
+      "left": 48,
+      "right": 126,
+      "textLeft": 88,
+      "textRight": 126,
+      "fullBleed": false,
+      "footer": false,
+      "hero": true,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section.stats.surface",
+      "tag": "section",
+      "top": 562,
+      "height": 196,
+      "words": 32,
+      "media": 0,
+      "middle": 241,
+      "heading": {
+       "text": "1.2M+",
+       "size": 56,
+       "tag": "span"
+      },
+      "left": 48,
+      "right": 204,
+      "textLeft": 48,
+      "textRight": 204,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section.features",
+      "tag": "section",
+      "top": 758,
+      "height": 500,
+      "words": 40,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Ba điều chúng tôi cam kết",
+       "size": 44,
+       "tag": "h2"
+      },
+      "left": 48,
+      "right": 885,
+      "textLeft": 48,
+      "textRight": 885,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section#api.section",
+      "tag": "section",
+      "top": 1257,
+      "height": 517,
+      "words": 68,
+      "media": 0,
+      "middle": 78,
+      "heading": {
+       "text": "Lấy giá mới nhất, hoặc nhận luồng realtime",
+       "size": 44,
+       "tag": "h2"
+      },
+      "left": 48,
+      "right": 258,
+      "textLeft": 48,
+      "textRight": 258,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section#feeds.section.surface",
+      "tag": "section",
+      "top": 1774,
+      "height": 429,
+      "words": 36,
+      "media": 0,
+      "middle": 12,
+      "heading": {
+       "text": "Bạn cần feed nào trước?",
+       "size": 44,
+       "tag": "h2"
+      },
+      "left": 48,
+      "right": 48,
+      "textLeft": 48,
+      "textRight": 211,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section#gia.section.pricing",
+      "tag": "section",
+      "top": 2203,
+      "height": 621,
+      "words": 42,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "750.000₫",
+       "size": 128,
+       "tag": "p"
+      },
+      "left": 423,
+      "right": 423,
+      "textLeft": 423,
+      "textRight": 423,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section.section",
+      "tag": "section",
+      "top": 2824,
+      "height": 947,
+      "words": 125,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Câu hỏi thường gặp",
+       "size": 44,
+       "tag": "h2"
+      },
+      "left": 48,
+      "right": 746,
+      "textLeft": 48,
+      "textRight": 746,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section#dang-ky.cta.surface",
+      "tag": "section",
+      "top": 3771,
+      "height": 618,
+      "words": 62,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Giữ chỗ cho feed của bạn trước ngày ra mắt.",
+       "size": 48,
+       "tag": "p"
+      },
+      "left": 48,
+      "right": 439,
+      "textLeft": 48,
+      "textRight": 439,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "footer.footer",
+      "tag": "footer",
+      "top": 4389,
+      "height": 483,
+      "words": 12,
+      "media": 1,
+      "middle": 0,
+      "heading": null,
+      "left": 48,
+      "right": 48,
+      "textLeft": 48,
+      "textRight": 48,
+      "fullBleed": false,
+      "footer": true,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     }
+    ],
+    "gaps": [],
+    "h1s": [
+     {
+      "text": "Giá XAUUSD từ chính Exness, gắn nguồn gốc rõ ràng",
+      "size": 43,
+      "top": 213,
+      "firstScreen": true
+     }
+    ],
+    "edgeText": [],
+    "edges": [
+     {
+      "x": 48,
+      "n": 5
+     },
+     {
+      "x": 88,
+      "n": 1
+     }
+    ],
+    "leftBlocks": 6,
+    "bodySize": 16,
+    "stage": false,
+    "explains": true,
+    "slivers": [],
+    "voidShare": 0.12,
+    "voidBox": {
+     "x": 180,
+     "y": 720,
+     "w": 1260,
+     "h": 120
+    }
+   },
+   "app": null,
+   "consoleErrors": []
+  },
+  {
+   "width": 768,
+   "height": 1024,
+   "load": "load",
+   "screens": 5,
+   "filled": [
+    0.85,
+    0.56,
+    0.63,
+    0.52,
+    0.7
+   ],
+   "motion": {
+    "elements": 1,
+    "css": 1,
+    "transitions": 0,
+    "scripted": 0,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 768,
+     "h": 1024
+    },
+    "page": {
+     "height": 5018,
+     "screens": 4.9,
+     "words": 590,
+     "img": 0,
+     "video": 0,
+     "canvas": 0,
+     "svg": 11,
+     "sections": 8,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 2,
+     "uiAbuse": false,
+     "realPictures": 0,
+     "videoCount": 0,
+     "uiPictures": 1,
+     "pictureSamples": [],
+     "blendText": 0,
+     "sideScrollers": 0,
+     "brokenImages": [],
+     "emoji": [],
+     "videosNoPoster": 0
+    },
+    "hero": {
+     "text": "Giá XAUUSD từ chính Exness, gắn nguồn gốc rõ ràng",
+     "words": 10,
+     "chars": 49,
+     "lines": 2,
+     "size": 28,
+     "vw": 3.6,
+     "font": "Hanken Grotesk",
+     "weight": 500,
+     "tracking": 0,
+     "leading": 1.15,
+     "upper": false,
+     "italic": false,
+     "mono": false,
+     "align": "left",
+     "position": "left",
+     "widthRatio": 0.57,
+     "top": 213,
+     "tag": "h1",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "Giá XAUUSD từ chính Exness, gắn nguồn gốc rõ ràng",
+     "words": 10,
+     "lines": 2,
+     "size": 28,
+     "font": "Hanken Grotesk"
+    },
+    "headings": [
+     {
+      "text": "Giá XAUUSD từ chính Exness, gắn nguồn gốc rõ ràng",
+      "words": 10,
+      "chars": 49,
+      "lines": 2,
+      "size": 28,
+      "vw": 3.6,
+      "font": "Hanken Grotesk",
+      "weight": 500,
+      "tracking": 0,
+      "leading": 1.15,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.57,
+      "top": 213,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "1.2M+",
+      "words": 1,
+      "chars": 5,
+      "lines": 1,
+      "size": 32,
+      "vw": 4.2,
+      "font": "JetBrains Mono",
+      "weight": 500,
+      "tracking": 0,
+      "leading": 1.1,
+      "upper": false,
+      "italic": false,
+      "mono": true,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.22,
+      "top": 1030,
+      "tag": "span",
+      "kind": "statement"
+     },
+     {
+      "text": "4",
+      "words": 1,
+      "chars": 1,
+      "lines": 1,
+      "size": 32,
+      "vw": 4.2,
+      "font": "JetBrains Mono",
+      "weight": 500,
+      "tracking": 0,
+      "leading": 1.1,
+      "upper": false,
+      "italic": false,
+      "mono": true,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.22,
+      "top": 1030,
+      "tag": "span",
+      "kind": "statement"
+     },
+     {
+      "text": "99.2%",
+      "words": 1,
+      "chars": 5,
+      "lines": 1,
+      "size": 32,
+      "vw": 4.2,
+      "font": "JetBrains Mono",
+      "weight": 500,
+      "tracking": 0,
+      "leading": 1.1,
+      "upper": false,
+      "italic": false,
+      "mono": true,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.22,
+      "top": 1030,
+      "tag": "span",
+      "kind": "statement"
+     },
+     {
+      "text": "218ms",
+      "words": 1,
+      "chars": 5,
+      "lines": 1,
+      "size": 32,
+      "vw": 4.2,
+      "font": "JetBrains Mono",
+      "weight": 500,
+      "tracking": 0,
+      "leading": 1.1,
+      "upper": false,
+      "italic": false,
+      "mono": true,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.22,
+      "top": 1030,
+      "tag": "span",
+      "kind": "statement"
+     },
+     {
+      "text": "Ba điều chúng tôi cam kết",
+      "words": 6,
+      "chars": 25,
+      "lines": 1,
+      "size": 28,
+      "vw": 3.6,
+      "font": "Hanken Grotesk",
+      "weight": 500,
+      "tracking": 0,
+      "leading": 1.15,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.94,
+      "top": 1278,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Lấy giá mới nhất, hoặc nhận luồng realtime",
+      "words": 8,
+      "chars": 42,
+      "lines": 1,
+      "size": 28,
+      "vw": 3.6,
+      "font": "Hanken Grotesk",
+      "weight": 500,
+      "tracking": 0,
+      "leading": 1.15,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.94,
+      "top": 1679,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Bạn cần feed nào trước?",
+      "words": 5,
+      "chars": 23,
+      "lines": 1,
+      "size": 28,
+      "vw": 3.6,
+      "font": "Hanken Grotesk",
+      "weight": 500,
+      "tracking": 0,
+      "leading": 1.15,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.94,
+      "top": 2322,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "750.000₫",
+      "words": 1,
+      "chars": 8,
+      "lines": 1,
+      "size": 84.5,
+      "vw": 11,
+      "font": "JetBrains Mono",
+      "weight": 500,
+      "tracking": -0.02,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": true,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.51,
+      "top": 2741,
+      "tag": "p",
+      "kind": "statement"
+     },
+     {
+      "text": "Câu hỏi thường gặp",
+      "words": 4,
+      "chars": 18,
+      "lines": 1,
+      "size": 28,
+      "vw": 3.6,
+      "font": "Hanken Grotesk",
+      "weight": 500,
+      "tracking": 0,
+      "leading": 1.15,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.94,
+      "top": 3288,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Giữ chỗ cho feed của bạn trước ngày ra mắt.",
+      "words": 10,
+      "chars": 43,
+      "lines": 1,
+      "size": 26.1,
+      "vw": 3.4,
+      "font": "Hanken Grotesk",
+      "weight": 500,
+      "tracking": 0,
+      "leading": 1.3,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.94,
+      "top": 4160,
+      "tag": "p",
+      "kind": "statement"
+     }
+    ],
+    "headingSummary": {
+     "count": 11,
+     "maxLines": 2,
+     "over2Lines": 0,
+     "statements": 6,
+     "centered": 1,
+     "medianWords": 4,
+     "mixedFontHeadings": 0
+    },
+    "type": {
+     "families": [
+      {
+       "family": "Hanken Grotesk",
+       "share": 0.61,
+       "mono": false
+      },
+      {
+       "family": "JetBrains Mono",
+       "share": 0.39,
+       "mono": true
+      }
+     ],
+     "familyCount": 2,
+     "sizes": [
+      13,
+      14,
+      16,
+      18,
+      19,
+      20,
+      22,
+      26,
+      28,
+      32,
+      85
+     ],
+     "sizeCount": 11,
+     "notLoaded": [],
+     "body": {
+      "font": "Hanken Grotesk",
+      "size": 16,
+      "leading": 1.6,
+      "weight": 400,
+      "tracking": 0,
+      "contrast": 5.4
+     },
+     "measureChars": 76,
+     "max": {
+      "size": 84.5,
+      "vw": 11,
+      "font": "JetBrains Mono",
+      "text": "750.000₫"
+     },
+     "monoShare": 0.39,
+     "monoProseShare": 0.29,
+     "monoFamilies": [
+      "JetBrains Mono"
+     ],
+     "monoSamples": [
+      "live",
+      "XAUUSD 3,021.12 / 3,021.34 GTC",
+      "· age 185ms · route gen 4 ·",
+      "XAUUSD 3,021.08 / 3,021.30 Exness",
+      "· age 212ms · route gen 2 ·",
+      "BTCUSD 97,412.50 / 97,413.10 Vantage"
+     ],
+     "microLabels": 0,
+     "microLabelShare": 0,
+     "microSamples": [],
+     "upperShare": 0.05,
+     "centerShare": 0.1,
+     "smallText": 0
+    },
+    "eyebrows": [
+     {
+      "text": "How it works",
+      "above": "Ba điều chúng tôi cam kết",
+      "upper": false,
+      "tracked": false,
+      "mono": true,
+      "pill": false,
+      "size": 13,
+      "top": 1249
+     },
+     {
+      "text": "API",
+      "above": "Lấy giá mới nhất, hoặc nhận luồng realti",
+      "upper": true,
+      "tracked": false,
+      "mono": true,
+      "pill": false,
+      "size": 13,
+      "top": 1650
+     },
+     {
+      "text": "Feeds",
+      "above": "Bạn cần feed nào trước?",
+      "upper": false,
+      "tracked": false,
+      "mono": true,
+      "pill": false,
+      "size": 13,
+      "top": 2293
+     },
+     {
+      "text": "Pricing",
+      "above": "750.000₫",
+      "upper": false,
+      "tracked": false,
+      "mono": true,
+      "pill": false,
+      "size": 13,
+      "top": 2704
+     },
+     {
+      "text": "FAQ",
+      "above": "Câu hỏi thường gặp",
+      "upper": true,
+      "tracked": false,
+      "mono": true,
+      "pill": false,
+      "size": 13,
+      "top": 3259
+     }
+    ],
+    "numbered": [],
+    "color": {
+     "bodyBg": "#133621",
+     "bodyBgHsl": {
+      "h": 144,
+      "s": 0.48,
+      "l": 0.14
+     },
+     "dark": true,
+     "sectionBgs": [
+      {
+       "color": "#1a4429",
+       "top": 72,
+       "hsl": {
+        "h": 141,
+        "s": 0.45,
+        "l": 0.18
+       }
+      },
+      {
+       "color": "#0f2c1b",
+       "top": 1776,
+       "hsl": {
+        "h": 145,
+        "s": 0.49,
+        "l": 0.12
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#f4d96c",
+       "share": 0.69
+      },
+      {
+       "color": "#b8aa62",
+       "share": 0.16
+      },
+      {
+       "color": "#b3a55e",
+       "share": 0.13
+      },
+      {
+       "color": "#133621",
+       "share": 0.02
+      }
+     ],
+     "button": {
+      "bg": "#133621",
+      "hsl": {
+       "h": 144,
+       "s": 0.48,
+       "l": 0.14
+      },
+      "fg": "#f4d96c"
+     },
+     "lowContrast": []
+    },
+    "buttons": {
+     "count": 9,
+     "inHero": 2,
+     "radius": 16,
+     "height": 44,
+     "withShadow": 0,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "Tạm dừng",
+      "Dùng thử miễn phí 7 ngày"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 0,
+     "shadowOverlay": 0,
+     "shadowSamples": [],
+     "gradients": 0,
+     "scrims": 0,
+     "gradientSamples": [],
+     "gradientText": 0,
+     "hairlines": 5,
+     "hairlineSamples": [
+      "li.feature 720px",
+      "li.feature 720px",
+      "li.feature 720px",
+      "div.tablist 718px",
+      "footer.footer 768px"
+     ],
+     "outlinedBoxes": 6,
+     "dashed": 0,
+     "blurred": 0,
+     "roundedBoxes": 10,
+     "boxRadius": 16,
+     "squareMedia": 0,
+     "roundedMedia": 0,
+     "mediaRadius": 0,
+     "textShadow": 0,
+     "cardRows": [
+      {
+       "count": 4,
+       "iconTopped": true,
+       "rounded": true,
+       "top": 2386
+      }
+     ]
+    },
+    "heroMedia": [],
+    "nav": {
+     "links": 0,
+     "fixed": false,
+     "height": 44,
+     "floatingPill": false,
+     "blur": false
+    },
+    "fontsLoaded": [
+     "hanken grotesk",
+     "jetbrains mono"
+    ]
+   },
+   "layout": {
+    "viewport": {
+     "w": 768,
+     "h": 1024
+    },
+    "pageH": 5018,
+    "margins": {
+     "left": 24,
+     "right": 24
+    },
+    "sections": [
+     {
+      "sel": "section.hero",
+      "tag": "section",
+      "top": 48,
+      "height": 942,
+      "words": 62,
+      "media": 1,
+      "middle": 0,
+      "heading": {
+       "text": "Giá XAUUSD từ chính Exness, gắn nguồn gốc rõ ràng",
+       "size": 28,
+       "tag": "h1"
+      },
+      "left": 24,
+      "right": 24,
+      "textLeft": 64,
+      "textRight": 129,
+      "fullBleed": false,
+      "footer": false,
+      "hero": true,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section.stats.surface",
+      "tag": "section",
+      "top": 990,
+      "height": 195,
+      "words": 32,
+      "media": 0,
+      "middle": 85,
+      "heading": {
+       "text": "1.2M+",
+       "size": 32,
+       "tag": "span"
+      },
+      "left": 24,
+      "right": 51,
+      "textLeft": 24,
+      "textRight": 51,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section.features",
+      "tag": "section",
+      "top": 1185,
+      "height": 385,
+      "words": 40,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Ba điều chúng tôi cam kết",
+       "size": 28,
+       "tag": "h2"
+      },
+      "left": 24,
+      "right": 421,
+      "textLeft": 24,
+      "textRight": 421,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section#api.section",
+      "tag": "section",
+      "top": 1570,
+      "height": 643,
+      "words": 68,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Lấy giá mới nhất, hoặc nhận luồng realtime",
+       "size": 28,
+       "tag": "h2"
+      },
+      "left": 24,
+      "right": 138,
+      "textLeft": 24,
+      "textRight": 138,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section#feeds.section.surface",
+      "tag": "section",
+      "top": 2213,
+      "height": 411,
+      "words": 36,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Bạn cần feed nào trước?",
+       "size": 28,
+       "tag": "h2"
+      },
+      "left": 24,
+      "right": 24,
+      "textLeft": 24,
+      "textRight": 31,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section#gia.section.pricing",
+      "tag": "section",
+      "top": 2624,
+      "height": 555,
+      "words": 42,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "750.000₫",
+       "size": 84,
+       "tag": "p"
+      },
+      "left": 143,
+      "right": 143,
+      "textLeft": 143,
+      "textRight": 143,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section.section",
+      "tag": "section",
+      "top": 3179,
+      "height": 901,
+      "words": 125,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Câu hỏi thường gặp",
+       "size": 28,
+       "tag": "h2"
+      },
+      "left": 24,
+      "right": 98,
+      "textLeft": 24,
+      "textRight": 98,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section#dang-ky.cta.surface",
+      "tag": "section",
+      "top": 4080,
+      "height": 589,
+      "words": 62,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Giữ chỗ cho feed của bạn trước ngày ra mắt.",
+       "size": 26,
+       "tag": "p"
+      },
+      "left": 24,
+      "right": 224,
+      "textLeft": 24,
+      "textRight": 225,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "footer.footer",
+      "tag": "footer",
+      "top": 4669,
+      "height": 349,
+      "words": 12,
+      "media": 1,
+      "middle": 0,
+      "heading": null,
+      "left": 24,
+      "right": 24,
+      "textLeft": 24,
+      "textRight": 24,
+      "fullBleed": false,
+      "footer": true,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     }
+    ],
+    "gaps": [],
+    "h1s": [
+     {
+      "text": "Giá XAUUSD từ chính Exness, gắn nguồn gốc rõ ràng",
+      "size": 28,
+      "top": 213,
+      "firstScreen": true
+     }
+    ],
+    "edgeText": [],
+    "edges": [
+     {
+      "x": 24,
+      "n": 5
+     },
+     {
+      "x": 64,
+      "n": 1
+     }
+    ],
+    "leftBlocks": 6,
+    "bodySize": 16,
+    "stage": false,
+    "explains": true,
+    "slivers": [],
+    "voidShare": 0,
+    "voidBox": null
+   },
+   "app": null,
+   "consoleErrors": []
+  },
+  {
+   "width": 390,
+   "height": 844,
+   "load": "load",
+   "screens": 7,
+   "filled": [
+    0.86,
+    0.74,
+    0.68,
+    0.78,
+    0.54,
+    0.84,
+    0.64
+   ],
+   "motion": {
+    "elements": 1,
+    "css": 1,
+    "transitions": 0,
+    "scripted": 0,
+    "videos": 0,
+    "playingVideos": 0
+   },
+   "metrics": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "page": {
+     "height": 5767,
+     "screens": 6.8,
+     "words": 590,
+     "img": 0,
+     "video": 0,
+     "canvas": 0,
+     "svg": 11,
+     "sections": 8,
+     "horizontalOverflow": 0,
+     "overflowCulprits": [],
+     "uiFragments": 2,
+     "uiAbuse": false,
+     "realPictures": 0,
+     "videoCount": 0,
+     "uiPictures": 1,
+     "pictureSamples": [],
+     "blendText": 0,
+     "sideScrollers": 0,
+     "brokenImages": [],
+     "emoji": [],
+     "videosNoPoster": 0
+    },
+    "hero": {
+     "text": "Giá XAUUSD từ chính Exness, gắn nguồn gốc rõ ràng",
+     "words": 10,
+     "chars": 49,
+     "lines": 3,
+     "size": 28,
+     "vw": 7.2,
+     "font": "Hanken Grotesk",
+     "weight": 500,
+     "tracking": 0,
+     "leading": 1.15,
+     "upper": false,
+     "italic": false,
+     "mono": false,
+     "align": "left",
+     "position": "center",
+     "widthRatio": 0.82,
+     "top": 205,
+     "tag": "h1",
+     "kind": "heading"
+    },
+    "h1": {
+     "text": "Giá XAUUSD từ chính Exness, gắn nguồn gốc rõ ràng",
+     "words": 10,
+     "lines": 3,
+     "size": 28,
+     "font": "Hanken Grotesk"
+    },
+    "headings": [
+     {
+      "text": "Giá XAUUSD từ chính Exness, gắn nguồn gốc rõ ràng",
+      "words": 10,
+      "chars": 49,
+      "lines": 3,
+      "size": 28,
+      "vw": 7.2,
+      "font": "Hanken Grotesk",
+      "weight": 500,
+      "tracking": 0,
+      "leading": 1.15,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.82,
+      "top": 205,
+      "tag": "h1",
+      "kind": "heading"
+     },
+     {
+      "text": "1.2M+",
+      "words": 1,
+      "chars": 5,
+      "lines": 1,
+      "size": 32,
+      "vw": 8.2,
+      "font": "JetBrains Mono",
+      "weight": 500,
+      "tracking": 0,
+      "leading": 1.1,
+      "upper": false,
+      "italic": false,
+      "mono": true,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.44,
+      "top": 1216,
+      "tag": "span",
+      "kind": "statement"
+     },
+     {
+      "text": "4",
+      "words": 1,
+      "chars": 1,
+      "lines": 1,
+      "size": 32,
+      "vw": 8.2,
+      "font": "JetBrains Mono",
+      "weight": 500,
+      "tracking": 0,
+      "leading": 1.1,
+      "upper": false,
+      "italic": false,
+      "mono": true,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.44,
+      "top": 1216,
+      "tag": "span",
+      "kind": "statement"
+     },
+     {
+      "text": "99.2%",
+      "words": 1,
+      "chars": 5,
+      "lines": 1,
+      "size": 32,
+      "vw": 8.2,
+      "font": "JetBrains Mono",
+      "weight": 500,
+      "tracking": 0,
+      "leading": 1.1,
+      "upper": false,
+      "italic": false,
+      "mono": true,
+      "align": "left",
+      "position": "left",
+      "widthRatio": 0.44,
+      "top": 1363,
+      "tag": "span",
+      "kind": "statement"
+     },
+     {
+      "text": "218ms",
+      "words": 1,
+      "chars": 5,
+      "lines": 1,
+      "size": 32,
+      "vw": 8.2,
+      "font": "JetBrains Mono",
+      "weight": 500,
+      "tracking": 0,
+      "leading": 1.1,
+      "upper": false,
+      "italic": false,
+      "mono": true,
+      "align": "left",
+      "position": "right",
+      "widthRatio": 0.44,
+      "top": 1363,
+      "tag": "span",
+      "kind": "statement"
+     },
+     {
+      "text": "Ba điều chúng tôi cam kết",
+      "words": 6,
+      "chars": 25,
+      "lines": 1,
+      "size": 28,
+      "vw": 7.2,
+      "font": "Hanken Grotesk",
+      "weight": 500,
+      "tracking": 0,
+      "leading": 1.15,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.92,
+      "top": 1585,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Giá từ đúng feed broker bạn chọn, không trộn lẫn",
+      "words": 10,
+      "chars": 48,
+      "lines": 2,
+      "size": 22,
+      "vw": 5.6,
+      "font": "Hanken Grotesk",
+      "weight": 500,
+      "tracking": 0,
+      "leading": 1.15,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.92,
+      "top": 1662,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Failover trong cùng feed, báo source_changed khi đổi route",
+      "words": 9,
+      "chars": 58,
+      "lines": 2,
+      "size": 22,
+      "vw": 5.6,
+      "font": "Hanken Grotesk",
+      "weight": 500,
+      "tracking": 0,
+      "leading": 1.15,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.92,
+      "top": 1738,
+      "mixedFonts": [
+       "Hanken Grotesk",
+       "JetBrains Mono"
+      ],
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Không lưu lịch sử: bạn tự persist trên hệ thống của mình",
+      "words": 12,
+      "chars": 56,
+      "lines": 2,
+      "size": 22,
+      "vw": 5.6,
+      "font": "Hanken Grotesk",
+      "weight": 500,
+      "tracking": 0,
+      "leading": 1.15,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.92,
+      "top": 1814,
+      "tag": "h3",
+      "kind": "heading"
+     },
+     {
+      "text": "Lấy giá mới nhất, hoặc nhận luồng realtime",
+      "words": 8,
+      "chars": 42,
+      "lines": 2,
+      "size": 28,
+      "vw": 7.2,
+      "font": "Hanken Grotesk",
+      "weight": 500,
+      "tracking": 0,
+      "leading": 1.15,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.92,
+      "top": 1970,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Bạn cần feed nào trước?",
+      "words": 5,
+      "chars": 23,
+      "lines": 1,
+      "size": 28,
+      "vw": 7.2,
+      "font": "Hanken Grotesk",
+      "weight": 500,
+      "tracking": 0,
+      "leading": 1.15,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.92,
+      "top": 2702,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "750.000₫",
+      "words": 1,
+      "chars": 8,
+      "lines": 1,
+      "size": 44,
+      "vw": 11.3,
+      "font": "JetBrains Mono",
+      "weight": 500,
+      "tracking": -0.02,
+      "leading": 1,
+      "upper": false,
+      "italic": false,
+      "mono": true,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.52,
+      "top": 3223,
+      "tag": "p",
+      "kind": "statement"
+     },
+     {
+      "text": "mỗi tháng, mọi feed đang live",
+      "words": 6,
+      "chars": 29,
+      "lines": 1,
+      "size": 22,
+      "vw": 5.6,
+      "font": "Hanken Grotesk",
+      "weight": 500,
+      "tracking": 0,
+      "leading": 1.6,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "center",
+      "position": "center",
+      "widthRatio": 0.74,
+      "top": 3283,
+      "tag": "p",
+      "kind": "statement"
+     },
+     {
+      "text": "Câu hỏi thường gặp",
+      "words": 4,
+      "chars": 18,
+      "lines": 1,
+      "size": 28,
+      "vw": 7.2,
+      "font": "Hanken Grotesk",
+      "weight": 500,
+      "tracking": 0,
+      "leading": 1.15,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.92,
+      "top": 3697,
+      "tag": "h2",
+      "kind": "heading"
+     },
+     {
+      "text": "Giữ chỗ cho feed của bạn trước ngày ra mắt.",
+      "words": 10,
+      "chars": 43,
+      "lines": 2,
+      "size": 24,
+      "vw": 6.2,
+      "font": "Hanken Grotesk",
+      "weight": 500,
+      "tracking": 0,
+      "leading": 1.3,
+      "upper": false,
+      "italic": false,
+      "mono": false,
+      "align": "left",
+      "position": "center",
+      "widthRatio": 0.92,
+      "top": 4659,
+      "tag": "p",
+      "kind": "statement"
+     }
+    ],
+    "headingSummary": {
+     "count": 15,
+     "maxLines": 3,
+     "over2Lines": 1,
+     "statements": 7,
+     "centered": 2,
+     "medianWords": 6,
+     "mixedFontHeadings": 1
+    },
+    "type": {
+     "families": [
+      {
+       "family": "Hanken Grotesk",
+       "share": 0.61,
+       "mono": false
+      },
+      {
+       "family": "JetBrains Mono",
+       "share": 0.39,
+       "mono": true
+      }
+     ],
+     "familyCount": 2,
+     "sizes": [
+      13,
+      14,
+      16,
+      18,
+      19,
+      20,
+      22,
+      24,
+      28,
+      32,
+      44
+     ],
+     "sizeCount": 11,
+     "notLoaded": [],
+     "body": {
+      "font": "Hanken Grotesk",
+      "size": 16,
+      "leading": 1.6,
+      "weight": 400,
+      "tracking": 0,
+      "contrast": 5.4
+     },
+     "measureChars": 40,
+     "max": {
+      "size": 44,
+      "vw": 11.3,
+      "font": "JetBrains Mono",
+      "text": "750.000₫"
+     },
+     "monoShare": 0.39,
+     "monoProseShare": 0.29,
+     "monoFamilies": [
+      "JetBrains Mono"
+     ],
+     "monoSamples": [
+      "live",
+      "XAUUSD 3,021.12 / 3,021.34 GTC",
+      "· age 185ms · route gen 4 ·",
+      "XAUUSD 3,021.08 / 3,021.30 Exness",
+      "· age 212ms · route gen 2 ·",
+      "BTCUSD 97,412.50 / 97,413.10 Vantage"
+     ],
+     "microLabels": 0,
+     "microLabelShare": 0,
+     "microSamples": [],
+     "upperShare": 0.05,
+     "centerShare": 0.1,
+     "smallText": 0
+    },
+    "eyebrows": [
+     {
+      "text": "quotes served today",
+      "above": "99.2%",
+      "upper": false,
+      "tracked": false,
+      "mono": true,
+      "pill": false,
+      "size": 13,
+      "top": 1310
+     },
+     {
+      "text": "How it works",
+      "above": "Ba điều chúng tôi cam kết",
+      "upper": false,
+      "tracked": false,
+      "mono": true,
+      "pill": false,
+      "size": 13,
+      "top": 1556
+     },
+     {
+      "text": "API",
+      "above": "Lấy giá mới nhất, hoặc nhận luồng realti",
+      "upper": true,
+      "tracked": false,
+      "mono": true,
+      "pill": false,
+      "size": 13,
+      "top": 1941
+     },
+     {
+      "text": "Feeds",
+      "above": "Bạn cần feed nào trước?",
+      "upper": false,
+      "tracked": false,
+      "mono": true,
+      "pill": false,
+      "size": 13,
+      "top": 2673
+     },
+     {
+      "text": "Pricing",
+      "above": "750.000₫",
+      "upper": false,
+      "tracked": false,
+      "mono": true,
+      "pill": false,
+      "size": 13,
+      "top": 3186
+     },
+     {
+      "text": "FAQ",
+      "above": "Câu hỏi thường gặp",
+      "upper": true,
+      "tracked": false,
+      "mono": true,
+      "pill": false,
+      "size": 13,
+      "top": 3668
+     }
+    ],
+    "numbered": [],
+    "color": {
+     "bodyBg": "#133621",
+     "bodyBgHsl": {
+      "h": 144,
+      "s": 0.48,
+      "l": 0.14
+     },
+     "dark": true,
+     "sectionBgs": [
+      {
+       "color": "#1a4429",
+       "top": 72,
+       "hsl": {
+        "h": 141,
+        "s": 0.45,
+        "l": 0.18
+       }
+      },
+      {
+       "color": "#0f2c1b",
+       "top": 2126,
+       "hsl": {
+        "h": 145,
+        "s": 0.49,
+        "l": 0.12
+       }
+      }
+     ],
+     "textColors": [
+      {
+       "color": "#f4d96c",
+       "share": 0.69
+      },
+      {
+       "color": "#b8aa62",
+       "share": 0.16
+      },
+      {
+       "color": "#b3a55e",
+       "share": 0.13
+      },
+      {
+       "color": "#133621",
+       "share": 0.02
+      }
+     ],
+     "button": {
+      "bg": "#133621",
+      "hsl": {
+       "h": 144,
+       "s": 0.48,
+       "l": 0.14
+      },
+      "fg": "#f4d96c"
+     },
+     "lowContrast": []
+    },
+    "buttons": {
+     "count": 9,
+     "inHero": 2,
+     "radius": 16,
+     "height": 44,
+     "withShadow": 0,
+     "withGradient": 0,
+     "mono": 0,
+     "upper": 0,
+     "heroLabels": [
+      "Tạm dừng",
+      "Dùng thử miễn phí 7 ngày"
+     ]
+    },
+    "surfaces": {
+     "shadowStatic": 0,
+     "shadowOverlay": 0,
+     "shadowSamples": [],
+     "gradients": 0,
+     "scrims": 0,
+     "gradientSamples": [],
+     "gradientText": 0,
+     "hairlines": 6,
+     "hairlineSamples": [
+      "li.feature 358px",
+      "li.feature 358px",
+      "li.feature 358px",
+      "div.tablist 356px",
+      "footer.footer 390px"
+     ],
+     "outlinedBoxes": 6,
+     "dashed": 0,
+     "blurred": 0,
+     "roundedBoxes": 10,
+     "boxRadius": 16,
+     "squareMedia": 0,
+     "roundedMedia": 0,
+     "mediaRadius": 0,
+     "textShadow": 0,
+     "cardRows": [
+      {
+       "count": 4,
+       "iconTopped": true,
+       "rounded": true,
+       "top": 2766
+      }
+     ]
+    },
+    "heroMedia": [],
+    "nav": {
+     "links": 0,
+     "fixed": false,
+     "height": 96,
+     "floatingPill": false,
+     "blur": false
+    },
+    "fontsLoaded": [
+     "hanken grotesk",
+     "jetbrains mono"
+    ]
+   },
+   "layout": {
+    "viewport": {
+     "w": 390,
+     "h": 844
+    },
+    "pageH": 5767,
+    "margins": {
+     "left": 16,
+     "right": 16
+    },
+    "sections": [
+     {
+      "sel": "section.hero",
+      "tag": "section",
+      "top": 48,
+      "height": 1128,
+      "words": 62,
+      "media": 1,
+      "middle": 0,
+      "heading": {
+       "text": "Giá XAUUSD từ chính Exness, gắn nguồn gốc rõ ràng",
+       "size": 28,
+       "tag": "h1"
+      },
+      "left": 16,
+      "right": 16,
+      "textLeft": 36,
+      "textRight": 38,
+      "fullBleed": false,
+      "footer": false,
+      "hero": true,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section.stats.surface",
+      "tag": "section",
+      "top": 1176,
+      "height": 317,
+      "words": 32,
+      "media": 0,
+      "middle": 17,
+      "heading": {
+       "text": "1.2M+",
+       "size": 32,
+       "tag": "span"
+      },
+      "left": 16,
+      "right": 46,
+      "textLeft": 16,
+      "textRight": 46,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section.features",
+      "tag": "section",
+      "top": 1492,
+      "height": 385,
+      "words": 40,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Ba điều chúng tôi cam kết",
+       "size": 28,
+       "tag": "h2"
+      },
+      "left": 16,
+      "right": 51,
+      "textLeft": 16,
+      "textRight": 51,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section#api.section",
+      "tag": "section",
+      "top": 1877,
+      "height": 732,
+      "words": 64,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Lấy giá mới nhất, hoặc nhận luồng realtime",
+       "size": 28,
+       "tag": "h2"
+      },
+      "left": 16,
+      "right": 33,
+      "textLeft": 16,
+      "textRight": 33,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section#feeds.section.surface",
+      "tag": "section",
+      "top": 2609,
+      "height": 513,
+      "words": 36,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Bạn cần feed nào trước?",
+       "size": 28,
+       "tag": "h2"
+      },
+      "left": 16,
+      "right": 16,
+      "textLeft": 16,
+      "textRight": 25,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section#gia.section.pricing",
+      "tag": "section",
+      "top": 3122,
+      "height": 482,
+      "words": 42,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "750.000₫",
+       "size": 44,
+       "tag": "p"
+      },
+      "left": 20,
+      "right": 20,
+      "textLeft": 20,
+      "textRight": 20,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section.section",
+      "tag": "section",
+      "top": 3604,
+      "height": 975,
+      "words": 125,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Câu hỏi thường gặp",
+       "size": 28,
+       "tag": "h2"
+      },
+      "left": 16,
+      "right": 39,
+      "textLeft": 16,
+      "textRight": 39,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "section#dang-ky.cta.surface",
+      "tag": "section",
+      "top": 4579,
+      "height": 797,
+      "words": 62,
+      "media": 0,
+      "middle": 0,
+      "heading": {
+       "text": "Giữ chỗ cho feed của bạn trước ngày ra mắt.",
+       "size": 24,
+       "tag": "p"
+      },
+      "left": 16,
+      "right": 27,
+      "textLeft": 16,
+      "textRight": 37,
+      "fullBleed": false,
+      "footer": false,
+      "hero": false,
+      "continues": true,
+      "pinned": false
+     },
+     {
+      "sel": "footer.footer",
+      "tag": "footer",
+      "top": 5376,
+      "height": 391,
+      "words": 12,
+      "media": 1,
+      "middle": 0,
+      "heading": null,
+      "left": 16,
+      "right": 16,
+      "textLeft": 16,
+      "textRight": 78,
+      "fullBleed": false,
+      "footer": true,
+      "hero": false,
+      "continues": false,
+      "pinned": false
+     }
+    ],
+    "gaps": [],
+    "h1s": [
+     {
+      "text": "Giá XAUUSD từ chính Exness, gắn nguồn gốc rõ ràng",
+      "size": 28,
+      "top": 205,
+      "firstScreen": true
+     }
+    ],
+    "edgeText": [],
+    "edges": [
+     {
+      "x": 16,
+      "n": 5
+     },
+     {
+      "x": 36,
+      "n": 1
+     }
+    ],
+    "leftBlocks": 6,
+    "bodySize": 16,
+    "stage": false,
+    "explains": true,
+    "slivers": [],
+    "voidShare": 0,
+    "voidBox": null
+   },
+   "app": null,
+   "consoleErrors": []
+  }
+ ],
+ "findings": [
+  {
+   "level": "WARN",
+   "id": "mixed-font-headline",
+   "width": 1440,
+   "message": "1 headline(s) switch typeface or to italic mid-line (the \"one italic serif word\" move).",
+   "fix": "Set the whole headline in one face. Emphasis comes from the words.",
+   "alsoAt": [
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "eyebrow",
+   "width": 1440,
+   "message": "9 eyebrow/kicker label(s) above headings: \"pricehub\" above \"Giá XAUUSD từ chính Exness, gắn nguồn gố\"; \"How it works\" above \"Ba điều chúng tôi cam kết\"; \"API\" above \"Lấy giá mới nhất, hoặc nhận luồng realti\"; \"Feeds\" above \"Bạn cần feed nào trước?\"; \"Pricing\" above \"750.000₫\"",
+   "fix": "Delete them. If the label carried real information, fold it into the headline or the supporting sentence.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "mono",
+   "width": 1440,
+   "message": "Monospace type outside code: JetBrains Mono — e.g. \"live\", \"XAUUSD 3,021.12 / 3,021.34 GTC\", \"· age 185ms · route gen 4 ·\", \"XAUUSD 3,021.08 / 3,021.30 Exness\"",
+   "fix": "Set it in the text face. Monospace is for literal code inside <pre>/<code> only.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "hairline",
+   "width": 1440,
+   "message": "5 thin rule(s)/divider line(s): li.feature 1344px | li.feature 1344px | li.feature 1344px | div.tablist 754px",
+   "fix": "Delete. Separate with space, a tone change, or scale. Lines are only for real tables and form fields.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "outlined-box",
+   "width": 1440,
+   "message": "6 boxes drawn with a 1px outline.",
+   "fix": "Define a surface by its fill (one tone step from the page) or leave the content unboxed.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "icon-cards",
+   "width": 1440,
+   "message": "1 row(s) of identical cards each topped with a small icon (4 cards).",
+   "fix": "Replace with one composed section from the direction: a narrative split, a list set in large type, or real imagery per item.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "size-count",
+   "width": 1440,
+   "message": "12 different font sizes (13, 14, 16, 18, 28, 31, 36, 43, 44, 48, 56, 128).",
+   "fix": "A page needs about five: display, heading, lead, body, small.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "WARN",
+   "id": "grey-body",
+   "width": 1440,
+   "message": "The running text is a soft grey on its ground (5.4:1).",
+   "fix": "Set body copy in the full ink (7:1 or more). Keep the muted ink for secondary notes; pages read thin and unfinished when everything is grey.",
+   "alsoAt": [
+    768,
+    390
+   ]
+  },
+  {
+   "level": "FAIL",
+   "id": "few-pictures",
+   "width": 1440,
+   "message": "Only 1 picture(s) on the page (0 photographs, footage or raster images, 1 interface fragments). Drawings in SVG do not count.",
+   "fix": "Find real pictures of the subject's world with scripts/assets.mjs (photographs, archival images, maps, engravings, footage), download them to assets/ and give them room: a hero picture, one per section that has a subject, a full-width band. At least four, usually six to twelve."
+  },
+  {
+   "level": "WARN",
+   "id": "no-footage",
+   "width": 1440,
+   "message": "No video anywhere on the page.",
+   "fix": "Look for one honest clip with scripts/assets.mjs --video (the place, the material, the process) and use it as a muted loop with a poster frame. Defend its absence only if no clip fits the subject."
+  },
+  {
+   "level": "FAIL",
+   "id": "lopsided",
+   "width": 1440,
+   "message": "2 sections keep all their content on one side and leave 61% of the width empty: \"Ba điều chúng tôi cam kết\" (right 885px empty); \"Câu hỏi thường gặp\" (right 746px empty)",
+   "fix": "Use the whole width the page has set up: put the section's picture, its second column, its list or its figure in the empty half, or set the text larger across the grid. Empty space must be placed, with something on each side of it."
+  },
+  {
+   "level": "FAIL",
+   "id": "still-page",
+   "width": 1440,
+   "message": "Only 1 element(s) moved while the page loaded and scrolled.",
+   "fix": "Build the motion layer (SKILL.md step 9, references/motion.md): the signature move, an entrance for the parts of every section, feedback on every control, and one moving picture. Transform and opacity only, with a reduced-motion fallback."
+  },
+  {
+   "level": "WARN",
+   "id": "lopsided",
+   "width": 768,
+   "message": "A section keeps its content on one side and leaves 421px of the width empty: \"Ba điều chúng tôi cam kết\".",
+   "fix": "Fill the other side with what the section has (its picture, a second column, the figure), or defend the void in one sentence."
+  },
+  {
+   "level": "WARN",
+   "id": "small-title",
+   "width": 768,
+   "message": "The h1 is 28px (\"Giá XAUUSD từ chính Exness, gắn nguồn gốc rõ ràng\").",
+   "fix": "Set the title at display size, or make the large text of the first screen the h1."
+  },
+  {
+   "level": "FAIL",
+   "id": "headline-lines",
+   "width": 390,
+   "message": "1 headline(s) wrap past two lines at 390px: \"Giá XAUUSD từ chính Exness, gắn nguồn gốc rõ ràn\" → 3 lines (10 words, 28px)",
+   "fix": "Cut words first (a headline is a title, not a sentence). Then give it a wider measure. Lower the size only as a last resort and never below the scale you chose. A real statement paragraph belongs in a <p> or <blockquote> at 24px or less."
+  }
+ ],
+ "images": [
+  {
+   "viewport": "desktop",
+   "width": 1440,
+   "fold": "C:\\Users\\Dell\\project\\pricehub\\.taste-skill\\inspect\\desktop-fold.jpg",
+   "pages": [
+    "C:\\Users\\Dell\\project\\pricehub\\.taste-skill\\inspect\\desktop-page-01.jpg",
+    "C:\\Users\\Dell\\project\\pricehub\\.taste-skill\\inspect\\desktop-page-02.jpg"
+   ],
+   "film": []
+  },
+  {
+   "viewport": "tablet",
+   "width": 768,
+   "fold": "C:\\Users\\Dell\\project\\pricehub\\.taste-skill\\inspect\\tablet-fold.jpg",
+   "pages": [
+    "C:\\Users\\Dell\\project\\pricehub\\.taste-skill\\inspect\\tablet-page-01.jpg"
+   ],
+   "film": []
+  },
+  {
+   "viewport": "mobile",
+   "width": 390,
+   "fold": "C:\\Users\\Dell\\project\\pricehub\\.taste-skill\\inspect\\mobile-fold.jpg",
+   "pages": [
+    "C:\\Users\\Dell\\project\\pricehub\\.taste-skill\\inspect\\mobile-page-01.jpg"
+   ],
+   "film": []
+  }
+ ]
+}

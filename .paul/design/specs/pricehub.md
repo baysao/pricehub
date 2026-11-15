@@ -1,7 +1,7 @@
 # pricehub — Multi-Broker Market Data API
 
 *   **Author:** Vu Tran (operator)
-*   **Status:** In Review
+*   **Status:** Approved (graduated 2026-11-15; EGM review reports at `.paul/design/reviews/pricehub/`; Gate 0 landing rendered via OpenDesign — export at `.paul/design/opendesign/pricehub-landing/` with `DESIGN.md`, `tokens.json`, `tailwind.config.js`, QA captures)
 *   **Date:** 2026-11-15
 
 --------------------------------------------------------------------------------
@@ -24,10 +24,10 @@ pricehub's answer: the operator runs the terminals once and sells normalized, pr
 
 *   **G1 — Working data plane:** a verified feed serves XAUUSD/BTCUSD latest quotes via REST and a best-effort SSE stream, with per-quote provenance (provider, feed, route generation, three timestamps, data age, collector/quote status).
 *   **G2 — In-feed resilience:** failover between primary and standby accounts inside a feed emits `source_changed` and bumps `route_generation`; Bid/Ask is never mixed across routes or brokers.
-*   **G3 — Fast activation:** signup (Google OIDC) → first successful authenticated API call in under 10 minutes for 60% of month-1 signups — **only if OQ7 grants a trial/free tier** (otherwise the metric is redefined per PLANNING.md).
+*   **G3 — Fast activation:** signup (Google OIDC) → first successful authenticated API call in under 10 minutes for 60% of month-1 signups — **stands (OQ7 resolved 2026-11-15: 7-day live-data trial exists; multi-account trial noise documented in the metric definition, no anti-abuse machinery before a real abuser)**.
 *   **G4 — Trustworthy VN billing:** dynamic VietQR checkout where entitlement is granted only after backend-confirmed, idempotent payment; wrong-amount/late payments land in `needs_reconciliation` and are resolvable by an elevated admin with a full audit trail.
 *   **G5 — Honest product surface:** every disclosure in the must-SAY checklist (feed-as-product, account-vs-broker outage layers, poll-snapshot semantics, no history, manual renewal, stale definition, deploy gaps, VN-only scope) is visible on its assigned customer surface.
-*   **G6 — Demand evidence before spend:** Gate 0 (Phase 0a) produces a written demand artifact (≥ 5 presales or ≥ 10 named commitments) before Phase 0 verification money is spent.
+*   **G6 — Demand evidence before spend:** Gate 0 (Phase 0a) produces a written demand artifact (≥ 5 presales or ≥ 10 named commitments) before Phase 0 verification money is spent. **The instrument is per-feed-shaped (adopted from review):** the presale/landing asks "which feed do you need first?" — the pick is the demand attribution that lets Gate 0 settle Alternative A (buy vs operate).
 
 ## Non-Goals
 
@@ -52,8 +52,8 @@ Carried from the resolved plan (PLANNING.md → Open Questions); retained so dra
 4.  Distribution-rights scope per feed (display, regions, redistribution) — Phase 0 formality per operator ruling.
 5.  MT5 terminal disk-write findings; final storage-claim wording — Phase 0.
 6.  International customers in V1: confirm VN-only default — before Phase 2.
-7.  Pricing, plans, cycles, trial/free tier, **and the metering unit** (per call / per symbol / stream session-minutes; quota dimensions: rate, concurrent stream sessions, symbols/request) — before metric approval and Phase 1 checkout build.
-8.  Grace period after subscription expiry — before Phase 2.
+7.  **RESOLVED 2026-11-15** — single flat plan ~US$30/mo (integer VND ≈750,000, pinned exactly before Phase 1 checkout build), all live feeds included (workspace-level all-feeds grant checked at request time), 7-day trial entitlement at signup (no card), metering = call counter for the usage view + one per-plan rate limit (mechanism in contract annex; values are plan config). See PLANNING.md → Design Decision #15.
+8.  **RESOLVED 2026-11-15** — trial expiry = zero-grace full dark; paying-customer renewal = 72-hour "renewal due" serve window post-`current_period_end` (the `past_due` edge lives). See PLANNING.md → Design Decision #15.
 9.  Refund / short-pay / overpay / late-payment policy — before Phase 2.
 10. Invoice/e-invoice compliance + Invoice entity numbering scheme — before Phase 2.
 11. Dashboard default locale (vi assumed) — before Phase 1 UI build.
@@ -62,7 +62,7 @@ Carried from the resolved plan (PLANNING.md → Open Questions); retained so dra
 14. `feed_id`↔provider binding: permanent SKU with disclosed swap, or bound forever — before Phase 2.
 15. Fallback receiving account / business account (billing SPOF mitigation) — before Phase 2.
 16. VN-only enforcement point (pre-signup copy vs checkout vs geo-block) — before Phase 1 UI build.
-17. Pre-payment evaluation surface: what zero-entitlement accounts can query — with OQ7.
+17. **RESOLVED 2026-11-15** — the 7-day trial IS the pre-payment evaluation surface (live queries, all feeds); post-trial = dark data plane only; operator option: playground against a collector-sim demo feed for expired accounts.
 18. Admin view scope: operator staff vs elevated customers — before Phase 1 dashboard build.
 
 ## Critical User Journeys (CUJs)
@@ -318,7 +318,7 @@ Greenfield monorepo. Everything below is Phase 1 scope unless a phase is named; 
 
 #### Dashboard (`dashboard/`)
 
-42. `dashboard/package.json` + `next.config.mjs` + `tailwind.config.ts` (Create) — Next.js app shell; **reprints direction `one-motif` seed `1031134619`** (Hanken Grotesk, bottle green `#133621` / gold `#f4d96c`, one radius + one button shape; tokens from `<project>/design-tokens.json`).
+42. `dashboard/package.json` + `next.config.mjs` + `tailwind.config.ts` (Create) — Next.js app shell; **reprints direction `one-motif` seed `1031134619`** (Hanken Grotesk, bottle green `#133621` / gold `#f4d96c`, one radius + one button shape; token source: `.paul/design/opendesign/pricehub-landing/tokens.json` — W3C DTCG, mirrors to `tailwind.config.js`; landing reference: `index.html` + `landing-desktop-full.png` in the same folder).
 43. `dashboard/src/app/layout.tsx` + `dashboard/src/i18n/` (Create) — vi/en dictionaries from day one (default vi per OQ11 assumption).
 44. `dashboard/src/app/(auth)/login/page.tsx` (Create) — Google login + ToS/privacy consent gate; VN-only copy point per OQ16 decision.
 45. `dashboard/src/app/(app)/page.tsx` (Create) — Overview: subscription/entitlement status + quickstart + playground sub-view (live poll via short-lived in-browser token).

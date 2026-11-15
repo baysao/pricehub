@@ -1,0 +1,1006 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>pricehub · API giá broker cho fintech Việt Nam</title>
+<meta name="description" content="Một API, nhiều feed broker, giá gắn nguồn gốc rõ ràng. 750.000₫ mỗi tháng, dùng thử 7 ngày không cần thẻ.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"> <!-- taste-skill-ignore: dealt direction data face -->
+<style>
+/* OD-LAYOUT-PRIMITIVES v1: structure only: display, flex/grid, overflow, wrapping, ratio, geometry. */
+@layer od-layout {
+  [hidden]:not([hidden="until-found" i]) { display: none !important; }
+  dialog:not([open]) { display: none !important; }
+  :where(.od-stack,.od-row,.od-row-top,.od-cluster,.od-grid,.od-field,.od-stat,.od-cell,.od-tile) > :where(*) { min-width: 0; }
+  .od-stack   { display: flex; flex-direction: column; gap: var(--od-gap, 8px); }
+  .od-row     { display: flex; align-items: center; gap: var(--od-gap, 8px); }
+  .od-row-top { display: flex; align-items: flex-start; gap: var(--od-gap, 8px); }
+  .od-cluster { display: flex; flex-wrap: wrap; align-items: center; gap: var(--od-gap, 8px); }
+  .od-fill    { flex: 1 1 0; min-width: 0; }
+  .od-fixed   { flex: none; }
+  .od-grid    { display: grid; gap: var(--od-gap, 12px); grid-template-columns: repeat(var(--od-cols, 3), minmax(0, 1fr)); }
+  .od-stat, .od-field, .od-cell { display: grid; gap: var(--od-gap, 2px); }
+  :where(.od-stat,.od-field,.od-cell) > :where(*) { display: block; }
+  .od-tile { display: grid; grid-template-rows: auto 1fr; }
+  :where(.od-tile) > :where(*) { display: block; }
+  .od-media { display: block; width: 100%; height: auto; aspect-ratio: var(--od-ratio, auto); }
+  .od-media-cover { object-fit: cover; }
+  .od-icon { display: inline-block; inline-size: var(--od-icon-size, 1em); block-size: var(--od-icon-size, 1em); flex: none; }
+  .od-truncate { display: block; max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .od-clamp-2, .od-clamp-3 { display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
+  .od-clamp-2 { -webkit-line-clamp: 2; }
+  .od-clamp-3 { -webkit-line-clamp: 3; }
+  .od-lines-2 { min-height: calc(2 * 1.4em); }
+  .od-nowrap  { white-space: nowrap; }
+  .od-keep    { word-break: keep-all; overflow-wrap: anywhere; }
+  .od-screen { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; height: 100%; }
+  .od-scroll { overflow-y: auto; overscroll-behavior: contain; min-height: 0; }
+  .od-rail { display: flex; gap: var(--od-gap, 8px); overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none;
+             padding-inline: var(--od-rail-pad, 16px); scroll-padding-inline: var(--od-rail-pad, 16px); }
+  .od-rail::-webkit-scrollbar { display: none; }
+  :where(.od-rail) > :where(*) { flex: none; scroll-snap-align: start; }
+  :where(.od-rail) > :where(:last-child) { margin-inline-end: var(--od-rail-pad, 16px); }
+  .od-spacer { flex: none; visibility: hidden; pointer-events: none; }
+  .od-touch  { min-width: 44px; min-height: 44px; }
+}
+:root [hidden]:where(:not([hidden="until-found" i])) { display: none; }
+/* /OD-LAYOUT-PRIMITIVES v1 */
+
+/* ---------- Design tokens: the one source of truth ---------- */
+:root {
+  /* colour */
+  --c-ground: #133621;
+  --c-surface: #1a4429;
+  --c-inset: #0f2c1b;
+  --c-gold: #f4d96c;
+  --c-gold-hover: #f7e391;
+  --c-gold-active: #e6c853;
+  --c-on-gold: #133621;
+  --c-text-2-ground: #b3a55e;   /* as specified, used on the page ground and code inset */
+  --c-text-2-surface: #b8aa62;  /* lightened for small text on #1a4429 */
+  --c-text-2: var(--c-text-2-ground);
+  --c-line: rgba(244, 217, 108, 0.24);
+  --c-line-strong: rgba(244, 217, 108, 0.56);
+
+  /* type */
+  --f-sans: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; /* taste-skill-ignore: dealt direction data face (DESIGN.md typography: mono carries numerals quotes stats) */
+  --w-body: 400;
+  --w-display: 500;
+  --fs-xs: 13px;
+  --fs-sm: 14px;
+  --fs-body: 16px;
+  --fs-lead: 18px;
+  --fs-h3: clamp(22px, 2.6vw, 36px);
+  --fs-h2: clamp(28px, 3.2vw, 44px);
+  --fs-hero: clamp(28px, 3vw, 44px);
+  --fs-stat: clamp(32px, 4vw, 56px);
+  --fs-quote: clamp(20px, 2.4vw, 32px);
+  --fs-price: clamp(44px, 11vw, 128px);
+  --fs-cta: clamp(24px, 3.4vw, 48px);
+  --lh-body: 1.6;
+  --lh-tight: 1.15;
+
+  /* space (4px rhythm) */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 20px; --s-6: 24px;
+  --s-8: 32px; --s-10: 40px; --s-12: 48px; --s-16: 64px; --s-20: 80px; --s-24: 96px;
+
+  /* shape */
+  --radius: 16px;
+  --border: 1px;
+  --border-strong: 2px;
+  --focus-w: 2px;
+  --focus-off: 3px;
+
+  /* layout */
+  --page-max: 1344px;
+  --gutter: var(--s-4);
+  --ticker-h: 48px;
+  --stripe: 28px;
+  --band-h: 56px;
+
+  /* motion */
+  --dur-fast: 150ms;
+  --dur: 200ms;
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ticker-dur: 36s;
+}
+
+/* ---------- Base (mobile first) ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: var(--s-6); }
+body {
+  margin: 0;
+  background: var(--c-ground);
+  color: var(--c-gold);
+  font-family: var(--f-sans);
+  font-weight: var(--w-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  font-variant-numeric: tabular-nums;
+  overflow-x: hidden;
+}
+h1, h2, h3, p, dl, dd, figure { margin: 0; }
+h1, h2, h3 { font-weight: var(--w-display); line-height: var(--lh-tight); text-wrap: balance; }
+a { color: inherit; }
+code, .mono { font-family: var(--f-mono); font-variant-numeric: tabular-nums slashed-zero; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+:focus-visible { outline: var(--focus-w) solid var(--c-gold); outline-offset: var(--focus-off); }
+.surface { background: var(--c-surface); --c-text-2: var(--c-text-2-surface); }
+.text-2 { color: var(--c-text-2); }
+.label-en { font-family: var(--f-mono); font-size: var(--fs-xs); color: var(--c-text-2); letter-spacing: 0.02em; } /* taste-skill-ignore: dealt direction data face (DESIGN.md typography: mono carries numerals quotes stats) */
+
+.wrap { width: 100%; max-width: calc(var(--page-max) + 2 * var(--gutter)); margin-inline: auto; padding-inline: var(--gutter); }
+.section { padding-block: var(--s-16); }
+.section-head { display: grid; gap: var(--s-2); margin-bottom: var(--s-8); }
+.section-head h2 { font-size: var(--fs-h2); }
+
+/* ---------- The one button ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--s-2);
+  min-height: 48px; padding: var(--s-3) var(--s-6);
+  border: 0; border-radius: var(--radius);
+  background: var(--c-gold); color: var(--c-on-gold);
+  font: var(--w-display) var(--fs-body)/1.2 var(--f-sans);
+  text-decoration: none; cursor: pointer; white-space: nowrap;
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+.btn:hover { background: var(--c-gold-hover); color: var(--c-on-gold); }
+.btn:active { background: var(--c-gold-active); color: var(--c-on-gold); }
+.btn:focus-visible { outline-color: var(--c-gold); background: var(--c-gold-hover); color: var(--c-on-gold); }
+.btn[disabled], .btn[aria-disabled="true"] { opacity: 0.5; pointer-events: none; }
+.btn-sm { min-height: 32px; padding: var(--s-1) var(--s-3); font-size: var(--fs-xs); }
+.btn-lg { min-height: 56px; padding: var(--s-4) var(--s-8); font-size: var(--fs-lead); }
+
+/* ---------- 1. Ticker ---------- */
+.ticker {
+  display: flex; align-items: center; gap: var(--s-3);
+  min-height: var(--ticker-h); padding-inline: var(--gutter);
+  border-bottom: var(--border) solid var(--c-line);
+}
+.ticker-live { display: flex; align-items: center; gap: var(--s-2); flex: none; }
+.dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--c-gold); flex: none; }
+.ticker-viewport { flex: 1 1 0; min-width: 0; overflow: hidden; }
+.ticker-track {
+  display: flex; width: max-content;
+  animation: ticker var(--ticker-dur) linear infinite;
+}
+.ticker.is-paused .ticker-track { animation-play-state: paused; }
+.ticker-list { display: flex; list-style: none; margin: 0; padding: 0; }
+.ticker-list li {
+  font-family: var(--f-mono); font-size: var(--fs-sm); white-space: nowrap; /* taste-skill-ignore: dealt direction data face (DESIGN.md typography: mono carries numerals quotes stats) */
+  padding-inline: var(--s-6); border-right: var(--border) solid var(--c-line);
+}
+.ticker-list .muted { color: var(--c-text-2); }
+@keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track { animation: none; }
+  .ticker-viewport { overflow-x: auto; }
+  .ticker-track .ticker-list[aria-hidden="true"] { display: none; }
+  .ticker-pause { display: none; }
+  html { scroll-behavior: auto; }
+  * { transition-duration: 0ms !important; }
+}
+
+/* ---------- 2. Hero ---------- */
+.hero { padding-block: var(--s-6) var(--s-12); }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-3); }
+.hero-card { border-radius: var(--radius); overflow: clip; display: flex; flex-direction: column; }
+.stripe-band { display: block; width: 100%; height: var(--band-h); color: var(--c-gold); }
+.hero-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-6); padding: var(--s-6) var(--s-5) var(--s-8); align-content: start; }
+.wordmark { font-weight: var(--w-display); font-size: var(--fs-lead); letter-spacing: -0.01em; }
+.hero h1 { font-size: var(--fs-hero); max-width: 28ch; }
+.hero-lead { font-size: var(--fs-lead); color: var(--c-gold); max-width: 40ch; }
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-4); }
+
+.hero-product { display: flex; align-items: center; justify-content: center; padding-block: var(--s-4); }
+.quote-card {
+  width: 100%; max-width: 560px;
+  border: var(--border) solid var(--c-line-strong); border-radius: var(--radius);
+  padding: var(--s-5);
+  display: grid; gap: var(--s-5);
+}
+.qc-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-2) var(--s-4); }
+.qc-symbol { display: grid; gap: var(--s-1); }
+.qc-symbol strong { font-family: var(--f-mono); font-weight: 500; font-size: var(--fs-lead); } /* taste-skill-ignore: dealt direction data face (DESIGN.md typography: mono carries numerals quotes stats) */
+.qc-status { display: inline-flex; align-items: center; gap: var(--s-2); font-family: var(--f-mono); font-size: var(--fs-xs); } /* taste-skill-ignore: dealt direction data face (DESIGN.md typography: mono carries numerals quotes stats) */
+.qc-prices { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-3); padding-block: var(--s-4); border-block: var(--border) solid var(--c-line); }
+.qc-price { display: grid; gap: var(--s-1); }
+.qc-price > * { display: block; }
+.qc-price .v { font-family: var(--f-mono); font-size: var(--fs-quote); font-weight: 500; white-space: nowrap; } /* taste-skill-ignore: dealt direction data face (DESIGN.md typography: mono carries numerals quotes stats) */
+.qc-meta { display: grid; gap: var(--s-2); }
+.qc-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; font-family: var(--f-mono); font-size: var(--fs-sm); } /* taste-skill-ignore: dealt direction data face (DESIGN.md typography: mono carries numerals quotes stats) */
+.qc-row dt { color: var(--c-text-2); }
+.qc-row dd { overflow-wrap: anywhere; }
+.qc-foot { font-family: var(--f-mono); font-size: var(--fs-xs); color: var(--c-text-2); } /* taste-skill-ignore: dealt direction data face (DESIGN.md typography: mono carries numerals quotes stats) */
+
+/* ---------- 3. Stats ---------- */
+.stats { padding-block: var(--s-10); }
+.stats-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-8) var(--s-4); list-style: none; margin: 0; padding: 0; }
+.stat { display: grid; gap: var(--s-1); align-content: start; }
+.stat > * { display: block; }
+.stat .num { font-family: var(--f-mono); font-weight: 500; font-size: var(--fs-stat); line-height: 1.1; white-space: nowrap; } /* taste-skill-ignore: dealt direction data face (DESIGN.md typography: mono carries numerals quotes stats) */
+.stat .cap { font-size: var(--fs-body); }
+
+/* ---------- 4. Features ---------- */
+.features { padding-block: var(--s-16) 0; }
+.feature-list { list-style: none; margin: 0; padding: 0; }
+.feature {
+  display: grid; gap: var(--s-3);
+  padding-block: var(--s-3);
+  border-top: var(--border) solid var(--c-line);
+}
+.feature:last-child { border-bottom: var(--border) solid var(--c-line); }
+.feature h3 { font-size: var(--fs-h3); max-width: 30ch; }
+.feature code { font-size: 0.86em; padding-inline: var(--s-1); border: var(--border) solid var(--c-line-strong); border-radius: var(--radius); }
+
+/* ---------- 5. Code panel ---------- */
+.code-panel { border-radius: var(--radius); background: var(--c-inset); border: var(--border) solid var(--c-line); overflow: clip; --c-text-2: var(--c-text-2-ground); }
+.tablist { display: flex; gap: var(--s-1); padding: var(--s-2) var(--s-3) 0; border-bottom: var(--border) solid var(--c-line); }
+.tab {
+  min-height: 44px; padding: var(--s-2) var(--s-4);
+  background: transparent; border: 0; border-bottom: var(--border-strong) solid transparent;
+  color: var(--c-text-2); font: 500 var(--fs-sm)/1 var(--f-mono); cursor: pointer; /* taste-skill-ignore: dealt direction data face (DESIGN.md typography: mono carries numerals quotes stats) */
+  transition: color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+}
+.tab:hover { color: var(--c-gold); border-bottom-color: var(--c-line-strong); }
+.tab[aria-selected="true"] { color: var(--c-gold); border-bottom-color: var(--c-gold); }
+.tab:active { color: var(--c-gold-active); }
+.tab:focus-visible { outline-offset: -4px; }
+.tabpanel { padding: var(--s-5) var(--s-4) var(--s-6); display: grid; gap: var(--s-4); }
+.req { font-family: var(--f-mono); font-size: var(--fs-sm); overflow-wrap: anywhere; } /* taste-skill-ignore: dealt direction data face (DESIGN.md typography: mono carries numerals quotes stats) */
+.req .verb { font-weight: 500; padding-inline-end: var(--s-2); }
+pre.code {
+  margin: 0; padding: var(--s-4); border-radius: var(--radius);
+  border: var(--border) solid var(--c-line);
+  font: 400 var(--fs-sm)/1.7 var(--f-mono); font-variant-numeric: tabular-nums;
+  overflow-x: auto; white-space: pre; color: var(--c-gold);
+}
+pre.code .k { color: var(--c-text-2); }
+.code-note { font-size: var(--fs-sm); color: var(--c-text-2); }
+
+/* ---------- 6. Feed picker ---------- */
+.chips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3); }
+.chip {
+  display: grid; gap: var(--s-1); align-content: start; text-align: start;
+  min-height: 96px; padding: var(--s-4);
+  background: var(--c-surface); color: var(--c-gold);
+  border: var(--border) solid var(--c-line); border-radius: var(--radius);
+  font: inherit; cursor: pointer;
+  --c-text-2: var(--c-text-2-surface);
+  transition: border-color var(--dur-fast) var(--ease-out), outline-color var(--dur-fast) var(--ease-out);
+}
+.chip > span { display: block; }
+.chip .chip-name { font-weight: 500; font-size: var(--fs-lead); }
+.chip .chip-avail { font-family: var(--f-mono); font-size: var(--fs-xs); color: var(--c-text-2); white-space: nowrap; } /* taste-skill-ignore: dealt direction data face (DESIGN.md typography: mono carries numerals quotes stats) */
+.chip .chip-avail .od-icon { --od-icon-size: 14px; vertical-align: -2px; color: var(--c-gold); }
+.chip .chip-state { font-family: var(--f-mono); font-size: var(--fs-xs); } /* taste-skill-ignore: dealt direction data face (DESIGN.md typography: mono carries numerals quotes stats) */
+.chip:hover { border-color: var(--c-line-strong); }
+.chip:active { border-color: var(--c-gold-active); }
+.chip[aria-checked="true"] { border-color: var(--c-gold); outline: var(--border-strong) solid var(--c-gold); outline-offset: 0; }
+.chip[aria-checked="true"]:focus-visible { outline-offset: var(--focus-off); }
+.feed-result { margin-top: var(--s-5); font-size: var(--fs-body); }
+.feed-result code { font-size: var(--fs-sm); overflow-wrap: anywhere; }
+
+/* ---------- 7. Pricing ---------- */
+.pricing { text-align: center; }
+.pricing .inner { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: var(--s-4); max-width: 720px; margin-inline: auto; }
+.price { font-family: var(--f-mono); font-weight: 500; font-size: var(--fs-price); line-height: 1; letter-spacing: -0.02em; white-space: nowrap; } /* taste-skill-ignore: dealt direction data face (DESIGN.md typography: mono carries numerals quotes stats) */
+.price-per { font-size: var(--fs-h3); font-weight: var(--w-display); }
+.price-terms { font-size: var(--fs-lead); max-width: 48ch; }
+.price-note { font-size: var(--fs-sm); color: var(--c-text-2); max-width: 52ch; }
+.pricing .btn { margin-top: var(--s-4); }
+
+/* ---------- 8. FAQ index cards ---------- */
+.faq-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-6); max-width: 920px; }
+.faq-item { display: grid; }
+.faq-tab {
+  justify-self: start; margin-inline-start: calc(var(--i) * var(--tab-step, 16%));
+  padding: var(--s-2) var(--s-4) var(--s-1);
+  background: var(--c-surface); border-radius: var(--radius) var(--radius) 0 0;
+  font-family: var(--f-mono); font-size: var(--fs-xs); color: var(--c-text-2-surface); /* taste-skill-ignore: dealt direction data face (DESIGN.md typography: mono carries numerals quotes stats) */
+}
+.faq-card { border-radius: var(--radius); padding: var(--s-6) var(--s-5); display: grid; gap: var(--s-3); }
+.faq-item:nth-child(1) .faq-card { border-top-left-radius: 0; }
+.faq-card h3 { font-size: clamp(20px, 2.2vw, 28px); }
+.faq-card p { max-width: 68ch; }
+
+/* ---------- 9. CTA ---------- */
+.cta { padding-block: var(--s-20); }
+.cta-sentence { font-size: var(--fs-cta); font-weight: var(--w-display); line-height: 1.3; }
+.cta-line { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-4); }
+.cta-line label { cursor: pointer; }
+.email {
+  flex: 1 1 260px; min-width: 0; max-width: 16ch;
+  min-height: 56px; padding: var(--s-2) var(--s-4);
+  background: var(--c-ground); color: var(--c-gold);
+  border: var(--border-strong) solid var(--c-line-strong); border-radius: var(--radius);
+  font: inherit; font-family: var(--f-mono); font-size: 0.72em; /* taste-skill-ignore: dealt direction data face (DESIGN.md typography: mono carries numerals quotes stats) */
+  transition: border-color var(--dur-fast) var(--ease-out);
+}
+.email::placeholder { color: var(--c-text-2-ground); opacity: 1; }
+.email:hover { border-color: var(--c-gold); }
+.email:focus-visible { border-color: var(--c-gold); outline-offset: 2px; }
+.email[aria-invalid="true"] { border-color: var(--c-gold); border-style: dashed; }
+.email[disabled] { opacity: 0.5; }
+.cta .btn { font-size: 0.6em; min-height: 56px; }
+.form-msg { display: flex; align-items: flex-start; gap: var(--s-2); margin-top: var(--s-4); font-size: var(--fs-body); max-width: 60ch; }
+.form-msg .od-icon { --od-icon-size: 20px; margin-top: 2px; }
+.cta-sub { margin-top: var(--s-6); font-size: var(--fs-sm); color: var(--c-text-2); }
+
+/* ---------- 6b. Builder + payment ---------- */
+.builder { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-6); max-width: 720px; margin-top: var(--s-8); }
+.builder-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-2) var(--s-4); }
+.builder-row a { color: var(--c-gold); }
+.builder-q { font-weight: var(--w-display); font-size: var(--fs-body); }
+.builder-field { display: grid; gap: var(--s-3); justify-items: start; }
+.pick-group { display: flex; flex-wrap: wrap; gap: var(--s-3); }
+.pick {
+  min-height: 44px; padding: var(--s-2) var(--s-4);
+  background: var(--c-ground); color: var(--c-gold);
+  border: var(--border) solid var(--c-line); border-radius: var(--radius);
+  font: var(--w-body) var(--fs-body)/1.2 var(--f-sans); cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease-out);
+}
+.pick:hover { border-color: var(--c-line-strong); }
+.pick:active { border-color: var(--c-gold-active); }
+.pick[aria-checked="true"] { border-color: var(--c-gold); outline: var(--border-strong) solid var(--c-gold); outline-offset: 0; }
+.pick[aria-checked="true"]:focus-visible { outline-offset: var(--focus-off); }
+.builder-out {
+  display: grid; gap: var(--s-4); padding: var(--s-6) var(--s-5); margin-top: var(--s-6);
+  background: var(--c-ground); border: var(--border) solid var(--c-line-strong); border-radius: var(--radius);
+  max-width: 720px;
+}
+.builder .cta-line { margin-top: var(--s-2); }
+.builder .cta-line label { font-size: var(--fs-lead); font-weight: var(--w-display); }
+.builder .email { font-size: var(--fs-body); max-width: 24ch; min-height: 48px; }
+.builder .cta-line .btn { font-size: var(--fs-body); min-height: 48px; }
+.builder-out-title { font-weight: var(--w-display); font-size: var(--fs-lead); }
+.tpl-text { white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; }
+.builder-actions { display: flex; flex-wrap: wrap; gap: var(--s-3); }
+.pay {
+  display: grid; gap: var(--s-4); padding: var(--s-6) var(--s-5); margin-top: var(--s-6);
+  background: var(--c-inset); border: var(--border) solid var(--c-line-strong); border-radius: var(--radius);
+  max-width: 720px;
+}
+.pay-qr {
+  inline-size: 180px; block-size: 180px; display: grid; place-items: center; text-align: center;
+  background: var(--c-surface); border: var(--border-strong) dashed var(--c-line-strong); border-radius: var(--radius);
+  color: var(--c-text-2); font-size: var(--fs-xs); padding: var(--s-3);
+}
+.pay-promise { font-size: var(--fs-sm); color: var(--c-text-2); max-width: 60ch; }
+
+/* ---------- 10. Footer ---------- */
+.footer { padding-block: var(--s-16) var(--s-10); border-top: var(--border) solid var(--c-line); }
+.block-mark { display: block; width: 100%; height: auto; color: var(--c-gold); }
+.foot-row { display: grid; gap: var(--s-6); margin-top: var(--s-10); }
+.foot-links { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-6); list-style: none; margin: 0; padding: 0; }
+.foot-links a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; border-bottom: var(--border) solid transparent; }
+.foot-links a:hover { border-bottom-color: var(--c-gold); }
+.foot-links a:active { color: var(--c-gold-active); }
+.foot-meta { display: grid; gap: var(--s-1); font-size: var(--fs-sm); }
+.foot-meta a { text-decoration: none; border-bottom: var(--border) solid var(--c-line-strong); }
+.foot-meta a:hover { border-bottom-color: var(--c-gold); }
+
+/* ---------- Wider screens ---------- */
+@media (max-width: 359px) {
+  .chips { grid-template-columns: minmax(0, 1fr); }
+  .btn { white-space: normal; }
+}
+@media (min-width: 480px) {
+  .qc-row { grid-template-columns: 14ch minmax(0, 1fr); gap: var(--s-4); }
+}
+@media (min-width: 768px) {
+  :root { --gutter: var(--s-6); }
+  .section { padding-block: var(--s-20); }
+  .hero-body { padding: var(--s-8) var(--s-10) var(--s-10); }
+  .quote-card { padding: var(--s-6); }
+  .stats-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .chips { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .tabpanel { padding: var(--s-6); }
+  .faq-card { padding: var(--s-8) var(--s-10); }
+  .faq-list { --tab-step: 20%; }
+  .foot-row { grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
+}
+@media (min-width: 1024px) {
+  .hero-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hero-product { padding-block: 0; }
+  .code-layout { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s-12); align-items: start; }
+  .code-layout .section-head { margin-bottom: 0; }
+}
+@media (min-width: 1440px) {
+  :root { --gutter: var(--s-12); }
+}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></g></symbol>
+  <symbol id="i-circle-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></g></symbol>
+</svg>
+
+<!-- 1. Live ticker -->
+<div class="ticker surface" id="ticker" role="region" aria-label="Báo giá trực tiếp" data-ui>
+  <span class="ticker-live label-en" lang="en"><span class="dot" aria-hidden="true"></span>live</span>
+  <div class="ticker-viewport">
+    <div class="ticker-track">
+      <ul class="ticker-list">
+        <li>XAUUSD 3,021.12 / 3,021.34 <span class="muted">· age 185ms · route gen 4 ·</span> GTC</li>
+        <li>XAUUSD 3,021.08 / 3,021.30 <span class="muted">· age 212ms · route gen 2 ·</span> Exness</li>
+        <li>BTCUSD 97,412.50 / 97,413.10 <span class="muted">· age 96ms · route gen 7 ·</span> Vantage</li>
+      </ul>
+      <ul class="ticker-list" aria-hidden="true">
+        <li>XAUUSD 3,021.12 / 3,021.34 <span class="muted">· age 185ms · route gen 4 ·</span> GTC</li>
+        <li>XAUUSD 3,021.08 / 3,021.30 <span class="muted">· age 212ms · route gen 2 ·</span> Exness</li>
+        <li>BTCUSD 97,412.50 / 97,413.10 <span class="muted">· age 96ms · route gen 7 ·</span> Vantage</li>
+      </ul>
+    </div>
+  </div>
+  <button class="btn btn-sm ticker-pause" type="button" id="ticker-pause" aria-pressed="false">Tạm dừng</button>
+</div>
+
+<main>
+  <!-- 2. Hero -->
+  <section class="hero" aria-labelledby="hero-h">
+    <div class="wrap hero-grid">
+      <div class="hero-card surface">
+        <svg class="stripe-band" aria-hidden="true" focusable="false" preserveAspectRatio="none">
+          <defs>
+            <pattern id="stripes" width="56" height="56" patternUnits="userSpaceOnUse">
+              <rect x="0" y="0" width="28" height="56" fill="currentColor"/>
+            </pattern>
+          </defs>
+          <rect width="100%" height="100%" fill="url(#stripes)"/>
+        </svg>
+        <div class="hero-body">
+          <p class="wordmark">pricehub</p>
+          <h1 id="hero-h">Giá XAUUSD từ chính Exness, gắn nguồn gốc rõ ràng</h1>
+          <p class="hero-lead">Một API. Nhiều feed broker. Dùng thử 7 ngày, không cần thẻ.</p>
+          <div class="hero-actions">
+            <a class="btn btn-lg" href="#dang-ky" id="hero-cta">Dùng thử miễn phí 7 ngày</a>
+            <span class="label-en" lang="en">750.000₫ / month after trial</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-product">
+        <figure class="quote-card surface" aria-label="Ví dụ một báo giá XAUUSD trả về từ pricehub" data-ui>
+          <div class="qc-head">
+            <div class="qc-symbol">
+              <strong>XAUUSD</strong>
+              <span class="label-en" lang="en">feed_gtc_mt5_a · GTC</span>
+            </div>
+            <span class="qc-status" lang="en"><span class="dot" aria-hidden="true"></span>collector connected</span>
+          </div>
+          <div class="qc-prices">
+            <div class="qc-price"><span class="label-en" lang="en">bid</span><span class="v">3,021.12</span></div>
+            <div class="qc-price"><span class="label-en" lang="en">ask</span><span class="v">3,021.34</span></div>
+            <div class="qc-price"><span class="label-en" lang="en">mid</span><span class="v">3,021.23</span></div>
+          </div>
+          <dl class="qc-meta" lang="en">
+            <div class="qc-row"><dt>broker_ts</dt><dd>2026-11-15T10:30:00.105Z</dd></div>
+            <div class="qc-row"><dt>received_at</dt><dd>2026-11-15T10:30:00.290Z</dd></div>
+            <div class="qc-row"><dt>observed_age</dt><dd>185ms</dd></div>
+            <div class="qc-row"><dt>route</dt><dd>gen 4</dd></div>
+            <div class="qc-row"><dt>spread</dt><dd>0.22</dd></div>
+          </dl>
+          <figcaption class="qc-foot">GET /v1/quotes/latest · 200 OK</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Stats -->
+  <section class="stats surface" aria-label="Số liệu vận hành hôm nay">
+    <div class="wrap">
+      <ul class="stats-grid">
+        <li class="stat"><span class="num">1.2M+</span><span class="cap">báo giá đã phục vụ hôm nay</span><span class="label-en" lang="en">quotes served today</span></li>
+        <li class="stat"><span class="num">4</span><span class="cap">feed đang live</span><span class="label-en" lang="en">feeds live</span></li>
+        <li class="stat"><span class="num">99.2%</span><span class="cap">lượt poll thành công</span><span class="label-en" lang="en">poll success</span></li>
+        <li class="stat"><span class="num">218ms</span><span class="cap">tuổi báo giá trung vị</span><span class="label-en" lang="en">median quote age</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 4. Features -->
+  <section class="features" aria-labelledby="feat-h">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="label-en" lang="en">How it works</span>
+        <h2 id="feat-h">Ba điều chúng tôi cam kết</h2>
+      </div>
+      <ol class="feature-list">
+        <li class="feature"><h3>Giá từ đúng feed broker bạn chọn, không trộn lẫn</h3></li>
+        <li class="feature"><h3>Failover trong cùng feed, báo <code>source_changed</code> khi đổi route</h3></li>
+        <li class="feature"><h3>Không lưu lịch sử: bạn tự persist trên hệ thống của mình</h3></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 5. Code panel -->
+  <section class="section" id="api" aria-labelledby="api-h">
+    <div class="wrap code-layout">
+      <div class="section-head">
+        <span class="label-en" lang="en">API</span>
+        <h2 id="api-h">Lấy giá mới nhất, hoặc nhận luồng realtime</h2>
+        <p class="text-2">REST cho từng lần hỏi giá. SSE khi bạn cần mọi thay đổi ngay khi collector nhận được.</p>
+      </div>
+      <div class="code-panel">
+        <div class="tablist" role="tablist" aria-label="Giao thức">
+          <button class="tab" role="tab" type="button" id="tab-rest" aria-selected="true" aria-controls="panel-rest" tabindex="0">REST</button>
+          <button class="tab" role="tab" type="button" id="tab-sse" aria-selected="false" aria-controls="panel-sse" tabindex="-1">SSE</button>
+        </div>
+        <div class="tabpanel" role="tabpanel" id="panel-rest" aria-labelledby="tab-rest" tabindex="0">
+          <p class="req"><span class="verb">GET</span>/v1/quotes/latest?feed_id=feed_exness_mt5_a&amp;symbols=XAUUSD</p>
+<pre class="code" tabindex="0" aria-label="Phản hồi JSON"><span class="k">{ "feed_id":</span> "feed_exness_mt5_a", <span class="k">"symbol":</span> "XAUUSD",
+<span class="k">  "bid":</span> "3021.120", <span class="k">"ask":</span> "3021.340",
+<span class="k">  "broker_ts":</span> "2026-11-15T10:30:00.105Z",
+<span class="k">  "received_at":</span> "2026-11-15T10:30:00.290Z",
+<span class="k">  "age_ms":</span> { <span class="k">"broker_to_collector":</span> 120, <span class="k">"observed":</span> 185 },
+<span class="k">  "route_gen":</span> 4, <span class="k">"status":</span> "live" }</pre>
+          <p class="code-note">Giá trả về dạng chuỗi để không mất chữ số thập phân.</p>
+        </div>
+        <div class="tabpanel" role="tabpanel" id="panel-sse" aria-labelledby="tab-sse" tabindex="0" hidden>
+          <p class="req"><span class="verb">POST</span>/v1/stream-token</p>
+<pre class="code" tabindex="0" aria-label="Luồng SSE"><span class="k">→ {</span> "token": "st_9f2c41e7", "expires_in": 300 <span class="k">}</span>
+
+<span class="k">GET</span> /v1/stream?token=st_9f2c41e7&amp;feed_id=feed_exness_mt5_a
+
+<span class="k">event:</span> quote
+<span class="k">data:</span> {"symbol":"XAUUSD","bid":"3021.120","ask":"3021.340","age_ms":{"observed":185},"route_gen":4}</pre>
+          <p class="code-note">Token sống 300 giây, đủ để mở kết nối từ trình duyệt mà không lộ API key.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Feed picker -->
+  <section class="section surface" id="feeds" aria-labelledby="feeds-h">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="label-en" lang="en">Feeds</span>
+        <h2 id="feeds-h">Bạn cần feed nào trước?</h2>
+      </div>
+      <div class="chips" role="radiogroup" aria-labelledby="feeds-h" id="chips">
+        <button class="chip" type="button" role="radio" aria-checked="false" tabindex="-1" data-name="GTC" data-id="feed_gtc_mt5_a" data-code="GTC">
+          <span class="chip-name">GTC</span>
+          <span class="chip-avail">XAUUSD <svg class="od-icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span class="sr-only">có</span> · BTCUSD <svg class="od-icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span class="sr-only">có</span></span>
+          <span class="chip-state" hidden>đang chọn</span>
+        </button>
+        <button class="chip" type="button" role="radio" aria-checked="true" tabindex="0" data-name="Exness" data-id="feed_exness_mt5_a" data-code="EXN">
+          <span class="chip-name">Exness</span>
+          <span class="chip-avail">XAUUSD <svg class="od-icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span class="sr-only">có</span> · BTCUSD <svg class="od-icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span class="sr-only">có</span></span>
+          <span class="chip-state">đang chọn</span>
+        </button>
+        <button class="chip" type="button" role="radio" aria-checked="false" tabindex="-1" data-name="Vantage" data-id="feed_vantage_mt5_a" data-code="VNT">
+          <span class="chip-name">Vantage</span>
+          <span class="chip-avail">XAUUSD <svg class="od-icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span class="sr-only">có</span> · BTCUSD <svg class="od-icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span class="sr-only">có</span></span>
+          <span class="chip-state" hidden>đang chọn</span>
+        </button>
+        <button class="chip" type="button" role="radio" aria-checked="false" tabindex="-1" data-name="RoboForex" data-id="feed_roboforex_mt5_a" data-code="RBF">
+          <span class="chip-name">RoboForex</span>
+          <span class="chip-avail">XAUUSD <svg class="od-icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span class="sr-only">có</span> · BTCUSD <svg class="od-icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span class="sr-only">có</span></span>
+          <span class="chip-state" hidden>đang chọn</span>
+        </button>
+      </div>
+      <p class="feed-result" id="feed-result" aria-live="polite">Bạn sẽ bắt đầu với <strong id="feed-name">Exness</strong>. Thêm <code id="feed-id">feed_id=feed_exness_mt5_a</code> vào mọi request.</p>
+    </div>
+  </section>
+
+  <!-- 7. Pricing -->
+  <section class="section pricing" id="gia" aria-labelledby="price-h">
+    <div class="wrap">
+      <div class="inner">
+        <span class="label-en" lang="en">Pricing</span>
+        <h2 id="price-h" class="sr-only">Giá: 750.000₫ mỗi tháng</h2>
+        <p class="price" aria-hidden="true">750.000₫</p>
+        <p class="price-per">mỗi tháng, mọi feed đang live</p>
+        <p class="price-terms">Sau dùng thử 7 ngày. Thanh toán VietQR hàng tháng, gia hạn thủ công.</p>
+        <p class="price-note">Không tự động trừ tiền. Không SLA: chúng tôi công bố số liệu, không hứa hẹn.</p>
+        <a class="btn btn-lg" href="#dang-ky" data-focus-email>Dùng thử miễn phí 7 ngày</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. FAQ -->
+  <section class="section" aria-labelledby="faq-h">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="label-en" lang="en">FAQ</span>
+        <h2 id="faq-h">Câu hỏi thường gặp</h2>
+      </div>
+      <ol class="faq-list">
+        <li class="faq-item" style="--i:0">
+          <span class="faq-tab" aria-hidden="true">feed</span>
+          <div class="faq-card surface">
+            <h3>Feed là gì?</h3>
+            <p>Feed là một nguồn giá cụ thể từ một broker, ví dụ máy chủ MT5 của Exness, được collector của chúng tôi kết nối trực tiếp. Mỗi báo giá trả về đều kèm <code>feed_id</code> để bạn biết chính xác giá đến từ đâu.</p>
+          </div>
+        </li>
+        <li class="faq-item" style="--i:1">
+          <span class="faq-tab" aria-hidden="true">trial</span>
+          <div class="faq-card surface">
+            <h3>Dùng thử hoạt động thế nào?</h3>
+            <p>Bạn đăng ký bằng email và nhận API key dùng được ngay với mọi feed đang live trong 7 ngày. Không cần thẻ, hết hạn dùng thử thì key tạm dừng cho đến khi bạn thanh toán qua VietQR.</p>
+          </div>
+        </li>
+        <li class="faq-item" style="--i:2">
+          <span class="faq-tab" aria-hidden="true">history</span>
+          <div class="faq-card surface">
+            <h3>Tại sao không có lịch sử giá?</h3>
+            <p>pricehub chỉ phục vụ giá mới nhất và luồng realtime, chúng tôi không lưu chuỗi giá quá khứ. Nếu cần lịch sử, bạn tự ghi các báo giá nhận được vào hệ thống của mình.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 9. CTA: the Gate 0 instrument -->
+  <section class="cta surface" id="dang-ky" aria-labelledby="cta-label">
+    <div class="wrap">
+      <p class="cta-sentence" id="cta-label">Giữ chỗ cho feed của bạn trước ngày ra mắt.</p>
+      <div class="builder">
+        <div class="builder-row">
+          <p>Feed của bạn: <strong id="builder-feed">Exness</strong></p>
+          <a href="#feeds">đổi feed</a>
+        </div>
+        <div class="builder-field">
+          <p class="builder-q" id="prov-label">Giá có cần đúng nguồn broker?</p>
+          <div class="pick-group" role="radiogroup" aria-labelledby="prov-label" id="prov-group">
+            <button class="pick" type="button" role="radio" aria-checked="false" tabindex="-1" data-value="required">bắt buộc</button>
+            <button class="pick" type="button" role="radio" aria-checked="false" tabindex="-1" data-value="nice">nên có</button>
+            <button class="pick" type="button" role="radio" aria-checked="false" tabindex="0" data-value="none">không quan trọng</button>
+          </div>
+        </div>
+        <div class="builder-field">
+          <p class="builder-q" id="commit-label">Bạn muốn bắt đầu thế nào?</p>
+          <div class="pick-group" role="radiogroup" aria-labelledby="commit-label" id="commit-group">
+            <button class="pick" type="button" role="radio" aria-checked="true" tabindex="0" data-value="waitlist">chờ ra mắt</button>
+            <button class="pick" type="button" role="radio" aria-checked="false" tabindex="-1" data-value="presale">thanh toán trước 750.000₫</button>
+          </div>
+        </div>
+        <div class="cta-line">
+          <label for="email">Để lại liên hệ tại</label>
+          <input class="email" id="email" name="contact" type="text" inputmode="email" autocomplete="email"
+                 placeholder="email hoặc số Zalo" aria-describedby="email-msg" spellcheck="false">
+          <button class="btn" type="button" id="email-submit">gửi đăng ký</button>
+        </div>
+      </div>
+      <p class="form-msg" id="email-msg" role="status" aria-live="polite" hidden></p>
+      <div class="builder-out" id="builder-out" hidden>
+        <p class="builder-out-title">Đăng ký của bạn</p>
+        <p class="tpl-text" id="tpl-text"></p>
+        <div class="builder-actions">
+          <button class="btn btn-sm" type="button" id="tpl-copy">Sao chép</button>
+          <a class="btn btn-sm" id="tpl-mail" href="#">Gửi qua email</a>
+        </div>
+        <p class="cta-sub">Sao chép và gửi cho chúng tôi qua Zalo hoặc email.</p>
+      </div>
+      <div class="pay" id="pay-block" hidden>
+        <p class="builder-out-title">Thanh toán trước tháng đầu</p>
+        <!-- OPERATOR: replace this slot with <img src="assets/qr-presale.png" alt="QR chuyển khoản" width="180" height="180"> -->
+        <div class="pay-qr" data-qr-slot>QR chuyển khoản<br>(thay bằng assets/qr-presale.png)</div>
+        <dl class="pay-meta">
+          <div class="qc-row"><dt>Số tiền</dt><dd class="mono">750.000₫</dd></div>
+          <div class="qc-row"><dt>Ngân hàng</dt><dd>[điền trước khi triển khai]</dd></div>
+          <div class="qc-row"><dt>Số tài khoản</dt><dd>[điền trước khi triển khai]</dd></div>
+          <div class="qc-row"><dt>Người nhận</dt><dd>[điền trước khi triển khai]</dd></div>
+          <div class="qc-row"><dt>Nội dung CK</dt><dd><code id="pay-memo">PHEXN251126</code></dd></div>
+        </dl>
+        <p class="pay-promise">Trả trước tháng đầu, kích hoạt khi pricehub ra mắt. Nếu ra mắt trễ hơn 3 tháng kể từ ngày chuyển khoản, hoàn lại số tiền theo yêu cầu.</p>
+      </div>
+      <p class="cta-sub">Dùng thử 7 ngày, không cần thẻ. Sau đó 750.000₫ mỗi tháng.</p>
+    </div>
+  </section>
+</main>
+
+<!-- 10. Footer -->
+<footer class="footer">
+  <div class="wrap">
+    <svg class="block-mark" id="block-mark" role="img" aria-label="pricehub"></svg>
+    <div class="foot-row">
+      <nav aria-label="Liên kết cuối trang">
+        <ul class="foot-links">
+          <li><a href="#gia">Giá</a></li>
+          <li><a href="#api">Tài liệu</a></li>
+          <li><a href="#">Trạng thái</a></li>
+          <li><a href="#">Điều khoản</a></li>
+          <li><a href="#">Bảo mật</a></li>
+        </ul>
+      </nav>
+      <div class="foot-meta">
+        <a href="mailto:hello@pricehub.vn">hello@pricehub.vn</a>
+        <span class="text-2">© <span class="mono">2026</span> pricehub</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  /* Ticker pause */
+  var ticker = document.getElementById("ticker");
+  var pauseBtn = document.getElementById("ticker-pause");
+  if (ticker && pauseBtn) {
+    pauseBtn.addEventListener("click", function () {
+      var paused = ticker.classList.toggle("is-paused");
+      pauseBtn.setAttribute("aria-pressed", String(paused));
+      pauseBtn.textContent = paused ? "Tiếp tục" : "Tạm dừng";
+    });
+  }
+
+  /* Tabs: REST | SSE */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+  function selectTab(tab, focus) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute("aria-selected", String(on));
+      t.tabIndex = on ? 0 : -1;
+      var panel = document.getElementById(t.getAttribute("aria-controls"));
+      if (panel) panel.hidden = !on;
+    });
+    if (focus) tab.focus();
+  }
+  tabs.forEach(function (tab, i) {
+    tab.addEventListener("click", function () { selectTab(tab, false); });
+    tab.addEventListener("keydown", function (e) {
+      var next = null;
+      if (e.key === "ArrowRight") next = tabs[(i + 1) % tabs.length];
+      else if (e.key === "ArrowLeft") next = tabs[(i - 1 + tabs.length) % tabs.length];
+      else if (e.key === "Home") next = tabs[0];
+      else if (e.key === "End") next = tabs[tabs.length - 1];
+      if (next) { e.preventDefault(); selectTab(next, true); }
+    });
+  });
+
+  /* Feed picker: radiogroup */
+  var chips = Array.prototype.slice.call(document.querySelectorAll("#chips .chip"));
+  var feedName = document.getElementById("feed-name");
+  var feedId = document.getElementById("feed-id");
+  var builderFeed = document.getElementById("builder-feed");
+  function selectChip(chip, focus) {
+    chips.forEach(function (c) {
+      var on = c === chip;
+      c.setAttribute("aria-checked", String(on));
+      c.tabIndex = on ? 0 : -1;
+      var state = c.querySelector(".chip-state");
+      if (state) state.hidden = !on;
+    });
+    if (feedName) feedName.textContent = chip.getAttribute("data-name");
+    if (feedId) feedId.textContent = "feed_id=" + chip.getAttribute("data-id");
+    if (builderFeed) builderFeed.textContent = chip.getAttribute("data-name");
+    if (focus) chip.focus();
+  }
+  chips.forEach(function (chip, i) {
+    chip.addEventListener("click", function () { selectChip(chip, false); });
+    chip.addEventListener("keydown", function (e) {
+      var next = null;
+      if (e.key === "ArrowRight" || e.key === "ArrowDown") next = chips[(i + 1) % chips.length];
+      else if (e.key === "ArrowLeft" || e.key === "ArrowUp") next = chips[(i - 1 + chips.length) % chips.length];
+      if (next) { e.preventDefault(); selectChip(next, true); }
+    });
+  });
+
+  /* CTA links focus the email field */
+  var email = document.getElementById("email");
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  Array.prototype.slice.call(document.querySelectorAll('a[href="#dang-ky"]')).forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      var target = document.getElementById("dang-ky");
+      if (!target || !email) return;
+      e.preventDefault();
+      target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+      window.setTimeout(function () { email.focus({ preventScroll: true }); }, reduce ? 0 : 400);
+    });
+  });
+
+  /* Email signup */
+  var submit = document.getElementById("email-submit");
+  var msg = document.getElementById("email-msg");
+  var RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  function icon(id) {
+    return '<svg class="od-icon" aria-hidden="true" focusable="false"><use href="#' + id + '"/></svg>';
+  }
+  function showMsg(kind, text) {
+    if (!msg) return;
+    msg.innerHTML = icon(kind === "error" ? "i-alert" : "i-circle-check") + "<span></span>";
+    msg.querySelector("span").textContent = text;
+    msg.hidden = false;
+  }
+  function clearMsg() { if (msg) { msg.hidden = true; msg.innerHTML = ""; } }
+  function contactErrorFor(v) {
+    if (!v) return "Hãy để lại email hoặc Zalo để chúng tôi gửi hướng dẫn cho bạn.";
+    if (!RE.test(v) && !RE_PHONE.test(v)) return "Đây chưa phải email hoặc số điện thoại hợp lệ. Ví dụ: ten@congty.vn hoặc 0901234567.";
+    return "";
+  }
+
+  /* Builder: provenance + commitment + contact → submission template */
+  var PROV_LABELS = { required: "bắt buộc", nice: "nên có", none: "không quan trọng" };
+  var RE_PHONE = /^\+?\d[\d\s.\-]{7,}$/;
+  var builderState = { prov: null, commit: "waitlist" };
+  function makeRadiogroup(root, onChange) {
+    var items = Array.prototype.slice.call(root.querySelectorAll('[role="radio"]'));
+    function select(item, focus) {
+      items.forEach(function (it) {
+        var on = it === item;
+        it.setAttribute("aria-checked", String(on));
+        it.tabIndex = on ? 0 : -1;
+      });
+      if (focus) item.focus();
+      if (onChange) onChange(item);
+    }
+    items.forEach(function (item, i) {
+      item.addEventListener("click", function () { select(item, false); });
+      item.addEventListener("keydown", function (e) {
+        var next = null;
+        if (e.key === "ArrowRight" || e.key === "ArrowDown") next = items[(i + 1) % items.length];
+        else if (e.key === "ArrowLeft" || e.key === "ArrowUp") next = items[(i - 1 + items.length) % items.length];
+        if (next) { e.preventDefault(); select(next, true); }
+      });
+    });
+    return select;
+  }
+  var provGroup = document.getElementById("prov-group");
+  if (provGroup) makeRadiogroup(provGroup, function (item) {
+    builderState.prov = item.getAttribute("data-value");
+  });
+  var commitGroup = document.getElementById("commit-group");
+  if (commitGroup) makeRadiogroup(commitGroup, function (item) {
+    builderState.commit = item.getAttribute("data-value");
+  });
+
+  function selectedChip() {
+    return document.querySelector('#chips .chip[aria-checked="true"]');
+  }
+  function memoCode() {
+    var chip = selectedChip();
+    var d = new Date();
+    var pad = function (n) { return String(n).padStart(2, "0"); };
+    return "PH" + (chip ? chip.getAttribute("data-code") : "") + pad(d.getFullYear() % 100) + pad(d.getMonth() + 1) + pad(d.getDate());
+  }
+  function buildTemplate(memo) {
+    var chip = selectedChip();
+    var lines = [
+      "Đăng ký pricehub",
+      "Feed: " + (chip ? chip.getAttribute("data-name") : "") + " (" + (chip ? chip.getAttribute("data-id") : "") + ")",
+      "Mức cần provenance: " + PROV_LABELS[builderState.prov],
+      "Hình thức: " + (builderState.commit === "presale" ? "thanh toán trước" : "chờ ra mắt"),
+      "Liên hệ: " + email.value.trim()
+    ];
+    if (builderState.commit === "presale") {
+      lines.push("Mã chuyển khoản: " + memo);
+      lines.push("Số tiền: 750000 VND");
+    }
+    return lines.join("\n");
+  }
+  var builderOut = document.getElementById("builder-out");
+  var payBlock = document.getElementById("pay-block");
+  var tplText = document.getElementById("tpl-text");
+  var tplCopy = document.getElementById("tpl-copy");
+  var tplMail = document.getElementById("tpl-mail");
+  var payMemo = document.getElementById("pay-memo");
+  var currentTemplate = "";
+  function send() {
+    if (!email || !submit) return;
+    var v = email.value.trim();
+    var cerr = contactErrorFor(v);
+    if (cerr) {
+      email.setAttribute("aria-invalid", "true");
+      showMsg("error", cerr);
+      email.focus();
+      return;
+    }
+    if (!builderState.prov) {
+      showMsg("error", "Chọn mức cần provenance: bắt buộc, nên có, hoặc không quan trọng.");
+      return;
+    }
+    email.removeAttribute("aria-invalid");
+    var memo = memoCode();
+    currentTemplate = buildTemplate(memo);
+    tplText.textContent = currentTemplate;
+    tplMail.href = "mailto:hello@pricehub.vn?subject=" + encodeURIComponent("Đăng ký pricehub") + "&body=" + encodeURIComponent(currentTemplate);
+    if (builderState.commit === "presale") {
+      payBlock.hidden = false;
+      payMemo.textContent = memo;
+    } else {
+      payBlock.hidden = true;
+    }
+    showMsg("ok", "Đăng ký đã sẵn sàng. Sao chép nội dung bên dưới và gửi cho chúng tôi qua Zalo hoặc email.");
+    builderOut.hidden = false;
+  }
+  function legacyCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "absolute";
+    ta.style.left = "-9999px";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); } catch (err) {}
+    document.body.removeChild(ta);
+  }
+  function copyTemplate() {
+    if (!currentTemplate) return;
+    var done = function () {
+      tplCopy.textContent = "Đã sao chép";
+      window.setTimeout(function () { tplCopy.textContent = "Sao chép"; }, 1600);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(currentTemplate).then(done, function () { legacyCopy(currentTemplate); done(); });
+    } else {
+      legacyCopy(currentTemplate);
+      done();
+    }
+  }
+  if (email && submit) {
+    email.addEventListener("blur", function () {
+      var v = email.value.trim();
+      if (!v) return;
+      var err = contactErrorFor(v);
+      if (err) {
+        email.setAttribute("aria-invalid", "true");
+        showMsg("error", err);
+      }
+    });
+    email.addEventListener("input", function () {
+      if (email.getAttribute("aria-invalid") === "true" && !contactErrorFor(email.value.trim())) {
+        email.removeAttribute("aria-invalid");
+        clearMsg();
+      }
+    });
+    email.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); send(); } });
+    submit.addEventListener("click", send);
+  }
+  if (tplCopy) tplCopy.addEventListener("click", copyTemplate);
+
+  /* Footer block-letter wordmark */
+  var GLYPHS = {
+    p: ["", "", "####.", "#...#", "#...#", "#...#", "####.", "#....", "#...."],
+    r: ["", "", "#.###", "##...", "#....", "#....", "#....", "", ""],
+    i: ["#", "", "#", "#", "#", "#", "#", "", ""],
+    c: ["", "", ".###", "#...", "#...", "#...", ".###", "", ""],
+    e: ["", "", ".###.", "#...#", "#####", "#....", ".####", "", ""],
+    h: ["#....", "#....", "####.", "#...#", "#...#", "#...#", "#...#", "", ""],
+    u: ["", "", "#...#", "#...#", "#...#", "#...#", ".####", "", ""],
+    b: ["#....", "#....", "####.", "#...#", "#...#", "#...#", "####.", "", ""]
+  };
+  var mark = document.getElementById("block-mark");
+  if (mark) {
+    var NS = "http://www.w3.org/2000/svg";
+    var CELL = 10, GAP = 1, ROWS = 9, x = 0;
+    var word = "pricehub";
+    for (var n = 0; n < word.length; n++) {
+      var g = GLYPHS[word.charAt(n)];
+      var w = 0;
+      for (var r = 0; r < ROWS; r++) {
+        var row = g[r] || "";
+        if (row.length > w) w = row.length;
+        for (var col = 0; col < row.length; col++) {
+          if (row.charAt(col) === "#") {
+            var rect = document.createElementNS(NS, "rect");
+            rect.setAttribute("x", String((x + col) * CELL));
+            rect.setAttribute("y", String(r * CELL));
+            rect.setAttribute("width", String(CELL - GAP));
+            rect.setAttribute("height", String(CELL - GAP));
+            rect.setAttribute("fill", "currentColor");
+            mark.appendChild(rect);
+          }
+        }
+      }
+      x += w + 1;
+    }
+    mark.setAttribute("viewBox", "0 0 " + ((x - 1) * CELL) + " " + (ROWS * CELL));
+  }
+})();
+</script>
+</body>
+</html>

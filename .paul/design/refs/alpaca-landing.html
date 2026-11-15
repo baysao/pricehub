@@ -1,0 +1,4164 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    
+    
+    
+    
+    
+    
+
+
+
+
+
+
+<title>Alpaca - Developer-first API for Stock, Options, Crypto Trading</title>
+<meta charset="UTF-8">
+<meta content="width=device-width, initial-scale=1.0, minimal-ui"
+  name="viewport">
+<meta content="ie=edge" http-equiv="X-UA-Compatible">
+<meta content="yes" name="apple-mobile-web-app-capable">
+<meta content="#FFD700" name="apple-mobile-web-app-status-bar-style">
+<meta
+  content="Alpaca - Developer-first API for Stock, Options, Crypto Trading"
+  name="apple-mobile-web-app-title">
+<meta
+  content="Alpaca - Developer-first API for Stock, Options, Crypto Trading"
+  name="application-name">
+<meta content="telephone=no" name="format-detection">
+<meta content="#FFD700" name="theme-color">
+<meta content="index, follow" name="robots">
+<meta
+  content="Alpaca&#39;s easy to use APIs allow developers and businesses to trade algorithms, build apps and embed investing into their services."
+  name="description">
+<meta
+  content="Alpaca&#39;s easy to use APIs allow developers and businesses to trade algorithms, build apps and embed investing into their services."
+  property="og:description">
+<meta
+  content="https://alpaca.markets/static/images/meta-image-homepage.png"
+  property="og:image">
+<meta content="en" property="og:locale">
+<meta content="Alpaca" property="og:site_name">
+<meta
+  content="Alpaca - Developer-first API for Stock, Options, Crypto Trading"
+  property="og:title">
+<meta content="website" property="og:type">
+<meta content="https://alpaca.markets/"
+  property="og:url">
+<meta content="website" property="article:section">
+<meta content="summary_large_image" name="twitter:card">
+<meta content="alpaca.markets" name="twitter:domain">
+<meta content="https://alpaca.markets/"
+  name="twitter:url">
+<meta content="@AlpacaHQ" name="twitter:site">
+<meta content="@AlpacaHQ" name="twitter:creator">
+<meta
+  content="Alpaca - Developer-first API for Stock, Options, Crypto Trading"
+  name="twitter:title">
+<meta
+  content="Alpaca&#39;s easy to use APIs allow developers and businesses to trade algorithms, build apps and embed investing into their services."
+  name="twitter:description">
+<meta
+  content="https://alpaca.markets/static/images/meta-image-homepage.png"
+  name="twitter:image:src">
+<meta content="#fbfbfb" name="msapplication-TileColor">
+<meta content="https://files.alpaca.markets/webassets/browserconfig.xml"
+  name="msapplication-config">
+<meta content="#ffffff" name="theme-color">
+<link href="https://files.alpaca.markets/webassets/apple-touch-icon.png"
+  rel="apple-touch-icon" sizes="180x180">
+<link href="https://files.alpaca.markets/webassets/favicon-32x32.png" rel="icon"
+  sizes="32x32" type="image/png">
+<link href="https://files.alpaca.markets/webassets/favicon-16x16.png" rel="icon"
+  sizes="16x16" type="image/png">
+<link href="https://files.alpaca.markets/webassets/favicon.svg" rel="icon"
+  type="image/svg+xml">
+<link href="https://files.alpaca.markets/webassets/favicon.ico"
+  rel="shortcut icon">
+<link rel="stylesheet"
+  href="https://files.alpaca.markets/fonts/BROmega/stylesheet.css" />
+<link href="/css/style.css?b2b5106db0217461f3b2783ead484f84"
+  rel="stylesheet">
+
+<script
+  src="/js/cookies-helper.js?c08f38cda587815e8d267d8f51e31faf"></script>
+
+<!-- Hotjar Tracking Code for my site -->
+<script>
+    (function(h,o,t,j,a,r){
+        h.hj=h.hj||function(){(h.hj.q=h.hj.q||[]).push(arguments)};
+        h._hjSettings={hjid:3724617,hjsv:6};
+        a=o.getElementsByTagName('head')[0];
+        r=o.createElement('script');r.async=1;
+        r.src=t+h._hjSettings.hjid+j+h._hjSettings.hjsv;
+        a.appendChild(r);
+    })(window,document,'https://static.hotjar.com/c/hotjar-','.js?sv=');
+</script>
+
+
+<script async
+  src="https://www.googletagmanager.com/gtag/js?id=UA-113069056-7"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() {
+    dataLayer.push(arguments);
+  }
+  gtag('js', new Date());
+  // consolidated
+  gtag('config', 'UA-113069056-7');
+  // home page only
+  gtag('config', 'UA-113069056-2');
+  // ads
+  gtag('config', 'AW-835481437');
+</script>
+
+<script async
+  src="https://www.googletagmanager.com/gtag/js?id=G-F38QD4C4M3"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag() {
+    dataLayer.push(arguments);
+  }
+  gtag('js', new Date());
+  gtag('config', 'G-F38QD4C4M3');
+</script>
+
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+    })(window,document,'script','dataLayer','GTM-T5PK7DMK');</script>
+    <!-- End Google Tag Manager -->
+
+<script
+  src="/js/amplitude/index.js?5ebe3188d4ac5633ea83286ab9b3acc5"></script>
+
+<script
+  src="/js/reddit-pixel.js?f3c1505c0ed3210cd288511ca8999d17"></script>
+    
+    
+    
+    
+    
+    <link rel="stylesheet"
+      href="https://files.alpaca.markets/fonts/Formular/stylesheet.css" />
+    
+    <link href="https://fonts.googleapis.com" rel="preconnect">
+    <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto+Mono&display=swap"
+      rel="stylesheet">
+  </head>
+
+  <body class="home">
+    
+    <!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T5PK7DMK"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- End Google Tag Manager (noscript) -->
+    <header>
+      
+      <!--
+  theme = "primary" | "dark" | "dynamic"
+
+  The dynamic theme will auto-adjust based on the color of the page content being scrolled over.
+
+  In dynamic mode:
+    - *Only* elements matching the following selectors will be checked:
+
+      section.section
+      section.bgcolor
+      .footer
+
+    - All triggering elements *must* have a defined background-color.
+
+  The classes used in dynamic mode are the same as those used by the navigation bar's coloring logic, so both this banner and the navigation bar will need to have their behaviours checked when a dynamic banner is added.
+-->
+
+<div
+  id="top-banner"
+  style="display: none; justify-content: center; align-items: center; position: fixed; top: 0; left: 0; z-index: 21; width: 100%; height: 38px; margin: 0; padding: 0; transition: all 300ms ease-in-out;"
+  class="bg-gray-100"
+>
+  <p
+    style="margin: 0; padding: 0 40px 0 4px; font-size: 16px; text-align: center; line-height: 38px;"
+    class="!text-white"
+  >
+    <span id="top-banner-mobile-copy" style="display: none;">
+      Want to trade using AI? We launched Alpaca's MCP Server to help you trade with natural language.
+      <a
+        style="text-decoration: underline; font-weight: bold; padding: 0 2px 0 4px; color: inherit;"
+        href="https://alpaca.markets/mcp-server"
+        data-amp-evt="cta"
+        data-amp-position="top_banner"
+      >Learn more</a>
+    </span>
+    <span id="top-banner-copy">
+      Want to trade using AI? We launched Alpaca's MCP Server to help you trade with natural language.
+      <a
+         style="text-decoration: underline; font-weight: bold; padding: 0 2px; color: inherit;"
+         href="https://alpaca.markets/mcp-server"
+         data-amp-evt="cta"
+         data-amp-position="top_banner"
+       >Learn more</a>
+    </span>
+  </p>
+  <button
+    id="top-banner-close"
+    style="position: absolute; top: 7px; right: 10px; cursor: pointer; font-size: 20px;"
+    class="!text-white"
+  >&times;</button>
+  <script>
+      const isDynamicTheme = "dark" === "dynamic";
+
+      window.addEventListener("DOMContentLoaded", function () {
+        const key = "_20_11_25_tbs";
+
+        const showBanner = typeof window.localStorage !== "undefined"
+           ? window.localStorage.getItem(key)
+              ? false
+              : true
+           : false;
+
+        if (showBanner) {
+          window.addEventListener("resize", handleScreenSize);
+          handleScreenSize();
+
+          if (isDynamicTheme) {
+            window.addEventListener("scroll", handleBGColor);
+            handleBGColor();
+          }
+
+          const nav = document.getElementsByClassName("navi")?.item(0);
+          const body = document.getElementsByTagName("body")?.item(0);
+          const banner = document.getElementById("top-banner");
+          const closeButton = document.getElementById("top-banner-close");
+
+          if (nav && body && banner && closeButton) {
+            body.style.position = "relative";
+            body.style.top = "38px";
+            nav.classList.add("navi--with-banner");
+            nav.classList.add("navi--perma-shrink");
+            banner.style.display = "flex";
+            banner.style.opacity = "1";
+            closeButton.addEventListener("click", closeBanner);
+          }
+        }
+
+        function closeBanner() {
+          const nav = document.getElementsByClassName("navi").item(0);
+          nav.classList.remove("navi--with-banner");
+          nav.classList.remove("navi--perma-shrink");
+          document.getElementById("top-banner").style.display = "none";
+          const body = document.getElementsByTagName("body")?.item(0);
+          body.style.top = "0px";
+
+          if (typeof window.localStorage !== "undefined") {
+            window.localStorage.setItem(key, "1");
+          }
+
+          document
+            .getElementById("top-banner-close")
+            .removeEventListener("click", closeBanner);
+        }
+
+        function handleScreenSize(evt) {
+          const width = window.innerWidth;
+          const p = document.querySelector("#top-banner p");
+          const mobileCopy = document.querySelector("#top-banner-mobile-copy");
+          const copy = document.querySelector("#top-banner-copy");
+
+          if (width > 900) {
+            p.style.fontSize = "16px";
+            p.style.lineHeight = "20px";
+          }
+          if (width <= 900) {
+            p.style.fontSize = "12px";
+            p.style.lineHeight = "16px";
+          }
+          if (width <= 660) {
+            p.style.fontSize = "10px";
+            p.style.lineHeight = "14px";
+          }
+          if (width <= 646) {
+            copy.style.display = "none";
+            mobileCopy.style.display = "inline";
+          } else {
+            copy.style.display = "inline";
+            mobileCopy.style.display = "none";
+          }
+        }
+
+        function handleBGColor() {
+          const elements = document.querySelectorAll(
+            "section.section, section.bgcolor, .footer"
+          );
+          const nav = document.querySelector(".navi");
+          const banner = document.getElementById("top-banner");
+          const p = banner.querySelector("p");
+          const aTags = banner.querySelectorAll("a");
+          const closeButton = document.getElementById("top-banner-close");
+          if (!nav || !banner || !p || !aTags || !closeButton) return;
+
+          for (let i = 0; i < elements.length; i++) {
+            const element = elements.item(i);
+            const navHeight = nav.offsetHeight;
+            const top =
+              element.getBoundingClientRect().top +
+              window.pageYOffset -
+              document.documentElement.clientTop -
+              navHeight;
+            const bottom = top + element.offsetHeight;
+
+            if (window.scrollY >= top && window.scrollY <= bottom) {
+              const bgColor = getComputedStyle(element)["background-color"];
+              switch (bgColor) {
+                case "rgb(252, 215, 43)":
+                case "rgb(255, 215, 0)":
+                case "rgb(255, 247, 204)":
+                case "rgb(254, 247, 208)":
+                case "rgb(255, 240, 153)":
+                case "rgb(244, 237, 227)":
+                  banner.style.backgroundColor = "#000";
+                  p.style.color = "#fff";
+                  aTags.forEach(function (a) { a.style.color = "#fff"; });
+                  closeButton.style.color = "#fff";
+                  return;
+                default:
+                  banner.style.backgroundColor = "#fcd72b";
+                  p.style.color = "#000";
+                  aTags.forEach(function (a) { a.style.color = "#000"; });
+                  closeButton.style.color = "#000";
+                  return;
+              }
+            }
+          }
+        }
+      });
+    </script>
+</div>
+
+      
+      
+      <nav class="navi navi--yellow ">
+  <ul class="navi__container">
+    
+    <li class="navi__logo">
+      <a href="/">
+  <svg
+    width="152"
+    height="44"
+    viewBox="0 0 152 44"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <title>Alpaca</title>
+    <desc>http://alpaca.markets/</desc>
+    <path
+      class="navi__logo__letter"
+      d="M68.8585 32.3337L67.4321 28.0499H58.3032L56.8771 32.3337H52.7246L60.6171 9.44263H65.1182L73.0107 32.3337H68.8585ZM59.4445 24.5181H66.2911L62.9311 14.3806H62.8043L59.4445 24.5181Z"
+      fill="white"
+    />
+    <path
+      class="navi__logo__letter"
+      d="M75.2332 32.3337V9.44263H79.0367V32.3337H75.2332Z"
+      fill="white"
+    />
+    <path
+      class="navi__logo__letter"
+      d="M91.552 16.2773C93.5382 16.2773 95.1865 17.0404 96.4966 18.5665C97.8279 20.0926 98.4935 22.0764 98.4935 24.5182C98.4935 26.9381 97.8279 28.9111 96.4966 30.4371C95.1654 31.9632 93.5171 32.7262 91.552 32.7262C90.5375 32.7262 89.6184 32.5191 88.7944 32.105C87.9701 31.6689 87.3573 31.1129 86.9558 30.4371H86.8607V39.659H83.0571V16.6698H86.5121L86.6707 18.6646H86.7975C87.1989 17.9451 87.8329 17.3674 88.6992 16.9314C89.5656 16.4954 90.5166 16.2773 91.552 16.2773ZM90.6645 29.2271C91.8479 29.2271 92.7986 28.8022 93.5171 27.9519C94.2567 27.1017 94.6265 25.9572 94.6265 24.5182C94.6265 23.0575 94.2567 21.902 93.5171 21.0518C92.7986 20.2015 91.8479 19.7764 90.6645 19.7764C89.5868 19.7764 88.6781 20.1361 87.9385 20.8556C87.22 21.5532 86.8607 22.4144 86.8607 23.439V25.5646C86.8607 26.5892 87.22 27.4614 87.9385 28.1807C88.6781 28.8785 89.5868 29.2271 90.6645 29.2271Z"
+      fill="white"
+    />
+    <path
+      class="navi__logo__letter"
+      d="M112.81 16.6698H116.265V32.3338H112.81L112.619 30.339H112.524C112.102 31.0586 111.457 31.6363 110.591 32.0724C109.746 32.5082 108.805 32.7262 107.77 32.7262C105.784 32.7262 104.125 31.9632 102.793 30.4371C101.462 28.9111 100.796 26.9381 100.796 24.5182C100.796 22.0983 101.462 20.1252 102.793 18.5992C104.125 17.0513 105.784 16.2773 107.77 16.2773C108.805 16.2773 109.746 16.4954 110.591 16.9314C111.457 17.3674 112.102 17.9451 112.524 18.6646H112.619L112.81 16.6698ZM112.461 25.5646V23.439C112.461 22.4144 112.091 21.5532 111.352 20.8556C110.633 20.1361 109.725 19.7764 108.626 19.7764C107.463 19.7764 106.512 20.2015 105.773 21.0518C105.033 21.902 104.663 23.0575 104.663 24.5182C104.663 25.9572 105.033 27.1017 105.773 27.9519C106.512 28.8022 107.463 29.2271 108.626 29.2271C109.725 29.2271 110.633 28.8785 111.352 28.1807C112.091 27.4614 112.461 26.5892 112.461 25.5646Z"
+      fill="white"
+    />
+    <path
+      class="navi__logo__letter"
+      d="M127.158 32.7262C124.897 32.7262 123.038 31.9632 121.58 30.4371C120.143 28.9111 119.424 26.9381 119.424 24.5182C119.424 22.0983 120.143 20.1252 121.58 18.5992C123.038 17.0513 124.908 16.2773 127.19 16.2773C129.113 16.2773 130.74 16.8224 132.071 17.9124C133.403 18.9807 134.206 20.4196 134.48 22.229L130.645 22.8504C130.497 21.9129 130.096 21.1717 129.441 20.6267C128.806 20.0598 128.046 19.7764 127.158 19.7764C126.038 19.7764 125.109 20.2124 124.369 21.0845C123.65 21.9347 123.291 23.0793 123.291 24.5182C123.291 25.9572 123.65 27.1017 124.369 27.9519C125.109 28.8022 126.049 29.2271 127.19 29.2271C128.078 29.2271 128.849 28.9657 129.504 28.4424C130.18 27.8973 130.603 27.156 130.772 26.2186L134.48 26.84C134.206 28.606 133.392 30.0339 132.04 31.1238C130.687 32.1922 129.06 32.7262 127.158 32.7262Z"
+      fill="white"
+    />
+    <path
+      class="navi__logo__letter"
+      d="M148.516 16.6698H151.971V32.3338H148.516L148.326 30.339H148.231C147.808 31.0586 147.164 31.6363 146.297 32.0724C145.452 32.5082 144.512 32.7262 143.476 32.7262C141.49 32.7262 139.831 31.9632 138.5 30.4371C137.168 28.9111 136.503 26.9381 136.503 24.5182C136.503 22.0983 137.168 20.1252 138.5 18.5992C139.831 17.0513 141.49 16.2773 143.476 16.2773C144.512 16.2773 145.452 16.4954 146.297 16.9314C147.164 17.3674 147.808 17.9451 148.231 18.6646H148.326L148.516 16.6698ZM148.167 25.5646V23.439C148.167 22.4144 147.798 21.5532 147.058 20.8556C146.34 20.1361 145.431 19.7764 144.332 19.7764C143.17 19.7764 142.219 20.2015 141.479 21.0518C140.74 21.902 140.37 23.0575 140.37 24.5182C140.37 25.9572 140.74 27.1017 141.479 27.9519C142.219 28.8022 143.17 29.2271 144.332 29.2271C145.431 29.2271 146.34 28.8785 147.058 28.1807C147.798 27.4614 148.167 26.5892 148.167 25.5646Z"
+      fill="white"
+    />
+    <path
+      class="navi__logo__circle"
+      fill-rule="evenodd"
+      clip-rule="evenodd"
+      d="M15.1067 42.9709L16.823 24.641H16.6669C15.2924 24.6412 14.1555 24.1443 13.1094 23.2396C12.0632 22.3349 11.3689 21.0814 11.1511 19.7042L14.3912 17.5785V17.5521C14.3911 16.1033 14.9422 14.7105 15.9294 13.6641C16.9168 12.6176 18.264 11.9985 19.6902 11.9358V11.9299H20.6537V8.50766C21.3367 8.50768 21.9977 8.75318 22.5194 9.20063C23.0411 9.64811 23.3897 10.2686 23.5036 10.9521H23.544V8.50766C24.0575 8.50768 24.5617 8.64649 25.0047 8.90982C25.4478 9.17317 25.8137 9.55152 26.0649 10.006C26.3161 10.4605 26.4434 10.9746 26.434 11.4956C26.4243 12.0166 26.2781 12.5256 26.0106 12.9702C26.8808 13.5474 27.5954 14.3357 28.0902 15.2638C28.5847 16.1918 28.8435 17.2303 28.843 18.2854V40.4075C28.843 40.7318 28.97 41.0427 29.1957 41.2717C29.4217 41.5011 29.728 41.6297 30.0473 41.6297H31.4757C29.4696 42.6632 27.2843 43.3889 24.9791 43.7464C35.3846 42.1329 43.3557 33.0111 43.3557 21.9999C43.3557 9.84971 33.6501 0 21.6778 0C9.70548 0 0 9.84971 0 21.9999C0 31.8255 6.34679 40.1466 15.1067 42.9709ZM17.6563 18.116C17.5323 18.242 17.4625 18.4127 17.4622 18.5908L17.4015 19.2637H18.7262C19.0776 19.2637 19.4146 19.122 19.663 18.8698C19.9114 18.6176 20.051 18.2756 20.051 17.9189H18.1241C17.9486 17.9192 17.7804 17.9901 17.6563 18.116Z"
+      fill="#FCD72B"
+    />
+  </svg>
+</a>
+    </li>
+
+    
+    <li class="navi__main">
+      <ul class="navi__main__container">
+  <li class="navi__spacer"></li>
+  
+  
+<li class="navi__main__item navi__main__item--products">
+  <div class="navi__main__item__title">
+    <span class="navi__main__item__title__text">Products</span>
+    <svg
+      class="navi__main__item__title__arrow"
+      width="12"
+      height="8"
+      viewBox="0 0 12 8"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg">
+      <path
+        fill-rule="evenodd"
+        clip-rule="evenodd"
+        d="M11.3136 1.65685L9.89938 0.242641L5.65674 4.48528L1.4141 0.242641L-0.000115871 1.65685L4.24252 5.89949L5.65674 7.31371L7.07095 5.89949L11.3136 1.65685Z"
+        fill="#FFD700"
+        fill-opacity="0.8" />
+    </svg>
+  </div>
+  <ul class="navi__sub">
+    
+    <li class="navi__sub__item">
+      <div class="navi__sub__item__title">
+        <span class="navi__sub__item__title__text">Broker API</span>
+        <svg
+          class="navi__sub__item__title__arrow"
+          width="12"
+          height="8"
+          viewBox="0 0 12 8"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg">
+          <path
+            fill-rule="evenodd"
+            clip-rule="evenodd"
+            d="M11.3136 1.65685L9.89938 0.242641L5.65674 4.48528L1.4141 0.242641L-0.000115871 1.65685L4.24252 5.89949L5.65674 7.31371L7.07095 5.89949L11.3136 1.65685Z"
+            fill="#FFD700"
+            fill-opacity="0.8" />
+        </svg>
+      </div>
+      <ul class="navi__sub__list">
+        
+        
+        <li class="navi__sub__list__item">
+          <a href="/broker">
+            <div class="navi__sub__list__item__title" >
+              Overview
+            </div>
+            
+            <div class="navi__sub__list__item__description">
+              End-to-end brokerage platform
+            </div>
+            
+          </a>
+        </li>
+        
+        <li class="navi__sub__list__item">
+          <a href="/broker-resources">
+            <div class="navi__sub__list__item__title" >
+              Resources
+            </div>
+            
+            <div class="navi__sub__list__item__description">
+              Webinars, eBooks, and guides
+            </div>
+            
+          </a>
+        </li>
+        
+        <li class="navi__sub__list__item">
+          <a href="https://docs.alpaca.markets/docs/about-broker-api">
+            <div class="navi__sub__list__item__title" >
+              Broker API Reference
+            </div>
+            
+            <div class="navi__sub__list__item__description">
+              Code snippets, use cases, and more
+            </div>
+            
+          </a>
+        </li>
+        
+        
+      </ul>
+    </li>
+    
+
+    
+    <li class="navi__sub__item">
+      <div class="navi__sub__item__title">
+        <span class="navi__sub__item__title__text">Trading API</span>
+        <svg
+          class="navi__sub__item__title__arrow"
+          width="12"
+          height="8"
+          viewBox="0 0 12 8"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg">
+          <path
+            fill-rule="evenodd"
+            clip-rule="evenodd"
+            d="M11.3136 1.65685L9.89938 0.242641L5.65674 4.48528L1.4141 0.242641L-0.000115871 1.65685L4.24252 5.89949L5.65674 7.31371L7.07095 5.89949L11.3136 1.65685Z"
+            fill="#FFD700"
+            fill-opacity="0.8" />
+        </svg>
+      </div>
+      <ul class="navi__sub__list">
+        
+        
+        
+        
+        
+        <li class="navi__sub__list__item">
+          <a href="/algotrading">
+            <div class="navi__sub__list__item__title">
+              Overview
+            </div>
+            
+            <div class="navi__sub__list__item__description">
+              Execute your trading algorithms
+            </div>
+            
+          </a>
+        </li>
+        
+        <li class="navi__sub__list__item">
+          <a href="/tradingview">
+            <div class="navi__sub__list__item__title">
+              TradingView
+            </div>
+            
+            <div class="navi__sub__list__item__description">
+              Best-in-class charting and trading platform
+            </div>
+            
+          </a>
+        </li>
+        
+        <li class="navi__sub__list__item">
+          <a href="/data">
+            <div class="navi__sub__list__item__title">
+              Market Data
+            </div>
+            
+            <div class="navi__sub__list__item__description">
+              Real-time stock market and crypto data
+            </div>
+            
+          </a>
+        </li>
+        
+        <li class="navi__sub__list__item">
+          <a href="/business-account">
+            <div class="navi__sub__list__item__title">
+              Business Account
+            </div>
+            
+            <div class="navi__sub__list__item__description">
+              Optimized access to Alpaca products
+            </div>
+            
+          </a>
+        </li>
+        
+        <li class="navi__sub__list__item">
+          <a href="/elite">
+            <div class="navi__sub__list__item__title">
+              Elite
+            </div>
+            
+            <div class="navi__sub__list__item__description">
+              Low-cost, advanced algorithmic trading
+            </div>
+            
+          </a>
+        </li>
+        
+        <li class="navi__sub__list__item">
+          <a href="/mcp-server">
+            <div class="navi__sub__list__item__title">
+              MCP Server
+            </div>
+            
+            <div class="navi__sub__list__item__description">
+              Execute trades powered by AI insights
+            </div>
+            
+          </a>
+        </li>
+        
+        <li class="navi__sub__list__item">
+          <a href="https://docs.alpaca.markets/docs/trading-api">
+            <div class="navi__sub__list__item__title">
+              Trading API Reference
+            </div>
+            
+            <div class="navi__sub__list__item__description">
+              Code snippets, stories, and more
+            </div>
+            
+          </a>
+        </li>
+        
+        
+      </ul>
+    </li>
+    
+
+    
+    <li class="navi__sub__item">
+      <div class="navi__sub__item__title">
+        <span class="navi__sub__item__title__text">Connect</span>
+        <svg
+          class="navi__sub__item__title__arrow"
+          width="12"
+          height="8"
+          viewBox="0 0 12 8"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg">
+          <path
+            fill-rule="evenodd"
+            clip-rule="evenodd"
+            d="M11.3136 1.65685L9.89938 0.242641L5.65674 4.48528L1.4141 0.242641L-0.000115871 1.65685L4.24252 5.89949L5.65674 7.31371L7.07095 5.89949L11.3136 1.65685Z"
+            fill="#FFD700"
+            fill-opacity="0.8" />
+        </svg>
+      </div>
+      <ul class="navi__sub__list">
+        
+        
+        <li class="navi__sub__list__item">
+          <a href="/oauth">
+            <div class="navi__sub__list__item__title">
+              Overview
+            </div>
+            
+            <div class="navi__sub__list__item__description">
+              Connect your app with live trading
+            </div>
+            
+          </a>
+        </li>
+        
+        <li class="navi__sub__list__item">
+          <a href="/quantconnect">
+            <div class="navi__sub__list__item__title">
+              QuantConnect
+            </div>
+            
+            <div class="navi__sub__list__item__description">
+              End-to-End Quant Trading Platform
+            </div>
+            
+          </a>
+        </li>
+        
+        
+      </ul>
+    </li>
+    
+
+    
+    <li class="navi__sub__item navi__sub__item--asset-classes">
+      <div class="navi__sub__item__title">
+        <span class="navi__sub__item__title__text">Asset Classes</span>
+        <svg
+          class="navi__sub__item__title__arrow"
+          width="12"
+          height="8"
+          viewBox="0 0 12 8"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg">
+          <path
+            fill-rule="evenodd"
+            clip-rule="evenodd"
+            d="M11.3136 1.65685L9.89938 0.242641L5.65674 4.48528L1.4141 0.242641L-0.000115871 1.65685L4.24252 5.89949L5.65674 7.31371L7.07095 5.89949L11.3136 1.65685Z"
+            fill="#FFD700"
+            fill-opacity="0.8" />
+        </svg>
+      </div>
+      <ul class="navi__sub__list">
+        
+        
+        
+        <li class="navi__sub__list__item">
+          <a href="/stocks">
+            <div class="navi__sub__list__item__title">
+              US Stocks &amp; ETFs
+            </div>
+            
+          </a>
+        </li>
+        
+        
+        
+        <li class="navi__sub__list__item">
+          <a href="/options">
+            <div class="navi__sub__list__item__title">
+              Options
+            </div>
+            
+          </a>
+        </li>
+        
+        
+        
+        <li class="navi__sub__list__item">
+          <a href="/crypto">
+            <div class="navi__sub__list__item__title">
+              Cryptocurrency
+            </div>
+            
+          </a>
+        </li>
+        
+        
+        
+      </ul>
+    </li>
+    
+
+    
+    <li class="navi__sub__item navi__sub__item--platform">
+      <a href="/security">
+        <div class="navi__sub__item__title">
+          <span class="navi__sub__item__title__text">
+            Platform
+            <svg class="navi__sub__item__title__icon" xmlns="http://www.w3.org/2000/svg" width="7" height="12" viewBox="0 0 7 12" fill="none">
+              <path d="M1 1L6 6L1 11" stroke="black"/>
+            </svg>
+          </span>
+          <span class="navi__sub__item__title__description">
+            Industry best cyber security practices
+          </span>
+        </div>
+      </a>
+    </li>
+    
+
+  </ul>
+</li>
+
+  
+  
+<li class="navi__main__item navi__main__item--use-cases">
+  <div class="navi__main__item__title">
+    <span class="navi__main__item__title__text">Use Cases</span>
+    <svg
+      class="navi__main__item__title__arrow"
+      width="12"
+      height="8"
+      viewBox="0 0 12 8"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg">
+      <path
+        fill-rule="evenodd"
+        clip-rule="evenodd"
+        d="M11.3136 1.65685L9.89938 0.242641L5.65674 4.48528L1.4141 0.242641L-0.000115871 1.65685L4.24252 5.89949L5.65674 7.31371L7.07095 5.89949L11.3136 1.65685Z"
+        fill="#FFD700"
+        fill-opacity="0.8" />
+    </svg>
+  </div>
+  <ul class="navi__sub">
+    
+    
+    
+    <li class="navi__sub__item">
+      <a href="/fintech-startups">
+        <div class="navi__sub__item__title">
+          Fintech Startups
+        </div>
+        <div class="navi__sub__item__arrow">
+          <svg
+            width="7"
+            height="12"
+            viewBox="0 0 7 12"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M1 1L6 6L1 11"
+              stroke="black" />
+          </svg>
+        </div>
+      </a>
+    </li>
+    
+    
+    
+    <li class="navi__sub__item">
+      <a href="/digital-wallets">
+        <div class="navi__sub__item__title">
+          Digital Wallets
+        </div>
+        <div class="navi__sub__item__arrow">
+          <svg
+            width="7"
+            height="12"
+            viewBox="0 0 7 12"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M1 1L6 6L1 11"
+              stroke="black" />
+          </svg>
+        </div>
+      </a>
+    </li>
+    
+    
+    
+    <li class="navi__sub__item">
+      <a href="/broker-dealers">
+        <div class="navi__sub__item__title">
+          Broker-Dealers
+        </div>
+        <div class="navi__sub__item__arrow">
+          <svg
+            width="7"
+            height="12"
+            viewBox="0 0 7 12"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M1 1L6 6L1 11"
+              stroke="black" />
+          </svg>
+        </div>
+      </a>
+    </li>
+    
+    
+    
+    <li class="navi__sub__item">
+      <a href="/hedge-funds-and-prop-firms">
+        <div class="navi__sub__item__title">
+          Hedge Funds &amp; Prop Firms
+        </div>
+        <div class="navi__sub__item__arrow">
+          <svg
+            width="7"
+            height="12"
+            viewBox="0 0 7 12"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M1 1L6 6L1 11"
+              stroke="black" />
+          </svg>
+        </div>
+      </a>
+    </li>
+    
+    
+    
+    <li class="navi__sub__item">
+      <a href="/algorithmic-traders">
+        <div class="navi__sub__item__title">
+          Algorithmic Traders
+        </div>
+        <div class="navi__sub__item__arrow">
+          <svg
+            width="7"
+            height="12"
+            viewBox="0 0 7 12"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M1 1L6 6L1 11"
+              stroke="black" />
+          </svg>
+        </div>
+      </a>
+    </li>
+    
+    
+    
+    <li class="navi__sub__item">
+      <a href="/robo-advisors">
+        <div class="navi__sub__item__title">
+          Robo Advisors
+        </div>
+        <div class="navi__sub__item__arrow">
+          <svg
+            width="7"
+            height="12"
+            viewBox="0 0 7 12"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M1 1L6 6L1 11"
+              stroke="black" />
+          </svg>
+        </div>
+      </a>
+    </li>
+    
+    
+    
+    <li class="navi__sub__item">
+      <a href="/tokenization">
+        <div class="navi__sub__item__title">
+          Tokenization Platforms
+        </div>
+        <div class="navi__sub__item__arrow">
+          <svg
+            width="7"
+            height="12"
+            viewBox="0 0 7 12"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M1 1L6 6L1 11"
+              stroke="black" />
+          </svg>
+        </div>
+      </a>
+    </li>
+    
+    
+    
+    <li class="navi__sub__item">
+      <a href="/crypto-exchanges">
+        <div class="navi__sub__item__title">
+          Crypto Exchanges
+        </div>
+        <div class="navi__sub__item__arrow">
+          <svg
+            width="7"
+            height="12"
+            viewBox="0 0 7 12"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M1 1L6 6L1 11"
+              stroke="black" />
+          </svg>
+        </div>
+      </a>
+    </li>
+    
+    
+    
+    <li class="navi__sub__item">
+      <a href="/your-new-project">
+        <div class="navi__sub__item__title">
+          Your New Project
+        </div>
+        <div class="navi__sub__item__arrow">
+          <svg
+            width="7"
+            height="12"
+            viewBox="0 0 7 12"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M1 1L6 6L1 11"
+              stroke="black" />
+          </svg>
+        </div>
+      </a>
+    </li>
+    
+    
+    
+    <li class="navi__sub__item">
+      <a href="/shariah-compliant">
+        <div class="navi__sub__item__title">
+          Shariah-Compliant Investing
+        </div>
+        <div class="navi__sub__item__arrow">
+          <svg
+            width="7"
+            height="12"
+            viewBox="0 0 7 12"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M1 1L6 6L1 11"
+              stroke="black" />
+          </svg>
+        </div>
+      </a>
+    </li>
+  </ul>
+</li>
+
+  
+  
+<li class="navi__main__item navi__main__item--developers">
+    <div class="navi__main__item__title">
+      <span class="navi__main__item__title__text">Developers</span>
+      <svg
+        class="navi__main__item__title__arrow"
+        width="12"
+        height="8"
+        viewBox="0 0 12 8"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          fill-rule="evenodd"
+          clip-rule="evenodd"
+          d="M11.3136 1.65685L9.89938 0.242641L5.65674 4.48528L1.4141 0.242641L-0.000115871 1.65685L4.24252 5.89949L5.65674 7.31371L7.07095 5.89949L11.3136 1.65685Z"
+          fill="#FFD700"
+          fill-opacity="0.8"
+        />
+      </svg>
+    </div>
+    <ul class="navi__sub">
+      <li class="navi__sub__item">
+        <div class="navi__sub__item__title">
+          <span class="navi__sub__item__title__text">Tools & Resources</span>
+          <svg
+            class="navi__sub__item__title__arrow"
+            width="12"
+            height="8"
+            viewBox="0 0 12 8"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg">
+            <path
+              fill-rule="evenodd"
+              clip-rule="evenodd"
+              d="M11.3136 1.65685L9.89938 0.242641L5.65674 4.48528L1.4141 0.242641L-0.000115871 1.65685L4.24252 5.89949L5.65674 7.31371L7.07095 5.89949L11.3136 1.65685Z"
+              fill="#FFD700"
+              fill-opacity="0.8" />
+          </svg>
+        </div>
+        <ul class="navi__sub__list">
+          
+          
+          <li class="navi__sub__list__item">
+            <a href="https://docs.alpaca.markets">
+              <div class="navi__sub__list__item__title">
+                Full API Reference
+              </div>
+              
+            </a>
+          </li>
+          
+          <li class="navi__sub__list__item">
+            <a href="https://docs.alpaca.markets/docs/getting-started">
+              <div class="navi__sub__list__item__title">
+                Getting Started
+              </div>
+              
+            </a>
+          </li>
+          
+          <li class="navi__sub__list__item">
+            <a href="https://docs.alpaca.markets/docs/sdks-and-tools">
+              <div class="navi__sub__list__item__title">
+                SDKs and Tools
+              </div>
+              
+            </a>
+          </li>
+          
+          <li class="navi__sub__list__item">
+            <a href="https://alpaca.markets/sdks/python/">
+              <div class="navi__sub__list__item__title">
+                Alpaca-Py
+              </div>
+              
+            </a>
+          </li>
+          
+          <li class="navi__sub__list__item">
+            <a href="/broker-resources">
+              <div class="navi__sub__list__item__title">
+                Broker API Resources
+              </div>
+              
+            </a>
+          </li>
+          
+          <li class="navi__sub__list__item">
+            <a href="https://alpaca.markets/learn/">
+              <div class="navi__sub__list__item__title">
+                Learn
+              </div>
+              
+            </a>
+          </li>
+          
+          <li class="navi__sub__list__item">
+            <a href="https://status.alpaca.markets/">
+              <div class="navi__sub__list__item__title">
+                API Status
+              </div>
+              
+            </a>
+          </li>
+          
+          
+        </ul>
+      </li>
+      <li class="navi__sub__item">
+        <div class="navi__sub__item__title">
+          <span class="navi__sub__item__title__text">Community</span>
+          <svg
+            class="navi__sub__item__title__arrow"
+            width="12"
+            height="8"
+            viewBox="0 0 12 8"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg">
+            <path
+              fill-rule="evenodd"
+              clip-rule="evenodd"
+              d="M11.3136 1.65685L9.89938 0.242641L5.65674 4.48528L1.4141 0.242641L-0.000115871 1.65685L4.24252 5.89949L5.65674 7.31371L7.07095 5.89949L11.3136 1.65685Z"
+              fill="#FFD700"
+              fill-opacity="0.8" />
+          </svg>
+        </div>
+        <ul class="navi__sub__list">
+          
+          
+          <li class="navi__sub__list__item">
+            <a href="/slack">
+              <div class="navi__sub__list__item__title">
+                Slack
+              </div>
+              
+            </a>
+          </li>
+          
+          <li class="navi__sub__list__item">
+            <a href="https://forum.alpaca.markets/">
+              <div class="navi__sub__list__item__title">
+                Forum
+              </div>
+              
+            </a>
+          </li>
+          
+          <li class="navi__sub__list__item">
+            <a href="https://github.com/alpacahq/">
+              <div class="navi__sub__list__item__title">
+                Github
+              </div>
+              
+            </a>
+          </li>
+          
+          <li class="navi__sub__list__item">
+            <a href="/enablement-partners">
+              <div class="navi__sub__list__item__title">
+                Enablement Partners
+              </div>
+              
+            </a>
+          </li>
+          
+          
+        </ul>
+      </li>
+    </ul>
+  </li>
+  
+  
+  
+<li class="navi__main__item navi__main__item--resources">
+  <div class="navi__main__item__title">
+    <span class="navi__main__item__title__text">Resources</span>
+    <svg
+      class="navi__main__item__title__arrow"
+      width="12"
+      height="8"
+      viewBox="0 0 12 8"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg">
+      <path
+        fill-rule="evenodd"
+        clip-rule="evenodd"
+        d="M11.3136 1.65685L9.89938 0.242641L5.65674 4.48528L1.4141 0.242641L-0.000115871 1.65685L4.24252 5.89949L5.65674 7.31371L7.07095 5.89949L11.3136 1.65685Z"
+        fill="#FFD700"
+        fill-opacity="0.8" />
+    </svg>
+  </div>
+  <ul class="navi__sub">
+    <li class="navi__sub__item">
+      <div class="navi__sub__item__title">
+        <span class="navi__sub__item__title__text">About</span>
+        <svg
+          class="navi__sub__item__title__arrow"
+          width="12"
+          height="8"
+          viewBox="0 0 12 8"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg">
+          <path
+            fill-rule="evenodd"
+            clip-rule="evenodd"
+            d="M11.3136 1.65685L9.89938 0.242641L5.65674 4.48528L1.4141 0.242641L-0.000115871 1.65685L4.24252 5.89949L5.65674 7.31371L7.07095 5.89949L11.3136 1.65685Z"
+            fill="#FFD700"
+            fill-opacity="0.8" />
+        </svg>
+      </div>
+      <ul class="navi__sub__list">
+        
+        
+        <li class="navi__sub__list__item">
+          <a href="/about-us">
+            <div class="navi__sub__list__item__title">
+              About Alpaca
+            </div>
+            
+          </a>
+        </li>
+        
+        <li class="navi__sub__list__item">
+          <a href="/hiring">
+            <div class="navi__sub__list__item__title">
+              We&#39;re Hiring
+            </div>
+            
+          </a>
+        </li>
+        
+        <li class="navi__sub__list__item">
+          <a href="https://alpaca.markets/blog/">
+            <div class="navi__sub__list__item__title">
+              Blog
+            </div>
+            
+          </a>
+        </li>
+        
+        <li class="navi__sub__list__item">
+          <a href="/newsroom">
+            <div class="navi__sub__list__item__title">
+              Newsroom
+            </div>
+            
+          </a>
+        </li>
+        
+        
+      </ul>
+    </li>
+    <li class="navi__sub__item">
+      <div class="navi__sub__item__title">
+        <span class="navi__sub__item__title__text">Support</span>
+        <svg
+          class="navi__sub__item__title__arrow"
+          width="12"
+          height="8"
+          viewBox="0 0 12 8"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg">
+          <path
+            fill-rule="evenodd"
+            clip-rule="evenodd"
+            d="M11.3136 1.65685L9.89938 0.242641L5.65674 4.48528L1.4141 0.242641L-0.000115871 1.65685L4.24252 5.89949L5.65674 7.31371L7.07095 5.89949L11.3136 1.65685Z"
+            fill="#FFD700"
+            fill-opacity="0.8" />
+        </svg>
+      </div>
+      <ul class="navi__sub__list">
+        
+        
+        <li class="navi__sub__list__item">
+          <a href="https://alpaca.markets/support">
+            <div class="navi__sub__list__item__title">
+              Frequently Asked Questions
+            </div>
+            
+          </a>
+        </li>
+        
+        <li class="navi__sub__list__item">
+          <a href="https://status.alpaca.markets/">
+            <div class="navi__sub__list__item__title">
+              API Status
+            </div>
+            
+          </a>
+        </li>
+        
+        <li class="navi__sub__list__item">
+          <a href="https://alpaca.markets/learn/">
+            <div class="navi__sub__list__item__title">
+              Learn
+            </div>
+            
+          </a>
+        </li>
+        
+        <li class="navi__sub__list__item">
+          <a href="/broker-resources">
+            <div class="navi__sub__list__item__title">
+              Broker API Resources
+            </div>
+            
+          </a>
+        </li>
+        
+        <li class="navi__sub__list__item">
+          <a href="https://forum.alpaca.markets/">
+            <div class="navi__sub__list__item__title">
+              Community Forum
+            </div>
+            
+          </a>
+        </li>
+        
+        <li class="navi__sub__list__item">
+          <a href="/slack">
+            <div class="navi__sub__list__item__title">
+              Community Slack
+            </div>
+            
+          </a>
+        </li>
+        
+        <li class="navi__sub__list__item">
+          <a href="/contact">
+            <div class="navi__sub__list__item__title">
+              Contact Us
+            </div>
+            
+          </a>
+        </li>
+        
+        <li class="navi__sub__list__item">
+          <a href="/broker-contact-form">
+            <div class="navi__sub__list__item__title">
+              Speak to Sales
+            </div>
+            
+          </a>
+        </li>
+        
+        
+      </ul>
+    </li>
+  </ul>
+</li>
+
+  
+  <li class="navi__login-signup">
+  <span class="hidden-label">Login and Signup</span>
+  <ul class="navi__login-signup__items">
+    <li class="navi__main__item">
+      <div class="navi__main__item__title">
+        <span class="navi__main__item__title__text">Login</span>
+        <svg
+          class="navi__main__item__title__arrow"
+          width="12"
+          height="8"
+          viewBox="0 0 12 8"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg">
+          <path
+            fill-rule="evenodd"
+            clip-rule="evenodd"
+            d="M11.3136 1.65685L9.89938 0.242641L5.65674 4.48528L1.4141 0.242641L-0.000115871 1.65685L4.24252 5.89949L5.65674 7.31371L7.07095 5.89949L11.3136 1.65685Z"
+            fill="#FFD700"
+            fill-opacity="0.8" />
+        </svg>
+      </div>
+      <ul class="navi__sub">
+        
+        
+        <li class="navi__sub__item">
+          <a href="https://app.alpaca.markets/account/login" data-amp-evt="login" data-amp-position="nav">
+            <div class="navi__sub__item__title">
+              Trading API
+            </div>
+            <div class="navi__sub__item__arrow">
+              <svg
+                width="7"
+                height="12"
+                viewBox="0 0 7 12"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M1 1L6 6L1 11"
+                  stroke="black" />
+              </svg>
+            </div>
+          </a>
+        </li>
+        
+        <li class="navi__sub__item">
+          <a href="https://broker-app.alpaca.markets/login" data-amp-evt="login" data-amp-position="nav">
+            <div class="navi__sub__item__title">
+              Broker API
+            </div>
+            <div class="navi__sub__item__arrow">
+              <svg
+                width="7"
+                height="12"
+                viewBox="0 0 7 12"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M1 1L6 6L1 11"
+                  stroke="black" />
+              </svg>
+            </div>
+          </a>
+        </li>
+        
+        
+      </ul>
+    </li>
+    <li class="navi__main__item">
+      <div class="navi__main__item__title">
+        <span class="navi__main__item__title__text">Sign Up</span>
+        <svg
+          class="navi__main__item__title__arrow"
+          width="12"
+          height="8"
+          viewBox="0 0 12 8"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg">
+          <path
+            fill-rule="evenodd"
+            clip-rule="evenodd"
+            d="M11.3136 1.65685L9.89938 0.242641L5.65674 4.48528L1.4141 0.242641L-0.000115871 1.65685L4.24252 5.89949L5.65674 7.31371L7.07095 5.89949L11.3136 1.65685Z"
+            fill="#FFD700"
+            fill-opacity="0.8" />
+        </svg>
+      </div>
+      <ul class="navi__sub">
+        
+        
+        <li class="navi__sub__item">
+          <a href="https://app.alpaca.markets/signup" data-amp-evt="cta" data-amp-position="nav">
+            <div class="navi__sub__item__title">
+              Trading API
+            </div>
+            <div class="navi__sub__item__arrow">
+              <svg
+                width="7"
+                height="12"
+                viewBox="0 0 7 12"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M1 1L6 6L1 11"
+                  stroke="black" />
+              </svg>
+            </div>
+          </a>
+        </li>
+        
+        <li class="navi__sub__item">
+          <a href="https://broker-app.alpaca.markets/sign-up" data-amp-evt="cta" data-amp-position="nav">
+            <div class="navi__sub__item__title">
+              Broker API
+            </div>
+            <div class="navi__sub__item__arrow">
+              <svg
+                width="7"
+                height="12"
+                viewBox="0 0 7 12"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M1 1L6 6L1 11"
+                  stroke="black" />
+              </svg>
+            </div>
+          </a>
+        </li>
+        
+        
+      </ul>
+    </li>
+  </ul>
+</li>
+
+
+</ul>
+    </li>
+
+    
+    <li class="navi__mobile">
+      
+<button
+  class="navi__mobile__btn"
+  id="mobile-nav-btn"
+  tabindex="-1"
+>
+  <svg
+    width="44"
+    height="32"
+    viewBox="0 0 44 32"
+    fill="none"
+  >
+    <title>Navigation Button</title>
+    <path
+      class="navi__mobile__btn__container"
+      d="M7 1C3.68629 1 1 3.68629 1 7V25C1 28.3137 3.68629 31 7 31H37C40.3137 31 43 28.3137 43 25V7C43 3.68629 40.3137 1 37 1H7Z"
+      stroke-width="2"
+    ></path>
+    <path
+      class="navi__mobile__btn__line"
+      fill-rule="evenodd"
+      clip-rule="evenodd"
+      d="M12 10H32V12H12V10Z"
+    >
+    </path>
+    <path
+      class="navi__mobile__btn__line"
+      fill-rule="evenodd"
+      clip-rule="evenodd"
+      d="M12 15H32V17H12V15Z"
+    >
+    </path>
+    <path
+      class="navi__mobile__btn__line"
+      fill-rule="evenodd"
+      clip-rule="evenodd"
+      d="M12 20H32V22H12V20Z"
+    >
+    </path>
+  </svg>
+</button>
+    </li>
+  </ul>
+</nav>
+      
+    </header>
+    <main>
+      
+      <section class="home__hero bgcolor">
+        <div class="home__hero__container">
+          <div class="home__hero__header">
+            <h1>
+              
+              API for Stock, Options, Crypto Trading & more
+              
+            </h1>
+            <p class="hidden-label">
+              Alpaca's easy to use APIs allow developers and businesses to trade
+              algorithms,
+              build apps and embed investing into their services.
+            </p>
+            <p>Trade with algorithms, connect with apps, and build financial
+              apps with our easy to use APIs.</p>
+            <a class="btn btn--black" data-amp-evt="cta"
+              data-amp-position="hero"
+              href="https://app.alpaca.markets/signup">Sign up for Free</a>
+          </div>
+          <div class="home__hero__images">
+            <div class="home__hero__image home__hero__image--desktop">
+              <picture>
+                <source media="(min-width: 1440px)"
+                  srcset="img/homepage/hero/dash@3x.png" type="image/png" />
+                <source media="(min-width: 900px)"
+                  srcset="img/homepage/hero/dash@2x.png" type="image/png" />
+                <img alt="Trading dashboard in web browser"
+                  src="img/homepage/hero/dash.png" />
+              </picture>
+            </div>
+            <div class="home__hero__image home__hero__image--mobile">
+              <picture>
+                <source media="(min-width: 1440px)"
+                  srcset="img/homepage/hero/mobile@3x.png" type="image/png" />
+                <source media="(min-width: 900px)"
+                  srcset="img/homepage/hero/mobile@2x.png" type="image/png" />
+                <img alt="Trading on mobile device"
+                  src="img/homepage/hero/mobile.png" />
+              </picture>
+            </div>
+            <div class="home__hero__code" id="hero-code" data-nosnippet></div>
+          </div>
+          <div class="home__hero__disclosure">
+            <!-- Default theme for layouts over the white background -->
+            
+            <button
+class="exclamation-button home__hero__disclosure__desktop"
+data-modal-btn="hero-disclosure"
+type="button"
+>
+<span class="exclamation-button__icon text-black bg-primary">
+  !
+</span>
+<span
+  class="exclamation-button__text text-gray-80 ">Disclosures</span>
+</button>
+            
+
+            <!-- Alt for mobile layout over the yellow background -->
+            
+            <button
+class="exclamation-button home__hero__disclosure__mobile"
+data-modal-btn="hero-disclosure"
+type="button"
+>
+<span class="exclamation-button__icon text-primary bg-black">
+  !
+</span>
+<span
+  class="exclamation-button__text text-gray-80 ">Disclosures</span>
+</button>
+            
+          </div>
+        </div>
+      </section>
+
+      <div
+        id="hero-disclosure"
+        class="modal"
+        data-modal="hero-disclosure">
+        <div class="modal__content">
+          <button class="modal__close" id="modal-close"
+            data-modal-close="hero-disclosure">
+            <img src="../img/x.png" alt="Close modal" />
+          </button>
+          <h1>Disclosures</h1>
+          <p>
+            Images and company icons are for illustration only and are not
+            investment recommendations.
+          </p>
+        </div>
+      </div>
+      
+
+      
+      <section class="home__trusted bgcolor">
+        <h3>Trusted by millions of traders and hundreds of fintechs and
+          institutions</h3>
+        <div class="trusted__partners glide"
+  id="trusted-partners-glide">
+  <div class="glide__track" data-glide-el="track">
+    <div
+      class="flex justify-evenly items-center gap-[60px] glide__slides">
+      
+      
+      <div
+        class="flex justify-center items-center flex-shrink-0 glide__slide">
+        <img src="img/broker-api/partners/sbi-holdings.svg"
+          alt="SBI Holdings"
+          style="width:174px; height:46px;" />
+      </div>
+      
+      <div
+        class="flex justify-center items-center flex-shrink-0 glide__slide">
+        <img src="img/broker-api/partners/bitso.svg"
+          alt="Bitso"
+          style="width:118px; height:28px;" />
+      </div>
+      
+      <div
+        class="flex justify-center items-center flex-shrink-0 glide__slide">
+        <img src="img/broker-api/partners/dime.svg"
+          alt="Dime"
+          style="width:120px; height:43px;" />
+      </div>
+      
+      <div
+        class="flex justify-center items-center flex-shrink-0 glide__slide">
+        <img src="img/broker-api/partners/sarwa.svg"
+          alt="Sarwa"
+          style="width:140px; height:46px;" />
+      </div>
+      
+      <div
+        class="flex justify-center items-center flex-shrink-0 glide__slide">
+        <img src="img/broker-api/partners/etoro.svg"
+          alt="eToro"
+          style="width:134px; height:42px;" />
+      </div>
+      
+      <div
+        class="flex justify-center items-center flex-shrink-0 glide__slide">
+        <img src="img/broker-api/partners/spaceship.svg"
+          alt="Spaceship"
+          style="width:158px; height:42px;" />
+      </div>
+      
+      <div
+        class="flex justify-center items-center flex-shrink-0 glide__slide">
+        <img src="img/broker-api/partners/kraken.svg"
+          alt="Kraken"
+          style="width:170px; height:26px;" />
+      </div>
+      
+      <div
+        class="flex justify-center items-center flex-shrink-0 glide__slide">
+        <img src="img/broker-api/partners/bitget.svg"
+          alt="Bitget"
+          style="width:133px; height:40px;" />
+      </div>
+      
+      <div
+        class="flex justify-center items-center flex-shrink-0 glide__slide">
+        <img src="img/broker-api/partners/derayah.png"
+          alt="Derayah"
+          style="width:105px; height:97px;" />
+      </div>
+      
+      <div
+        class="flex justify-center items-center flex-shrink-0 glide__slide">
+        <img src="img/broker-api/partners/backed.svg"
+          alt="Backed"
+          style="width:170px; height:38px;" />
+      </div>
+      
+      <div
+        class="flex justify-center items-center flex-shrink-0 glide__slide">
+        <img src="img/broker-api/partners/midas.svg"
+          alt="Midas"
+          style="width:173px; height:42px;" />
+      </div>
+      
+      <div
+        class="flex justify-center items-center flex-shrink-0 glide__slide">
+        <img src="img/broker-api/partners/ondo.svg"
+          alt="Ondo"
+          style="width:140px; height:42px;" />
+      </div>
+      
+      <div
+        class="flex justify-center items-center flex-shrink-0 glide__slide">
+        <img src="img/broker-api/partners/crypto-com.svg"
+          alt="Crypto.com"
+          style="width:186px; height:35px;" />
+      </div>
+      
+      <div
+        class="flex justify-center items-center flex-shrink-0 glide__slide">
+        <img src="img/broker-api/partners/gate.svg"
+          alt="Gate"
+          style="width:128px; height:30px;" />
+      </div>
+      
+      <div
+        class="flex justify-center items-center flex-shrink-0 glide__slide">
+        <img src="img/broker-api/partners/musaffa.svg"
+          alt="Musaffa"
+          style="width:160px; height:36px;" />
+      </div>
+      
+      
+    </div>
+  </div>
+</div>
+<script>
+  window.addEventListener("DOMContentLoaded", function () {
+    // Slide pitch is trackWidth/perView, so perView is stepped across the whole
+    // range to hold a ~209px pitch — the design's 64px gap plus the average logo
+    // width. A fixed perView would collapse the gap on small screens and let it
+    // run away on large ones.
+    const glide = new Glide('#trusted-partners-glide', {
+      type: 'carousel',
+      focusAt: 'center',
+      autoplay: true,
+      hoverpause: true,
+      perView: 14,
+      animationDuration: 4500,
+      animationTimingFunc: 'linear',
+      breakpoints: {
+        2820: {
+          perView: 13,
+        },
+        2610: {
+          perView: 12,
+        },
+        2400: {
+          perView: 11,
+        },
+        2190: {
+          perView: 10,
+        },
+        1980: {
+          perView: 9,
+        },
+        1770: {
+          perView: 8,
+        },
+        1560: {
+          perView: 7,
+        },
+        1350: {
+          perView: 6,
+        },
+        1150: {
+          perView: 5,
+        },
+        930: {
+          perView: 4,
+        },
+        720: {
+          perView: 3,
+        },
+      }
+    })
+    glide.mount();
+    })
+</script>
+      </section>
+      
+
+      
+      <section class="home__launches bgcolor">
+        <div class="home__launches__text">
+          <h2>Product Launches</h2>
+          <p>See our latest releases that expand access, improve execution, and
+            give you more ways to build and trade with Alpaca.</p>
+          <a class="btn btn--yellow" href="https://app.alpaca.markets/signup"
+            data-amp-evt="cta" data-amp-position="product-launches">Start
+            Trading</a>
+          <a class="btn btn--outline-yellow"
+            href="https://broker-app.alpaca.markets/sign-up" data-amp-evt="cta"
+            data-amp-position="product-launches">Start Building</a>
+          <div class="home__launches__disclosure">
+            
+            <button
+class="exclamation-button"
+data-modal-btn="launches-disclosure"
+type="button"
+>
+<span class="exclamation-button__icon text-black bg-primary">
+  !
+</span>
+<span
+  class="exclamation-button__text text-gray-80 ">Disclosures</span>
+</button>
+            
+          </div>
+        </div>
+
+        
+        
+        <div class="home__launches__carousel">
+          <div class="home__launches__carousel--items">
+            
+            <article class="home__launches__carousel--item">
+              <h3>Instant Tokenization Network</h3>
+              <p>Enable tokenized equities to trade as one connected market with instant in-kind mint/redemption, deep liquidity and 24/7 API access.</p>
+              <div
+                class="home__launches__carousel--badge bg-purple-30">Broker API</div>
+            </article>
+            
+            <article class="home__launches__carousel--item">
+              <h3>High Yield Cash</h3>
+              <p>Enroll and earn competitive APY on uninvested USD cash, keep funds fully liquid as immediate buying power, and get up to $2.5M in FDIC sweep coverage inside your account.</p>
+              <div
+                class="home__launches__carousel--badge bg-[#FCD1AD]">Trading API</div>
+            </article>
+            
+            <article class="home__launches__carousel--item">
+              <h3>High Yield Cash</h3>
+              <p>Offer competitive APY with account-level configurability and up to $2.5M in FDIC insurance per customer while empowering users to earn more on uninvested USD balances.</p>
+              <div
+                class="home__launches__carousel--badge bg-purple-30">Broker API</div>
+            </article>
+            
+            <article class="home__launches__carousel--item">
+              <h3>Multi-Leg Options</h3>
+              <p>Trade, backtest, and execute multi-leg options strategies (spreads, straddles, condors) with API access to real-time/historical data and zero commissions.</p>
+              <div
+                class="home__launches__carousel--badge bg-[#FCD1AD]">Trading API</div>
+            </article>
+            
+            <article class="home__launches__carousel--item">
+              <h3>24/5 Trading</h3>
+              <p>Offer 24/5 access with always-on trading, REST/FIX integration, automatic session-aware order routing, and real-time overnight data to serve global users in their local hours.</p>
+              <div
+                class="home__launches__carousel--badge bg-purple-30">Broker API</div>
+            </article>
+            
+            <article class="home__launches__carousel--item">
+              <h3>Fully Paid Securities Lending</h3>
+              <p>Enable clients to earn passive income on owned securities, creating new revenue generation opportunities while retaining high-balance accounts.</p>
+              <div
+                class="home__launches__carousel--badge bg-purple-30">Broker API</div>
+            </article>
+            
+            <article class="home__launches__carousel--item">
+              <h3>Stock Lending</h3>
+              <p>Generate passive income by automatically lending eligible shares and earning interest income, while retaining full ownership and the ability to sell anytime.</p>
+              <div
+                class="home__launches__carousel--badge bg-[#FCD1AD]">Trading API</div>
+            </article>
+            
+            <article class="home__launches__carousel--item">
+              <h3>OmniSub (Sub-accounting)</h3>
+              <p>Run an omnibus structure with an API-first sub-accounting ledger for real-time visibility into positions, cash, and transactions.</p>
+              <div
+                class="home__launches__carousel--badge bg-purple-30">Broker API</div>
+            </article>
+            
+          </div>
+          <div class="home__launches__control">
+            <div class="home__launches__control__current">
+              <span id="product-launches-numerator">1</span>/<span id="product-launches-denominator">8</span>
+            </div>
+            <div class="home__launches__control__btns">
+              <button id="product-launches-left">
+                <svg width="37" height="37" viewBox="0 0 37 38"
+                  fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <title>Left</title>
+                  <circle cx="18.3347" cy="19.1355" r="18.3347"
+                    fill="#7331FF" />
+                  <path d="M28.6129 19.2751H9.39691"
+                    stroke="#F7F7F7" stroke-width="2.91408"
+                    stroke-linecap="round" />
+                  <path
+                    d="M14.8871 13.7849L9.39685 19.2752L14.8871 24.7655"
+                    stroke="#F7F7F7" stroke-width="2.91408"
+                    stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg>
+              </button>
+              <button id="product-launches-right">
+                <svg width="38" height="38" viewBox="0 0 38 38"
+                  fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <title>Right</title>
+                  <circle cx="19.0041" cy="19.1355" r="18.3347"
+                    fill="#7331FF" />
+                  <path d="M9.5706 19.2751H28.7866"
+                    stroke="#F7F7F7" stroke-width="2.91408"
+                    stroke-linecap="round" />
+                  <path
+                    d="M23.2964 13.7849L28.7867 19.2752L23.2964 24.7655"
+                    stroke="#F7F7F7" stroke-width="2.91408"
+                    stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <script>
+              window.addEventListener("DOMContentLoaded", () => {
+                  const container = document.querySelector(".home__launches__carousel--items");
+                  const left = document.getElementById("product-launches-left");
+                  const right = document.getElementById("product-launches-right");
+                  const numerator = document.getElementById("product-launches-numerator");
+                  const denominator = document.getElementById("product-launches-denominator");
+
+                  if (!container || !left || !right || !numerator || !denominator) return;
+
+                  const totalItems = container.querySelectorAll(".home__launches__carousel--item").length;
+                  const CARD = 294;
+                  const GAP = 21;
+                  const STEP = CARD + GAP;
+                  let page = 0;
+
+                  function getNumVisibleCards() {
+                    return Math.max(1, Math.min(3, Math.floor((container.clientWidth + GAP) / STEP)));
+                  }
+
+                  function pageCount() {
+                    return Math.ceil(totalItems / getNumVisibleCards());
+                  }
+
+                  function syncCounter() {
+                    numerator.textContent = page + 1;
+                    denominator.textContent = pageCount();
+                  }
+
+                  function scrollToPage(behavior) {
+                    const numVisibleCards = getNumVisibleCards();
+                    const maxTarget = (totalItems - numVisibleCards) * STEP;
+                    const target = Math.min(page * numVisibleCards * STEP, maxTarget);
+                    container.scrollTo({ left: target, behavior: behavior || "smooth" });
+                  }
+
+                  function advance(dir) {
+                    if (dir === "right") {
+                      page = Math.min(page + 1, pageCount() - 1);
+                    } else {
+                      page = Math.max(page - 1, 0);
+                    }
+                    scrollToPage("smooth");
+                    syncCounter();
+                  }
+
+                  left.addEventListener("click", () => advance("left"));
+                  right.addEventListener("click", () => advance("right"));
+
+                  window.addEventListener("resize", () => {
+                    page = Math.min(page, pageCount() - 1);
+                    scrollToPage("instant");
+                    syncCounter();
+                  });
+
+                  syncCounter();
+              })
+          </script>
+
+          <div
+            id="launches-disclosure"
+            class="modal"
+            data-modal="launches-disclosure">
+            <div class="modal__content">
+              <button class="modal__close" id="modal-close"
+                data-modal-close="launches-disclosure">
+                <img src="../img/x.png" alt="Close modal" />
+              </button>
+              <h1>Disclosures</h1>
+              <p>
+                
+                Alpaca's Instant Tokenization Network is owned and developed by
+                AlpacaDB, Inc. and Alpaca Crypto LLC.
+                <br /><br />
+                Additional geographic restrictions may apply for tokenization
+                services based on local regulatory requirements. Neither Alpaca
+                Crypto LLC nor Alpaca Clearing are the issuer of, nor
+                directly involved in, the tokenization of any assets.
+                Tokenization is performed by a third party. Tokenized assets do
+                not represent direct equity ownership in any underlying company
+                or issuer. Instead, tokenized assets generally provide economic
+                exposure to the equity securities of an underlying issuer. As
+                such, holders of tokenized assets have no voting rights,
+                dividend entitlements, or legal claims to the underlying company
+                shares or any residual assets in the event of the underlying
+                company’s liquidation or insolvency, unless explicitly stated
+                otherwise. All investments involve risk. For more information,
+                please see our <a
+                  href="https://files.alpaca.markets/disclosures/library/Tokenization+Disclosure.pdf"
+                  target="_blank">Tokenization Risk Disclosure</a>.
+                <br /><br />
+                
+                Orders placed outside regular trading hours (9:30 a.m. – 4:00
+                p.m. ET) may experience price fluctuations, partial executions,
+                or delays due to lower liquidity and higher volatility.
+                <br /><br />
+                Orders not designated for extended hours execution will be
+                queued for the next trading session.
+                Additionally, fractional trading may be limited during extended
+                hours. For more details, please review <a
+                  href="https://files.alpaca.markets/disclosures/library/ExtHrsOvernightRisk.pdf"
+                  target="_blank">Alpaca Extended Hours & Overnight Trading Risk
+                  Disclosure</a>.
+                <br /><br />
+                Options trading is not suitable for all investors due to its
+                inherent high risk, which can potentially result in significant
+                losses. Please read <a
+                  href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document"
+                  target="_blank" rel="noopener noreferrer">Characteristics and
+                  Risks of Standardized Options</a> before investing in options.
+                <br /><br />
+                Please read <a
+                  href="https://files.alpaca.markets/disclosures/Important+Risk+Disclosures+With+Respect+To+Participating+In+Fully+Paid+Securities+Lending+Transactions.pdf"
+                  target="_blank">Important Risk Disclosures With Respect To
+                  Participating In Fully Paid Securities Lending
+                  Transactions</a> carefully before deciding whether to
+                participate in lending Fully Paid Securities (Stock Lending) or
+                agreeing to enter into a Master Securities Lending Agreement
+                with Alpaca Clearing.
+                <br /><br />
+                These disclosures describe important characteristics of, and
+                risks associated with engaging in, securities-lending
+                transactions.
+                <br /><br />
+                The OmniSub product is offered by AlpacaDB, Inc. as a technology
+                service for sub-accounting related to omnibus clearing services.
+                Approval for this technology service is subject to Alpaca
+                Clearing due diligence review.
+                <br /><br />
+                Alpaca Clearing offers a cash management program pursuant to
+                the FDIC Bank Sweep. Customer funds are treated differently and
+                are subject to separate regulatory regimes depending on whether
+                customer funds are held in their brokerage account or within the
+                FDIC Bank Sweep. Alpaca Clearing is a member of the Securities
+                Investor Protection Corporation (SIPC), which protects
+                securities customers of its members up to $500,000 (including
+                $250,000 for claims for cash). The Federal Deposit Insurance
+                Corporation (FDIC) insures up to $250,000 per deposit against
+                the failure of an FDIC member bank. Customer funds held in
+                brokerage accounts are SIPC insured, but are not eligible for
+                FDIC insurance coverage. Funds maintained in the FDIC Bank Sweep
+                are intended to be eligible for pass-through FDIC insurance
+                coverage but are not covered by SIPC. FDIC insurance does not
+                protect against the failure of Alpaca, Alpaca Clearing, or
+                their affiliates, nor against malfeasance by their employees.
+                Program banks that participate in the FDIC Bank Sweep are not
+                members of SIPC, and therefore, funds held in the Program are
+                not SIPC protected. Please see <a
+                  href="https://alpaca.markets/disclosures"
+                  target="_blank">alpaca.markets/disclosures</a> for important
+                additional disclosures regarding Alpaca Clearing brokerage
+                offering, as well as FDIC Bank Sweep terms and conditions.
+              </p>
+            </div>
+          </div>
+        </div>
+        
+      </section>
+      
+
+      
+      <section class="home__api bgcolor">
+        <div class="home__api__header">
+          <h2>Serving Algo Traders and Quant Funds</h2>
+          <div class="home__api__header--cards">
+            
+            
+            <div class="home__api__header--card">
+              
+              <h3>$0</h3>
+              
+              <span class="home__api__header--subtitle">Borrow fees on ETB</span>
+              <span class="home__api__header--small">5,000+ Easy-to-Borrow (ETB) securities available</span>
+            </div>
+            
+            <div class="home__api__header--card">
+              
+              <h3>99.99%</h3>
+              
+              <span class="home__api__header--subtitle">System Uptime</span>
+              <span class="home__api__header--small">As of January 2026</span>
+            </div>
+            
+            <div class="home__api__header--card">
+              
+              <h3>1.5ms</h3>
+              
+              <span class="home__api__header--subtitle">Order processing</span>
+              <span class="home__api__header--small">Powered by <a href='https://alpaca.markets/algotrading'
+              target='_blank'>Alpaca's OMS v2</a></span>
+            </div>
+            
+            <div class="home__api__header--card">
+              
+              <img src="img/homepage/api/brokerchooser.svg" alt="Brokerchooser">
+              
+              <span class="home__api__header--subtitle">Best Broker for Algorithmic Trading</span>
+              <span class="home__api__header--small">Received December 2025</span>
+            </div>
+            
+            
+          </div>
+        </div>
+        <div class="home__api__main">
+          <div class="home__api__main--items">
+            <ul>
+              <li>
+                <div>
+                  <h3>Easy to Use, Developer-First API</h3>
+                  <p>SDKs are available in Python, .NET/C#, Go, Node, and
+                    more</p>
+                </div>
+              </li>
+              <li>
+                <div>
+                  <h3>Backtest with Market Data</h3>
+                  <p>Test your strategy in paper before deploying with free and
+                    advanced market data</p>
+                </div>
+              </li>
+              <li>
+                <div>
+                  <h3>Commission Free</h3>
+                  <p>Using Trading API can make stock and options trading
+                    commission-free</p>
+                </div>
+              </li>
+              <li>
+                <div>
+                  <h3>OAuth Integration</h3>
+                  <p>Easily connect and use apps, algo bots, and platforms like
+                    TradingView</p>
+                </div>
+              </li>
+              <li>
+                <div>
+                  <h3>Margin and Short Selling</h3>
+                  <p>Run long/short or market neutral strategies with up to 4X
+                    intraday & 2X overnight buying power</p>
+                </div>
+              </li>
+              <li>
+                <div>
+                  <h3>Alpaca Clearing</h3>
+                  <p>Alpaca Clearing is a member
+                    of FINRA and SIPC</p>
+                </div>
+              </li>
+            </ul>
+            
+            <button
+class="exclamation-button"
+data-modal-btn="api-disclosure"
+type="button"
+>
+<span class="exclamation-button__icon text-black bg-primary">
+  !
+</span>
+<span
+  class="exclamation-button__text text-white ">Disclosures</span>
+</button>
+            
+          </div>
+          <div class="home__api__main--code">
+            <img src="img/homepage/api/code.png">
+          </div>
+        </div>
+
+        <div
+          id="api-disclosure"
+          class="modal"
+          data-modal="api-disclosure">
+          <div class="modal__content">
+            <button class="modal__close" id="modal-close"
+              data-modal-close="api-disclosure">
+              <img src="../img/x.png" alt="Close modal" />
+            </button>
+            <h1>Disclosures</h1>
+            <p>
+              Commission free trading is available to Alpaca's retail customers.
+              Commission free trading means that there are no commission charges
+              for Alpaca self-directed individual cash brokerage accounts that
+              trade U.S.-listed securities and options through an API. However,
+              certain arrangements with authorized business partners or the use
+              of the Elite Smart Router as part of the Alpaca Elite offering may
+              preclude commission free trades by Alpaca Clearing. Please refer
+              to the <a
+                href="https://files.alpaca.markets/disclosures/library/BrokFeeSched.pdf"
+                target="_blank">Brokerage Fee Schedule</a> for more information.
+              Relevant regulatory fees may apply. Alpaca reserves the right to
+              charge additional fees if it is determined that order flow is
+              non-retail in nature.
+              <br /><br />
+              Past hypothetical backtest results do not guarantee future
+              returns, and actual results may vary from the analysis.
+              <br /><br />
+              Margin trading involves significant risk and is not suitable for
+              all investors. Before considering a margin loan, it is crucial
+              that you carefully consider how borrowing fits with your
+              investment objectives and risk tolerance. Please review the Firm’s
+              <a
+                href="https://files.alpaca.markets/disclosures/library/MarginDiscStmt.pdf"
+                target="_blank">Margin Disclosure Statement</a> before
+              investing.
+            </p>
+          </div>
+        </div>
+      </section>
+      
+
+      
+      
+      
+      
+  
+  
+  <section
+    class="regulatory-section bg-white p-10 flex justify-center ">
+    <div
+      class="max-w-[1440px] flex flex-col gap-10 justify-center items-center">
+      
+      
+      <h3
+        class="font-bromega text-[33px] font-bold tracking-[0.48px] !m-0 !text-gray-100">Licensed, secure and fully self-clearing</h3>
+      
+      
+      <div class="flex flex-wrap gap-11 justify-center">
+        
+        
+        <div
+          class="rounded-lg w-auto h-auto p-7 w-fit max-w-[583px] h-[210px] flex flex-col justify-start items-start gap-2 bg-white pt-10 bg-gradient-to-b from-yellow-50 from-0% via-yellow-50 via-[18px] to-white to-[18px] shadow-[0px_0px_2.37px_0px_rgba(0,0,0,0.25)]">
+          <div
+            class="flex items-center gap-1">
+            <div
+              class="h-[41px] text-white">
+              
+              <svg width="35" height="41" viewBox="0 0 35 41" color="inherit" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M0.5 6.95981C0.5 6.19106 1.09792 5.61023 1.79833 5.61023H17.6346L23.6308 11.8969V34.8227C23.6308 35.5915 23.0329 36.1723 22.3325 36.1723H1.79833C1.09792 36.1723 0.5 35.5915 0.5 34.8227V6.95981Z" stroke="#E8C003" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M18.4888 12.324H24.3313L17.0025 4.99524V10.8207C17.0025 11.6748 17.6004 12.324 18.4888 12.324Z" fill="#E8C003"/>
+<path d="M23.0479 39.2425C26.4342 39.2425 29.1879 36.4516 29.1879 33.0095C29.1879 29.5674 26.4342 26.7765 23.0479 26.7765C19.6616 26.7765 16.9079 29.5674 16.9079 33.0095C16.9079 36.4516 19.6616 39.2425 23.0479 39.2425Z" fill="currentcolor" />
+<path d="M23.0479 38.3681C25.9691 38.3681 28.3321 35.9679 28.3321 33.0095C28.3321 30.0512 25.9691 27.651 23.0479 27.651C20.1268 27.651 17.7638 30.0512 17.7638 33.0095C17.7638 35.9679 20.1268 38.3681 23.0479 38.3681Z" fill="#E8C003"/>
+<path d="M22.1362 35.633C22.006 35.633 21.8757 35.5585 21.7827 35.4655L20.164 33.6235C19.9779 33.4002 19.9965 33.0653 20.2012 32.8793C20.4245 32.6746 20.7408 32.6932 20.9454 32.9165L22.2107 34.3491L25.2248 31.614C25.4481 31.4094 25.7644 31.428 25.9691 31.6513C26.1551 31.8745 26.1365 32.2094 25.9319 32.3955L22.527 35.5027C22.4153 35.5957 22.2851 35.6516 22.1548 35.633H22.1362Z" fill="currentcolor"/>
+<path d="M5.35167 21.0878C5.74793 21.0878 6.06917 20.7665 6.06917 20.3703C6.06917 19.974 5.74793 19.6528 5.35167 19.6528C4.95541 19.6528 4.63417 19.974 4.63417 20.3703C4.63417 20.7665 4.95541 21.0878 5.35167 21.0878Z" fill="#E8C003"/>
+<path d="M5.35167 24.3165C5.74793 24.3165 6.06917 23.9952 6.06917 23.599C6.06917 23.2027 5.74793 22.8815 5.35167 22.8815C4.95541 22.8815 4.63417 23.2027 4.63417 23.599C4.63417 23.9952 4.95541 24.3165 5.35167 24.3165Z" fill="#E8C003"/>
+<path d="M5.35167 27.5452C5.74793 27.5452 6.06917 27.224 6.06917 26.8277C6.06917 26.4315 5.74793 26.1102 5.35167 26.1102C4.95541 26.1102 4.63417 26.4315 4.63417 26.8277C4.63417 27.224 4.95541 27.5452 5.35167 27.5452Z" fill="#E8C003"/>
+<path d="M7.77751 20.3702H18.4375" stroke="#E8C003" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M5.21501 14.6302H14.1667" stroke="#E8C003" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M7.77751 23.599H18.4375" stroke="#E8C003" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M7.77751 26.8278H18.4375" stroke="#E8C003" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+              
+            </div>
+            <h4
+              class="font-formular text-[19px] font-bold tracking-[0.48px] !text-gray-100">Self-Clearing Operations</h4>
+          </div>
+          <div
+            class="!m-0 font-formular leading-6 tracking-[0.48px] [&>*:first-child]:!mt-0 [&>*:last-child]:!mb-0 !text-gray-100">We clear and custody as members of <strong>DTCC, FICC, and
+    OCC</strong> to provide trade processing, settlement, and security at
+  reduced costs for our global partners.</div>
+          
+        </div>
+
+        
+        
+        <div
+          class="rounded-lg w-auto h-auto p-7 w-fit max-w-[583px] h-[210px] flex flex-col justify-start items-start gap-2 bg-white pt-10 bg-gradient-to-b from-yellow-50 from-0% via-yellow-50 via-[18px] to-white to-[18px] shadow-[0px_0px_2.37px_0px_rgba(0,0,0,0.25)]">
+          <div
+            class="flex items-center gap-1">
+            <div
+              class="h-[41px] text-white">
+              
+              <svg width="41" height="41" viewBox="0 0 41 41" color="inherit" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_34_83)">
+<path d="M6.8504 16.5V14.2304C6.8504 13.9571 7.07249 13.7179 7.3629 13.7179H13.5471V18.7746" stroke="#E8C003" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M34.4913 6.52586V23.9509C32.7146 23.9509 30.955 23.9509 29.1784 23.9338C26.8038 22.5329 24.4292 21.1321 22.0546 19.7313H14.1792C14.1279 19.6288 14.0596 19.5092 13.9913 19.4067C13.94 19.3213 13.8888 19.2359 13.8204 19.1504C13.7692 19.0821 13.7179 19.0138 13.6667 18.9454C13.6325 18.8942 13.5813 18.8429 13.53 18.7917V6.52586C13.53 6.23544 13.7692 5.99628 14.0596 5.99628H33.9446C34.235 5.99628 34.4742 6.23544 34.4742 6.52586H34.4913Z" stroke="#E8C003" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M14.1792 19.7312H22.0546C24.4292 21.1321 26.8037 22.5329 29.1783 23.9337C30.955 23.9337 32.7146 23.9337 34.4912 23.9508V13.7179H35.7725C36.0458 13.7179 36.285 13.94 36.285 14.2304V35.0037H6.8504V31.5" stroke="#E8C003" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M11.9907 20.3067C11.842 24.7122 13.0594 27.3214 7.00079 30C0.935106 27.3151 2.15957 24.7122 2.01093 20.3067C3.64591 20.4517 6.05237 19.3739 7.00079 18C7.94214 19.3803 10.3698 20.458 11.9907 20.3067Z" fill="#E8C003"/>
+<path d="M16.7588 10.7112C17.155 10.7112 17.4763 10.39 17.4763 9.99375C17.4763 9.59748 17.155 9.27625 16.7588 9.27625C16.3625 9.27625 16.0413 9.59748 16.0413 9.99375C16.0413 10.39 16.3625 10.7112 16.7588 10.7112Z" fill="#E8C003"/>
+<path d="M16.7588 13.94C17.155 13.94 17.4763 13.6188 17.4763 13.2225C17.4763 12.8262 17.155 12.505 16.7588 12.505C16.3625 12.505 16.0413 12.8262 16.0413 13.2225C16.0413 13.6188 16.3625 13.94 16.7588 13.94Z" fill="#E8C003"/>
+<path d="M16.7588 17.1688C17.155 17.1688 17.4763 16.8475 17.4763 16.4513C17.4763 16.055 17.155 15.7338 16.7588 15.7338C16.3625 15.7338 16.0413 16.055 16.0413 16.4513C16.0413 16.8475 16.3625 17.1688 16.7588 17.1688Z" fill="#E8C003"/>
+<path d="M19.1846 9.99377H31.5529" stroke="#E8C003" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M19.1846 13.2225H31.5529" stroke="#E8C003" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M19.1846 16.4512H31.5529" stroke="#E8C003" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M6.17543 26.9954C6.04059 26.9954 5.90575 26.8984 5.80943 26.7773L4.13351 24.3786C3.94088 24.0878 3.96014 23.6517 4.17204 23.4094C4.4032 23.1428 4.73068 23.1671 4.94258 23.4578L6.25249 25.3235L9.09656 22.1856C9.32772 21.9191 9.6552 21.9433 9.8671 22.2341C10.0597 22.5249 10.0405 22.961 9.82857 23.2033L6.57996 26.8258C6.46438 26.9469 6.32954 27.0196 6.1947 26.9954H6.17543Z" fill="currentcolor"/>
+</g>
+<defs>
+<clipPath id="clip0_34_83">
+<rect width="41" height="41" fill="currentcolor"/>
+</clipPath>
+</defs>
+</svg>
+              
+            </div>
+            <h4
+              class="font-formular text-[19px] font-bold tracking-[0.48px] !text-gray-100">Regulated &amp; Protected</h4>
+          </div>
+          <div
+            class="!m-0 font-formular leading-6 tracking-[0.48px] [&>*:first-child]:!mt-0 [&>*:last-child]:!mb-0 !text-gray-100">We're a <strong><a href="https://www.finra.org/" target="_blank"
+      rel="noopener noreferrer">FINRA</a>-regulated entity</strong> with
+  <strong><a href="https://www.sipc.org/" target="_blank" rel="noopener
+      noreferrer">SIPC</a> protection</strong> up to $500,000 per customer
+  (cash sub-limits apply) and <a
+    href="https://alpaca.markets/blog/alpaca-clearing-expands-excess-sipc-coverage-strengthening-commitment-towards-enhanced-protection/"
+    target="_blank">optional excess coverage</a> where applicable.</div>
+          
+        </div>
+
+        
+        
+        <div
+          class="rounded-lg w-auto h-auto p-7 w-fit max-w-[583px] h-[210px] flex flex-col justify-start items-start gap-2 bg-white pt-10 bg-gradient-to-b from-yellow-50 from-0% via-yellow-50 via-[18px] to-white to-[18px] shadow-[0px_0px_2.37px_0px_rgba(0,0,0,0.25)]">
+          <div
+            class="flex items-center gap-1">
+            <div
+              class="h-[41px] text-white">
+              
+              <svg width="34" height="41" viewBox="0 0 34 41" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_34_108)">
+<path d="M25.5438 10.2113C25.185 22.1526 28.1233 29.2251 13.5 36.4855C-1.14041 29.208 1.81501 22.1526 1.45626 10.2113C5.40251 10.6042 11.2108 7.68297 13.5 3.9588C15.7721 7.70005 21.6317 10.6213 25.5438 10.2113Z" stroke="#E8C003" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M18.1808 18.77H8.76791C8.46041 18.77 8.20416 19.0263 8.20416 19.3338V26.56C8.20416 26.8675 8.46041 27.1238 8.76791 27.1238H18.1808C18.4883 27.1238 18.7446 26.8675 18.7446 26.56V19.3338C18.7446 19.0263 18.4883 18.77 18.1808 18.77ZM14.0808 23.69V25.0567H12.9704V23.69C12.68 23.5192 12.4921 23.1946 12.4921 22.8188C12.4921 22.255 12.9533 21.7938 13.5171 21.7938C14.0808 21.7938 14.5592 22.255 14.5592 22.8188C14.5592 23.1775 14.3712 23.485 14.0808 23.69Z" fill="#E8C003"/>
+<path d="M13.4658 13.1838C15.4304 13.1838 17.0363 14.7725 17.0363 16.7542V20.8029H9.91251V16.7542C9.91251 14.7896 11.5013 13.1838 13.4829 13.1838H13.4658Z" stroke="#E8C003" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<defs>
+<clipPath id="clip0_34_108">
+<rect width="34" height="41" fill="white"/>
+</clipPath>
+</defs>
+</svg>
+              
+            </div>
+            <h4
+              class="font-formular text-[19px] font-bold tracking-[0.48px] !text-gray-100">Security &amp; Privacy by Design</h4>
+          </div>
+          <div
+            class="!m-0 font-formular leading-6 tracking-[0.48px] [&>*:first-child]:!mt-0 [&>*:last-child]:!mb-0 !text-gray-100">We adhere to the highest standards in security and privacy
+  protection: <strong>ISO 27001:2022</strong> certified, <strong>SOC 2 Type
+    II</strong> controls, <strong>GDPR, EU US DPF, CSA Level 1</strong>, and <strong>ICO</strong> standards.</div>
+          
+        </div>
+
+        
+        
+        <div
+          class="rounded-lg w-auto h-auto p-7 w-fit max-w-[583px] h-[210px] flex flex-col justify-start items-start gap-2 bg-white pt-10 bg-gradient-to-b from-yellow-50 from-0% via-yellow-50 via-[18px] to-white to-[18px] shadow-[0px_0px_2.37px_0px_rgba(0,0,0,0.25)]">
+          <div
+            class="flex items-center gap-1">
+            <div
+              class="h-[41px] text-white">
+              
+              <svg width="41" height="41" viewBox="0 0 41 41" color="inherit" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g clip-path="url(#clip0_32_1113)">
+<path d="M19.7996 20.6367H32.39" stroke="#E1C141" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M33.3638 22.8233C34.5254 22.8233 35.465 21.8496 35.465 20.6367C35.465 19.4237 34.5254 18.45 33.3638 18.45C32.2021 18.45 31.2625 19.4237 31.2625 20.6367C31.2625 21.8496 32.2021 22.8233 33.3638 22.8233Z" fill="#E1C141"/>
+<path d="M18.3817 15.2725H30.9721L35.0892 9.34458" stroke="#E1C141" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M35.3283 10.6771C36.49 10.6771 37.4295 9.70333 37.4295 8.49042C37.4295 7.2775 36.49 6.30375 35.3283 6.30375C34.1666 6.30375 33.2271 7.2775 33.2271 8.49042C33.2271 9.70333 34.1666 10.6771 35.3283 10.6771Z" fill="#E1C141"/>
+<path d="M18.3817 25.7275H30.9721L35.0892 31.6554" stroke="#E1C141" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M35.3283 30.3229C36.49 30.3229 37.4295 31.2967 37.4295 32.5096C37.4295 33.7225 36.49 34.6963 35.3283 34.6963C34.1666 34.6963 33.2271 33.7225 33.2271 32.5096C33.2271 31.2967 34.1666 30.3229 35.3283 30.3229Z" fill="#E1C141"/>
+<path d="M15.2213 7.61917L4.66376 13.6496C4.35626 13.8204 4.18542 14.145 4.18542 14.4867V26.5133C4.18542 26.855 4.37334 27.1796 4.66376 27.3504L15.2213 33.3808C15.5117 33.5517 15.8704 33.5517 16.1608 33.3808L26.1033 27.3504C26.4108 27.1796 26.5817 26.855 26.5817 26.5133V14.4867C26.5817 14.145 26.3938 13.8204 26.1033 13.6496L16.1608 7.61917C15.8704 7.44833 15.5117 7.44833 15.2213 7.61917Z" fill="currentcolor" stroke="#E1C141" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M20.09 18.5525H10.6771C10.3696 18.5525 10.1133 18.8087 10.1133 19.1162V26.3425C10.1133 26.65 10.3696 26.9062 10.6771 26.9062H20.09C20.3975 26.9062 20.6538 26.65 20.6538 26.3425V19.1162C20.6538 18.8087 20.3975 18.5525 20.09 18.5525ZM15.9729 23.4725V24.8392H14.8625V23.4725C14.5721 23.3017 14.3842 22.9771 14.3842 22.6012C14.3842 22.0375 14.8454 21.5762 15.4092 21.5762C15.9729 21.5762 16.4513 22.0375 16.4513 22.6012C16.4513 22.96 16.2633 23.2675 15.9729 23.4725Z" fill="#E8C003"/>
+<path d="M15.375 12.9662C17.3396 12.9662 18.9454 14.555 18.9454 16.5367V20.5854H11.8217V16.5367C11.8217 14.5721 13.4104 12.9662 15.3921 12.9662H15.375Z" stroke="#E8C003" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<defs>
+<clipPath id="clip0_32_1113">
+<rect width="41" height="41" fill="currentcolor"/>
+</clipPath>
+</defs>
+</svg>
+              
+            </div>
+            <h4
+              class="font-formular text-[19px] font-bold tracking-[0.48px] !text-gray-100">Digital Asset Licensing and Registration</h4>
+          </div>
+          <div
+            class="!m-0 font-formular leading-6 tracking-[0.48px] [&>*:first-child]:!mt-0 [&>*:last-child]:!mb-0 !text-gray-100">Our crypto offerings* are through our registered <strong>Money
+    Services Businesses (MSB)</strong> with <strong>(FinCEN) (NMLS #
+    2160858)</strong> and <strong>Digital Asset Businesses</strong>
+  (Registration number 208648 B)</div>
+          
+          
+          <button
+class="exclamation-button"
+data-modal-btn="digital-asset-disclosure"
+type="button"
+>
+<span class="exclamation-button__icon text-black bg-primary">
+  !
+</span>
+<span
+  class="exclamation-button__text text-gray-80 ">Disclosures</span>
+</button>
+          
+
+          <article
+            id="digital-asset-disclosure"
+            class="modal"
+            data-modal="digital-asset-disclosure">
+            <div class="modal__content">
+              <button class="modal__close" id="modal-close"
+                data-modal-close="digital-asset-disclosure">
+                <img src="../img/x.png" alt="Close modal" />
+              </button>
+              Cryptocurrency services are made available by Alpaca
+  Crypto LLC ("Alpaca Crypto"), a FinCEN registered money services business
+  (NMLS # 2160858), and a wholly-owned subsidiary of AlpacaDB, Inc. Alpaca
+  Crypto is not a member of SIPC or FINRA. Cryptocurrencies are not stocks and
+  your cryptocurrency investments are not protected by either FDIC or SIPC.
+  Please see the <a href="https://alpaca.markets/disclosures"
+    target="_blank">Disclosure Library</a> for more
+  information.<br><br>AlpacaX Crypto Ltd.
+  ("AlpacaX Crypto") is authorized and regulated by The Securities Commission of The Bahamas. AlpacaX Crypto is an international business company registered in the Commonwealth of The Bahamas, registration number 208648 B. Services offered by AlpacaX Crypto Ltd. are not available in the United States and other prohibited jurisdictions.
+            </div>
+          </article>
+          
+        </div>
+
+        
+
+      </div>
+    </div>
+  </section>
+  
+      
+      
+
+      
+      <section class="home__awards bgcolor glide">
+        
+<!-- Displaying the newest ones first -->
+
+<div class="awards--carousel bgcolor glide" id="awards-glide">
+  <div class="awards--carousel__fade">
+    <div class="glide__track" data-glide-el="track">
+      <div class="glide__slides awards--carousel__container">
+        
+        <a
+          class="awards--carousel__item  glide__slide"
+          href="https://alpaca.markets/blog/alpaca-recognized-as-best-broker-for-algorithmic-trading-in-2026-by-brokerchooser/">
+          <div class="awards--carousel__item__container">
+            <div class="awards--carousel__item__year">2026</div>
+            
+            <div class="awards--carousel__item__title">Best Broker for Algorithmic Trading</div>
+            
+            
+            <div class="awards--carousel__item__img">
+              <img alt="Best Broker for Algorithmic Trading" src="img/awards/brokerchooser.png" />
+            </div>
+          </div>
+        </a>
+        
+        <a
+          class="awards--carousel__item  glide__slide"
+          href="https://alpaca.markets/blog/alpaca-wins-fintech-of-the-year-at-the-2025-us-fintech-awards-2/">
+          <div class="awards--carousel__item__container">
+            <div class="awards--carousel__item__year">2025</div>
+            
+            <div class="awards--carousel__item__title">FinTech of the Year</div>
+            
+            
+            <div class="awards--carousel__item__img">
+              <img alt="FinTech of the Year" src="img/awards/us-fintech.png" />
+            </div>
+          </div>
+        </a>
+        
+        <a
+          class="awards--carousel__item  glide__slide"
+          href="https://alpaca.markets/blog/alpaca-named-among-top-100-most-promising-fintech-startups-by-cb-insights/">
+          <div class="awards--carousel__item__container">
+            <div class="awards--carousel__item__year">2025</div>
+            
+            <div class="awards--carousel__item__title">Fintech 100 List</div>
+            
+            
+            <div class="awards--carousel__item__img">
+              <img alt="Fintech 100 List" src="img/awards/cbinsights.webp" />
+            </div>
+          </div>
+        </a>
+        
+        <a
+          class="awards--carousel__item image-only glide__slide"
+          href="https://alpaca.markets/blog/alpaca-recognized-as-a-2025-inc-power-partner-award-winner/">
+          <div class="awards--carousel__item__container">
+            <div class="awards--carousel__item__year">2025</div>
+            
+            <div class="awards--carousel__item__img">
+              <img alt="Inc. Power Partner" src="img/awards/inc.svg" />
+            </div>
+          </div>
+        </a>
+        
+        <a
+          class="awards--carousel__item  glide__slide"
+          href="https://www.linkedin.com/posts/alpacamarkets_top-1-workplace-awards-activity-7403085829432303616-GEoW?utm_source=share&amp;utm_medium=member_desktop&amp;rcm=ACoAABkUIS8B0J7TYWvObk15lPjuBCa1Lohjhc4">
+          <div class="awards--carousel__item__container">
+            <div class="awards--carousel__item__year">2025</div>
+            
+            <div class="awards--carousel__item__title">The Best Workplace Culture</div>
+            
+            
+            <div class="awards--carousel__item__img">
+              <img alt="The Best Workplace Culture" src="img/awards/harrington-starr.png" />
+            </div>
+          </div>
+        </a>
+        
+        <a
+          class="awards--carousel__item  glide__slide"
+          href="https://www.techascensionawards.com/post/tech-ascension-awards-announces-2025-fintech-award-winners-recognizing-the-innovators-revolutioniz">
+          <div class="awards--carousel__item__container">
+            <div class="awards--carousel__item__year">2025</div>
+            
+            <div class="awards--carousel__item__title">Most Innovative Fintech Solution</div>
+            
+            
+            <div class="awards--carousel__item__img">
+              <img alt="Most Innovative Fintech Solution" src="img/awards/tech-ascension.png" />
+            </div>
+          </div>
+        </a>
+        
+        <a
+          class="awards--carousel__item  glide__slide"
+          href="https://alpaca.markets/blog/alpacas-co-founder-and-ceo-yoshi-yokokawa-recognized-as-an-endeavor-entrepreneur/">
+          <div class="awards--carousel__item__container">
+            <div class="awards--carousel__item__year">2025</div>
+            
+            <div class="awards--carousel__item__title">Endeavor Entrepreneur</div>
+            
+            <div class="awards--carousel__item__subtitle">Yoshi Yokokawa (Co‑Founder &amp; CEO)</div>
+            
+            
+            <div class="awards--carousel__item__img">
+              <img alt="Endeavor Entrepreneur" src="img/awards/endeavor.png" />
+            </div>
+          </div>
+        </a>
+        
+        <a
+          class="awards--carousel__item  glide__slide"
+          href="https://www.forbes.com/companies/alpaca/">
+          <div class="awards--carousel__item__container">
+            <div class="awards--carousel__item__year">2024</div>
+            
+            <div class="awards--carousel__item__title">America&#39;s Best Startup Employers</div>
+            
+            
+            <div class="awards--carousel__item__img">
+              <img alt="America&#39;s Best Startup Employers" src="img/awards/forbes.png" />
+            </div>
+          </div>
+        </a>
+        
+        <a
+          class="awards--carousel__item  glide__slide"
+          href="https://www.postman.com/explore/postman-api-network-awards-2024">
+          <div class="awards--carousel__item__container">
+            <div class="awards--carousel__item__year">2024</div>
+            
+            <div class="awards--carousel__item__title">Best API</div>
+            
+            
+            <div class="awards--carousel__item__img">
+              <img alt="Best API" src="img/awards/postman.webp" />
+            </div>
+          </div>
+        </a>
+        
+        <a
+          class="awards--carousel__item  glide__slide"
+          href="https://alpaca.markets/blog/alpaca-wins-best-brokerage-for-sophisticated-traders-at-2024-benzinga-global-fintech-awards/">
+          <div class="awards--carousel__item__container">
+            <div class="awards--carousel__item__year">2024</div>
+            
+            <div class="awards--carousel__item__title">Best Broker for Sophisticated Traders</div>
+            
+            
+            <div class="awards--carousel__item__img">
+              <img alt="Best Broker for Sophisticated Traders" src="img/awards/benzinga.webp" />
+            </div>
+          </div>
+        </a>
+        
+        <a
+          class="awards--carousel__item  glide__slide"
+          href="https://alpaca.markets/blog/alpaca-named-to-y-combinators-top-private-companies-of-2023-list/">
+          <div class="awards--carousel__item__container">
+            <div class="awards--carousel__item__year">2023</div>
+            
+            <div class="awards--carousel__item__title">Top Private Companies List</div>
+            
+            
+            <div class="awards--carousel__item__img">
+              <img alt="Top Private Companies List" src="img/awards/y-combinator.webp" />
+            </div>
+          </div>
+        </a>
+        
+        <a
+          class="awards--carousel__item  glide__slide"
+          href="https://alpaca.markets/blog/alpaca-secures-best-api-solution-at-2023-benzinga-fintech-awards/">
+          <div class="awards--carousel__item__container">
+            <div class="awards--carousel__item__year">2023</div>
+            
+            <div class="awards--carousel__item__title">Best API Solution</div>
+            
+            
+            <div class="awards--carousel__item__img">
+              <img alt="Best API Solution" src="img/awards/benzinga.webp" />
+            </div>
+          </div>
+        </a>
+        
+        <a
+          class="awards--carousel__item  glide__slide"
+          href="https://alpaca.markets/blog/alpaca-named-ycombinator-top-companies-2022-list/">
+          <div class="awards--carousel__item__container">
+            <div class="awards--carousel__item__year">2022</div>
+            
+            <div class="awards--carousel__item__title">Top Companies List</div>
+            
+            
+            <div class="awards--carousel__item__img">
+              <img alt="Top Companies List" src="img/awards/y-combinator.webp" />
+            </div>
+          </div>
+        </a>
+        
+        <a
+          class="awards--carousel__item  glide__slide"
+          href="https://alpaca.markets/blog/alpaca-recognized-cb-insights-fintech-250-list/">
+          <div class="awards--carousel__item__container">
+            <div class="awards--carousel__item__year">2022</div>
+            
+            <div class="awards--carousel__item__title">Fintech 250 List</div>
+            
+            
+            <div class="awards--carousel__item__img">
+              <img alt="Fintech 250 List" src="img/awards/cbinsights.webp" />
+            </div>
+          </div>
+        </a>
+        
+        <a
+          class="awards--carousel__item  glide__slide"
+          href="https://alpaca.markets/blog/alpaca-wins-best-automated-trading-software-at-2022-benzinga-fintech-awards/">
+          <div class="awards--carousel__item__container">
+            <div class="awards--carousel__item__year">2022</div>
+            
+            <div class="awards--carousel__item__title">Best Automated Trading Software</div>
+            
+            
+            <div class="awards--carousel__item__img">
+              <img alt="Best Automated Trading Software" src="img/awards/benzinga.webp" />
+            </div>
+          </div>
+        </a>
+        
+      </div>
+    </div>
+  </div>
+  <div class="awards--carousel__arrows">
+    <div class="glide__arrows" data-glide-el="controls">
+      <button class="glide__arrow glide__arrow--left"
+        data-glide-dir="<"><svg style="transform: rotate(180deg);"
+          width="40" height="40" viewBox="0 0 50 50"
+          fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="25" cy="25" r="25" fill="#CFCFCF" />
+          <path
+            d="M27.5881 31C27.8827 30.2121 28.2068 29.4848 28.5602 28.8182C28.9137 28.1212 29.3114 27.4697 29.7533 26.8636H14V23.1364H29.7533C29.3409 22.5303 28.9579 21.8939 28.6044 21.2273C28.2509 20.5303 27.9269 19.7879 27.6323 19H30.9905C32.8169 21.2121 34.8201 22.8939 37 24.0455V26C34.8201 27.0909 32.8169 28.7576 30.9905 31H27.5881Z"
+            fill="white" />
+        </svg></button>
+      <button class="glide__arrow glide__arrow--right"
+        data-glide-dir=">"><svg width="40" height="40" viewBox="0 0 50 50"
+          fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="25" cy="25" r="25" fill="#CFCFCF" />
+          <path
+            d="M27.5881 31C27.8827 30.2121 28.2068 29.4848 28.5602 28.8182C28.9137 28.1212 29.3114 27.4697 29.7533 26.8636H14V23.1364H29.7533C29.3409 22.5303 28.9579 21.8939 28.6044 21.2273C28.2509 20.5303 27.9269 19.7879 27.6323 19H30.9905C32.8169 21.2121 34.8201 22.8939 37 24.0455V26C34.8201 27.0909 32.8169 28.7576 30.9905 31H27.5881Z"
+            fill="white" />
+        </svg></button>
+    </div>
+  </div>
+</div>
+
+
+<script>
+  window.addEventListener("DOMContentLoaded", function () {
+    const glide = new Glide('#awards-glide', {
+      type: 'carousel',
+      startAt: 0,
+      focusAt: 0,
+      autoplay: false,
+      hoverpause: false,
+      perView: 5,
+      gap: 0,
+      breakpoints: {
+        1300: {
+          perView: 4,
+        },
+        900: {
+          perView: 3,
+        },
+        600: {
+          perView: 2,
+        },
+        530: {
+          perView: 1,
+        }
+      }
+    });
+    glide.mount();
+  });
+</script>
+<script src="js/glide.min.js?de9b93e271b99391ff0d096ce5ae73a5"></script>
+      </section>
+      
+
+      
+      <section class="home__backed bgcolor">
+        <div class="home__backed__header">
+          <h2>Backed with $320 Million from Top Investors</h2>
+        </div>
+        <div class="home__backed__companies--a">
+          
+          
+          <div class="home__backed__company">
+            <img alt="drive" loading="lazy"
+              src="img/homepage/backed-new/drive.png"
+              style="height: 22px; width: 131px;" />
+          </div>
+          
+          <div class="home__backed__company">
+            <img alt="portage" loading="lazy"
+              src="img/homepage/backed-new/portage.png"
+              style="height: 32px; width: 132px;" />
+          </div>
+          
+          <div class="home__backed__company">
+            <img alt="spark-capital" loading="lazy"
+              src="img/homepage/backed-new/spark-capital.png"
+              style="height: 38px; width: 225px;" />
+          </div>
+          
+          
+        </div>
+        <div class="home__backed__companies--b">
+          
+          
+          <div class="home__backed__company">
+            <!--
+              Passing the row transforms via a CSS var so we can toggle it with
+              media queries
+            -->
+            <img alt="tribe-capital" loading="lazy"
+              src="img/homepage/backed-new/tribe-capital.png"
+              style="height: 19px; width: 191px; --company-row-baseline: 0px;" />
+          </div>
+          
+          <div class="home__backed__company">
+            <!--
+              Passing the row transforms via a CSS var so we can toggle it with
+              media queries
+            -->
+            <img alt="social-leverage" loading="lazy"
+              src="img/homepage/backed-new/social-leverage.png"
+              style="height: 25px; width: 203px; --company-row-baseline: 0px;" />
+          </div>
+          
+          <div class="home__backed__company">
+            <!--
+              Passing the row transforms via a CSS var so we can toggle it with
+              media queries
+            -->
+            <img alt="derayah" loading="lazy"
+              src="img/homepage/backed-new/derayah.png"
+              style="height: 93px; width: 100px; --company-row-baseline: -7px;" />
+          </div>
+          
+          <div class="home__backed__company">
+            <!--
+              Passing the row transforms via a CSS var so we can toggle it with
+              media queries
+            -->
+            <img alt="horizons-ventures" loading="lazy"
+              src="img/homepage/backed-new/horizons-ventures.png"
+              style="height: 19px; width: 250px; --company-row-baseline: 0px;" />
+          </div>
+          
+          
+        </div>
+        <div class="home__backed__companies--c">
+          
+          
+          <div class="home__backed__company">
+            <!--
+              Passing the row transforms via a CSS var so we can toggle it with
+              media queries
+            -->
+            <img alt="unbound" loading="lazy"
+              src="img/homepage/backed-new/unbound.png"
+              style="height: 28px; width: 163px; --company-row-baseline: 0px;" />
+          </div>
+          
+          <div class="home__backed__company">
+            <!--
+              Passing the row transforms via a CSS var so we can toggle it with
+              media queries
+            -->
+            <img alt="sbi-holdings" loading="lazy"
+              src="img/homepage/backed-new/sbi-holdings.png"
+              style="height: 45px; width: 164px; --company-row-baseline: -7px;" />
+          </div>
+          
+          <div class="home__backed__company">
+            <!--
+              Passing the row transforms via a CSS var so we can toggle it with
+              media queries
+            -->
+            <img alt="elefund" loading="lazy"
+              src="img/homepage/backed-new/elefund.png"
+              style="height: 18px; width: 153px; --company-row-baseline: 0px;" />
+          </div>
+          
+          <div class="home__backed__company">
+            <!--
+              Passing the row transforms via a CSS var so we can toggle it with
+              media queries
+            -->
+            <img alt="y-combinator" loading="lazy"
+              src="img/homepage/backed-new/y-combinator.png"
+              style="height: 36px; width: 153px; --company-row-baseline: -5px;" />
+          </div>
+          
+          
+        </div>
+      </section>
+      
+
+      <section class="home__testimonials bgcolor">
+        <div class="testimonials__container">
+    <div class="testimonials__text">
+        <h2>Easily build and scale today with Alpaca</h2>
+        <div class="testimonials__text__btns">
+            <a class="btn btn--yellow"
+                href="https://broker-app.alpaca.markets/sign-up"
+                data-amp-evt="cta"
+                data-amp-position="bottom"
+                data-amp-is-secondary="false">Get API Keys</a>
+            <a class="btn btn--outline-yellow"
+                href="/broker-contact-form"
+                data-amp-evt="cta"
+                data-amp-position="bottom"
+                data-amp-is-secondary="true">Contact Sales</a>
+        </div>
+        
+          <button
+class="exclamation-button self-start"
+data-modal-btn="testimonials-disclosure"
+type="button"
+>
+<span class="exclamation-button__icon text-black bg-primary">
+  !
+</span>
+<span
+  class="exclamation-button__text text-gray-80 ">Disclosures</span>
+</button>
+        
+    </div>
+    <div class="testimonials__frost">
+        <div class="testimonials__frost__top">
+        </div>
+        
+
+        <div
+            class="testimonials__items testimonials__items--mobile"
+            style="--testimonials-animation-n: 11">
+            
+            <article class="testimonials__item" style="--testimonials-animation-i: 0">
+                <div class="testimonials__item__logo">
+                    <img src="img/testimonials/midas.svg"
+                        alt="Midas" />
+                </div>
+                <p
+                    class="testimonials__item__quote">"Broker API allows us to build the best trading experience for our users and we are excited to be a part of Alpaca's journey."</p>
+                <p class="testimonials__item__person">Egem Eraslan, Founder and CEO at Midas</p>
+            </article>
+            
+            <article class="testimonials__item" style="--testimonials-animation-i: 1">
+                <div class="testimonials__item__logo">
+                    <img src="img/testimonials/gotyme-bank.svg"
+                        alt="GoTyme Bank" />
+                </div>
+                <p
+                    class="testimonials__item__quote">"By partnering with Alpaca, we’re bringing global expertise to local customers, ensuring they have the tools to confidently participate in the digital economy."</p>
+                <p class="testimonials__item__person">Nate Clarke, President and CEO at GoTyme Bank</p>
+            </article>
+            
+            <article class="testimonials__item" style="--testimonials-animation-i: 2">
+                <div class="testimonials__item__logo">
+                    <img src="img/testimonials/dime.png"
+                        alt="Dime!" />
+                </div>
+                <p
+                    class="testimonials__item__quote">"Alpaca's Broker API help our users invest in US markets and keep more money in their pockets."</p>
+                <p class="testimonials__item__person">Chattrin (Joe) Laksanabunsong, CPO at Dime!</p>
+            </article>
+            
+            <article class="testimonials__item" style="--testimonials-animation-i: 3">
+                <div class="testimonials__item__logo">
+                    <img src="img/testimonials/composer.svg"
+                        alt="Composer" />
+                </div>
+                <p
+                    class="testimonials__item__quote">"Before Alpaca, integrating with a broker would have required a significantly higher amount of dev resources and time. Alpaca's technology has significantly reduced how cumbersome of a process it is."</p>
+                <p class="testimonials__item__person">Benjamin Rollert, CEO and Co-Founder at Composer</p>
+            </article>
+            
+            <article class="testimonials__item" style="--testimonials-animation-i: 4">
+                <div class="testimonials__item__logo">
+                    <img src="img/testimonials/woodstock.svg"
+                        alt="Woodstock" />
+                </div>
+                <p
+                    class="testimonials__item__quote">"Alpaca has been a great business partner. One of the reasons we chose Alpaca is due to their Local Currency Trading API."</p>
+                <p class="testimonials__item__person">Brian Yun, Co-Founder at Woodstock</p>
+            </article>
+            
+            <article class="testimonials__item" style="--testimonials-animation-i: 5">
+                <div class="testimonials__item__logo">
+                    <img src="img/testimonials/ondo.svg"
+                        alt="Ondo Finance" />
+                </div>
+                <p
+                    class="testimonials__item__quote">"Working with Alpaca allows us to tokenize US stocks and ETFs with the speed, accessibility, and programmability of blockchain for these global investors."</p>
+                <p class="testimonials__item__person">Ian De Bode, Chief Strategy Officer at Ondo Finance</p>
+            </article>
+            
+            <article class="testimonials__item" style="--testimonials-animation-i: 6">
+                <div class="testimonials__item__logo">
+                    <img src="img/testimonials/abyan-capital.svg"
+                        alt="Abyan Capital" />
+                </div>
+                <p
+                    class="testimonials__item__quote">"Our partnership with Alpaca has been crucial in making it easier for us to launch our Shariah-compliant trading solutions. Their reliable technical infrastructure and continuous introduction of new features have been instrumental to our success."</p>
+                <p class="testimonials__item__person">Saleh Alaqeel, Co-Founder at Abyan Capital</p>
+            </article>
+            
+            <article class="testimonials__item" style="--testimonials-animation-i: 7">
+                <div class="testimonials__item__logo">
+                    <img src="img/testimonials/zad.svg"
+                        alt="ZAD" />
+                </div>
+                <p
+                    class="testimonials__item__quote">"There are service providers that tell you, ‘this is what we have, take it or leave it.’ Not Alpaca. They listen to us. They understand the region well. They're helping us offer the best possible products to our clients. I cannot say anything but good things about Alpaca."</p>
+                <p class="testimonials__item__person">Abdullah Alotaibi, Co-Founder and Deputy CEO of Fintech Brokerage at ZAD</p>
+            </article>
+            
+            <article class="testimonials__item" style="--testimonials-animation-i: 8">
+                <div class="testimonials__item__logo">
+                    <img src="img/testimonials/quantbase.svg"
+                        alt="Quantbase" />
+                </div>
+                <p
+                    class="testimonials__item__quote">"Before Alpaca, companies like ours would likely have undergone the grueling, complex process to become a broker themselves...Alpaca is one of the most important companies in our stack."</p>
+                <p class="testimonials__item__person">Som Mohapatra, CIO and Co-founder at Quantbase</p>
+            </article>
+            
+            <article class="testimonials__item" style="--testimonials-animation-i: 9">
+                <div class="testimonials__item__logo">
+                    <img src="img/testimonials/investsky.svg"
+                        alt="Investsky" />
+                </div>
+                <p
+                    class="testimonials__item__quote">"We chose to partner with Alpaca for many reasons. Still, we want to highlight Alpaca's ability to differentiate as an API-first company and provide an unparalleled brokerage as a service to InvestSky."</p>
+                <p class="testimonials__item__person">Turki Alshaikh, Co-Founder at Investsky</p>
+            </article>
+            
+            <article class="testimonials__item" style="--testimonials-animation-i: 10">
+                <div class="testimonials__item__logo">
+                    <img src="img/testimonials/investlink.svg"
+                        alt="Investlink" />
+                </div>
+                <p
+                    class="testimonials__item__quote">"Alpaca offered the APIs, compliance framework, and product suite we needed. They didn’t just sell us a box—they gave us a platform to innovate on. Their team really took the time to understand our market, our users, and our vision, leading to a stronger product."</p>
+                <p class="testimonials__item__person">Daniyar Nurstultan, CEO and Founder at Investlink</p>
+            </article>
+            
+        </div>
+        <div
+            class="testimonials__items testimonials__items--desktop"
+            style="--testimonials-animation-n: 11">
+            <div class="testimonials__items__left">
+                
+                <article class="testimonials__item" style="--testimonials-animation-i: 0">
+                    <div class="testimonials__item__logo">
+                        <img src="img/testimonials/midas.svg"
+                            alt="Midas" />
+                    </div>
+                    <p
+                        class="testimonials__item__quote">"Broker API allows us to build the best trading experience for our users and we are excited to be a part of Alpaca's journey."</p>
+                    <p class="testimonials__item__person">Egem Eraslan, Founder and CEO at Midas</p>
+                </article>
+                
+                <article class="testimonials__item" style="--testimonials-animation-i: 1">
+                    <div class="testimonials__item__logo">
+                        <img src="img/testimonials/gotyme-bank.svg"
+                            alt="GoTyme Bank" />
+                    </div>
+                    <p
+                        class="testimonials__item__quote">"By partnering with Alpaca, we’re bringing global expertise to local customers, ensuring they have the tools to confidently participate in the digital economy."</p>
+                    <p class="testimonials__item__person">Nate Clarke, President and CEO at GoTyme Bank</p>
+                </article>
+                
+                <article class="testimonials__item" style="--testimonials-animation-i: 2">
+                    <div class="testimonials__item__logo">
+                        <img src="img/testimonials/dime.png"
+                            alt="Dime!" />
+                    </div>
+                    <p
+                        class="testimonials__item__quote">"Alpaca's Broker API help our users invest in US markets and keep more money in their pockets."</p>
+                    <p class="testimonials__item__person">Chattrin (Joe) Laksanabunsong, CPO at Dime!</p>
+                </article>
+                
+                <article class="testimonials__item" style="--testimonials-animation-i: 3">
+                    <div class="testimonials__item__logo">
+                        <img src="img/testimonials/composer.svg"
+                            alt="Composer" />
+                    </div>
+                    <p
+                        class="testimonials__item__quote">"Before Alpaca, integrating with a broker would have required a significantly higher amount of dev resources and time. Alpaca's technology has significantly reduced how cumbersome of a process it is."</p>
+                    <p class="testimonials__item__person">Benjamin Rollert, CEO and Co-Founder at Composer</p>
+                </article>
+                
+                <article class="testimonials__item" style="--testimonials-animation-i: 4">
+                    <div class="testimonials__item__logo">
+                        <img src="img/testimonials/woodstock.svg"
+                            alt="Woodstock" />
+                    </div>
+                    <p
+                        class="testimonials__item__quote">"Alpaca has been a great business partner. One of the reasons we chose Alpaca is due to their Local Currency Trading API."</p>
+                    <p class="testimonials__item__person">Brian Yun, Co-Founder at Woodstock</p>
+                </article>
+                
+                <article class="testimonials__item" style="--testimonials-animation-i: 5">
+                    <div class="testimonials__item__logo">
+                        <img src="img/testimonials/ondo.svg"
+                            alt="Ondo Finance" />
+                    </div>
+                    <p
+                        class="testimonials__item__quote">"Working with Alpaca allows us to tokenize US stocks and ETFs with the speed, accessibility, and programmability of blockchain for these global investors."</p>
+                    <p class="testimonials__item__person">Ian De Bode, Chief Strategy Officer at Ondo Finance</p>
+                </article>
+                
+                <article class="testimonials__item" style="--testimonials-animation-i: 6">
+                    <div class="testimonials__item__logo">
+                        <img src="img/testimonials/abyan-capital.svg"
+                            alt="Abyan Capital" />
+                    </div>
+                    <p
+                        class="testimonials__item__quote">"Our partnership with Alpaca has been crucial in making it easier for us to launch our Shariah-compliant trading solutions. Their reliable technical infrastructure and continuous introduction of new features have been instrumental to our success."</p>
+                    <p class="testimonials__item__person">Saleh Alaqeel, Co-Founder at Abyan Capital</p>
+                </article>
+                
+                <article class="testimonials__item" style="--testimonials-animation-i: 7">
+                    <div class="testimonials__item__logo">
+                        <img src="img/testimonials/zad.svg"
+                            alt="ZAD" />
+                    </div>
+                    <p
+                        class="testimonials__item__quote">"There are service providers that tell you, ‘this is what we have, take it or leave it.’ Not Alpaca. They listen to us. They understand the region well. They're helping us offer the best possible products to our clients. I cannot say anything but good things about Alpaca."</p>
+                    <p class="testimonials__item__person">Abdullah Alotaibi, Co-Founder and Deputy CEO of Fintech Brokerage at ZAD</p>
+                </article>
+                
+                <article class="testimonials__item" style="--testimonials-animation-i: 8">
+                    <div class="testimonials__item__logo">
+                        <img src="img/testimonials/quantbase.svg"
+                            alt="Quantbase" />
+                    </div>
+                    <p
+                        class="testimonials__item__quote">"Before Alpaca, companies like ours would likely have undergone the grueling, complex process to become a broker themselves...Alpaca is one of the most important companies in our stack."</p>
+                    <p class="testimonials__item__person">Som Mohapatra, CIO and Co-founder at Quantbase</p>
+                </article>
+                
+                <article class="testimonials__item" style="--testimonials-animation-i: 9">
+                    <div class="testimonials__item__logo">
+                        <img src="img/testimonials/investsky.svg"
+                            alt="Investsky" />
+                    </div>
+                    <p
+                        class="testimonials__item__quote">"We chose to partner with Alpaca for many reasons. Still, we want to highlight Alpaca's ability to differentiate as an API-first company and provide an unparalleled brokerage as a service to InvestSky."</p>
+                    <p class="testimonials__item__person">Turki Alshaikh, Co-Founder at Investsky</p>
+                </article>
+                
+                <article class="testimonials__item" style="--testimonials-animation-i: 10">
+                    <div class="testimonials__item__logo">
+                        <img src="img/testimonials/investlink.svg"
+                            alt="Investlink" />
+                    </div>
+                    <p
+                        class="testimonials__item__quote">"Alpaca offered the APIs, compliance framework, and product suite we needed. They didn’t just sell us a box—they gave us a platform to innovate on. Their team really took the time to understand our market, our users, and our vision, leading to a stronger product."</p>
+                    <p class="testimonials__item__person">Daniyar Nurstultan, CEO and Founder at Investlink</p>
+                </article>
+                
+            </div>
+            <div class="testimonials__items__right">
+                
+                <article class="testimonials__item" style="--testimonials-animation-i: 0">
+                    <div class="testimonials__item__logo">
+                        <img src="img/testimonials/midas.svg"
+                            alt="Midas" />
+                    </div>
+                    <p
+                        class="testimonials__item__quote">"Broker API allows us to build the best trading experience for our users and we are excited to be a part of Alpaca's journey."</p>
+                    <p class="testimonials__item__person">Egem Eraslan, Founder and CEO at Midas</p>
+                </article>
+                
+                <article class="testimonials__item" style="--testimonials-animation-i: 1">
+                    <div class="testimonials__item__logo">
+                        <img src="img/testimonials/gotyme-bank.svg"
+                            alt="GoTyme Bank" />
+                    </div>
+                    <p
+                        class="testimonials__item__quote">"By partnering with Alpaca, we’re bringing global expertise to local customers, ensuring they have the tools to confidently participate in the digital economy."</p>
+                    <p class="testimonials__item__person">Nate Clarke, President and CEO at GoTyme Bank</p>
+                </article>
+                
+                <article class="testimonials__item" style="--testimonials-animation-i: 2">
+                    <div class="testimonials__item__logo">
+                        <img src="img/testimonials/dime.png"
+                            alt="Dime!" />
+                    </div>
+                    <p
+                        class="testimonials__item__quote">"Alpaca's Broker API help our users invest in US markets and keep more money in their pockets."</p>
+                    <p class="testimonials__item__person">Chattrin (Joe) Laksanabunsong, CPO at Dime!</p>
+                </article>
+                
+                <article class="testimonials__item" style="--testimonials-animation-i: 3">
+                    <div class="testimonials__item__logo">
+                        <img src="img/testimonials/composer.svg"
+                            alt="Composer" />
+                    </div>
+                    <p
+                        class="testimonials__item__quote">"Before Alpaca, integrating with a broker would have required a significantly higher amount of dev resources and time. Alpaca's technology has significantly reduced how cumbersome of a process it is."</p>
+                    <p class="testimonials__item__person">Benjamin Rollert, CEO and Co-Founder at Composer</p>
+                </article>
+                
+                <article class="testimonials__item" style="--testimonials-animation-i: 4">
+                    <div class="testimonials__item__logo">
+                        <img src="img/testimonials/woodstock.svg"
+                            alt="Woodstock" />
+                    </div>
+                    <p
+                        class="testimonials__item__quote">"Alpaca has been a great business partner. One of the reasons we chose Alpaca is due to their Local Currency Trading API."</p>
+                    <p class="testimonials__item__person">Brian Yun, Co-Founder at Woodstock</p>
+                </article>
+                
+                <article class="testimonials__item" style="--testimonials-animation-i: 5">
+                    <div class="testimonials__item__logo">
+                        <img src="img/testimonials/ondo.svg"
+                            alt="Ondo Finance" />
+                    </div>
+                    <p
+                        class="testimonials__item__quote">"Working with Alpaca allows us to tokenize US stocks and ETFs with the speed, accessibility, and programmability of blockchain for these global investors."</p>
+                    <p class="testimonials__item__person">Ian De Bode, Chief Strategy Officer at Ondo Finance</p>
+                </article>
+                
+                <article class="testimonials__item" style="--testimonials-animation-i: 6">
+                    <div class="testimonials__item__logo">
+                        <img src="img/testimonials/abyan-capital.svg"
+                            alt="Abyan Capital" />
+                    </div>
+                    <p
+                        class="testimonials__item__quote">"Our partnership with Alpaca has been crucial in making it easier for us to launch our Shariah-compliant trading solutions. Their reliable technical infrastructure and continuous introduction of new features have been instrumental to our success."</p>
+                    <p class="testimonials__item__person">Saleh Alaqeel, Co-Founder at Abyan Capital</p>
+                </article>
+                
+                <article class="testimonials__item" style="--testimonials-animation-i: 7">
+                    <div class="testimonials__item__logo">
+                        <img src="img/testimonials/zad.svg"
+                            alt="ZAD" />
+                    </div>
+                    <p
+                        class="testimonials__item__quote">"There are service providers that tell you, ‘this is what we have, take it or leave it.’ Not Alpaca. They listen to us. They understand the region well. They're helping us offer the best possible products to our clients. I cannot say anything but good things about Alpaca."</p>
+                    <p class="testimonials__item__person">Abdullah Alotaibi, Co-Founder and Deputy CEO of Fintech Brokerage at ZAD</p>
+                </article>
+                
+                <article class="testimonials__item" style="--testimonials-animation-i: 8">
+                    <div class="testimonials__item__logo">
+                        <img src="img/testimonials/quantbase.svg"
+                            alt="Quantbase" />
+                    </div>
+                    <p
+                        class="testimonials__item__quote">"Before Alpaca, companies like ours would likely have undergone the grueling, complex process to become a broker themselves...Alpaca is one of the most important companies in our stack."</p>
+                    <p class="testimonials__item__person">Som Mohapatra, CIO and Co-founder at Quantbase</p>
+                </article>
+                
+                <article class="testimonials__item" style="--testimonials-animation-i: 9">
+                    <div class="testimonials__item__logo">
+                        <img src="img/testimonials/investsky.svg"
+                            alt="Investsky" />
+                    </div>
+                    <p
+                        class="testimonials__item__quote">"We chose to partner with Alpaca for many reasons. Still, we want to highlight Alpaca's ability to differentiate as an API-first company and provide an unparalleled brokerage as a service to InvestSky."</p>
+                    <p class="testimonials__item__person">Turki Alshaikh, Co-Founder at Investsky</p>
+                </article>
+                
+                <article class="testimonials__item" style="--testimonials-animation-i: 10">
+                    <div class="testimonials__item__logo">
+                        <img src="img/testimonials/investlink.svg"
+                            alt="Investlink" />
+                    </div>
+                    <p
+                        class="testimonials__item__quote">"Alpaca offered the APIs, compliance framework, and product suite we needed. They didn’t just sell us a box—they gave us a platform to innovate on. Their team really took the time to understand our market, our users, and our vision, leading to a stronger product."</p>
+                    <p class="testimonials__item__person">Daniyar Nurstultan, CEO and Founder at Investlink</p>
+                </article>
+                
+            </div>
+        </div>
+
+        
+        <div class="testimonials__frost__bot">
+        </div>
+    </div>
+</div>
+<div
+  id="testimonials-disclosure"
+  class="modal"
+  data-modal="testimonials-disclosure"
+>
+  <div class="modal__content">
+    <button class="modal__close" id="modal-close"
+      data-modal-close="testimonials-disclosure">
+      <img src="../img/x.png" alt="Close modal" />
+    </button>
+    <h1>Disclosures</h1>
+    <p>
+      The testimonials presented reflect the experiences of specific individuals and may not be representative of others. Testimonials were provided voluntarily and were not given in exchange for compensation or other benefits.
+    </p>
+  </div>
+</div>
+      </section>
+    </main>
+
+    
+    
+
+
+
+
+<footer class="footi">
+  <div class="footi__container">
+    <ul class="footi__list">
+      
+      
+      <li class="footi__list__item">
+        <div class="footi__list__item__title">Developers</div>
+        <ul class="footi__sublist">
+          
+          <li class="footi__sublist__item">
+            <a
+              class="footi__sublist__item__link"
+              href="https://docs.alpaca.markets/docs/trading-api"
+               target="_blank" rel="noopener noreferrer"
+              >
+              Trading API Docs
+            </a>
+          </li>
+          
+          <li class="footi__sublist__item">
+            <a
+              class="footi__sublist__item__link"
+              href="https://docs.alpaca.markets/docs/about-broker-api"
+               target="_blank" rel="noopener noreferrer"
+              >
+              Broker API Docs
+            </a>
+          </li>
+          
+          <li class="footi__sublist__item">
+            <a
+              class="footi__sublist__item__link"
+              href="https://docs.alpaca.markets/docs/about-market-data-api"
+               target="_blank" rel="noopener noreferrer"
+              >
+              Market Data API Docs
+            </a>
+          </li>
+          
+          <li class="footi__sublist__item">
+            <a
+              class="footi__sublist__item__link"
+              href="https://docs.alpaca.markets/docs/using-oauth2-and-trading-api"
+               target="_blank" rel="noopener noreferrer"
+              >
+              OAuth Docs
+            </a>
+          </li>
+          
+          <li class="footi__sublist__item">
+            <a
+              class="footi__sublist__item__link"
+              href="https://alpaca.markets/slack"
+              >
+              Slack
+            </a>
+          </li>
+          
+          <li class="footi__sublist__item">
+            <a
+              class="footi__sublist__item__link"
+              href="https://forum.alpaca.markets/"
+              >
+              Forum
+            </a>
+          </li>
+          
+          <li class="footi__sublist__item">
+            <a
+              class="footi__sublist__item__link"
+              href="https://alpaca.markets/support/"
+              >
+              Support
+            </a>
+          </li>
+          
+          <li class="footi__sublist__item">
+            <a
+              class="footi__sublist__item__link"
+              href="https://alpaca.markets/learn/"
+              >
+              Learn
+            </a>
+          </li>
+          
+          <li class="footi__sublist__item">
+            <a
+              class="footi__sublist__item__link"
+              href="https://docs.alpaca.markets/docs/sdks-and-tools"
+               target="_blank" rel="noopener noreferrer"
+              >
+              SDKs &amp; Libraries
+            </a>
+          </li>
+          
+          <li class="footi__sublist__item">
+            <a
+              class="footi__sublist__item__link"
+              href="https://github.com/alpacahq/"
+               target="_blank" rel="noopener noreferrer"
+              >
+              GitHub
+            </a>
+          </li>
+          
+          <li class="footi__sublist__item">
+            <a
+              class="footi__sublist__item__link"
+              href="https://status.alpaca.markets/"
+               target="_blank" rel="noopener noreferrer"
+              >
+              API Status
+            </a>
+          </li>
+          
+          <li class="footi__sublist__item">
+            <a
+              class="footi__sublist__item__link"
+              href="/security"
+              >
+              Security
+            </a>
+          </li>
+          
+        </ul>
+      </li>
+      
+      <li class="footi__list__item">
+        <div class="footi__list__item__title">About Us</div>
+        <ul class="footi__sublist">
+          
+          <li class="footi__sublist__item">
+            <a
+              class="footi__sublist__item__link"
+              href="/about-us"
+              >
+              About Alpaca
+            </a>
+          </li>
+          
+          <li class="footi__sublist__item">
+            <a
+              class="footi__sublist__item__link"
+              href="https://alpaca.markets/blog/"
+              >
+              Blog
+            </a>
+          </li>
+          
+          <li class="footi__sublist__item">
+            <a
+              class="footi__sublist__item__link"
+              href="/contact"
+              >
+              Contact Us
+            </a>
+          </li>
+          
+          <li class="footi__sublist__item">
+            <a
+              class="footi__sublist__item__link"
+              href="/hiring"
+              >
+              We&#39;re hiring
+            </a>
+          </li>
+          
+          <li class="footi__sublist__item">
+            <a
+              class="footi__sublist__item__link"
+              href="/newsroom"
+              >
+              Newsroom
+            </a>
+          </li>
+          
+        </ul>
+      </li>
+      
+      <li class="footi__list__item">
+        <div class="footi__list__item__title">Disclosures</div>
+        <ul class="footi__sublist">
+          
+          <li class="footi__sublist__item">
+            <a
+              class="footi__sublist__item__link"
+              href="/disclosures"
+              >
+              Disclosure Library
+            </a>
+          </li>
+          
+          <li class="footi__sublist__item">
+            <a
+              class="footi__sublist__item__link"
+              href="https://files.alpaca.markets/disclosures/library/FormCRS.pdf"
+               target="_blank" rel="noopener noreferrer"
+              >
+              Form CRS
+            </a>
+          </li>
+          
+          <li class="footi__sublist__item">
+            <a
+              class="footi__sublist__item__link"
+              href="https://files.alpaca.markets/disclosures/library/FormCRSConvStrtrs.pdf"
+               target="_blank" rel="noopener noreferrer"
+              >
+              Form CRS Responses to Conversation Starters
+            </a>
+          </li>
+          
+          <li class="footi__sublist__item">
+            <a
+              class="footi__sublist__item__link"
+              href="https://s3.amazonaws.com/files.alpaca.markets/disclosures/PrivacyPolicy.pdf"
+               target="_blank" rel="noopener noreferrer"
+              >
+              Privacy Policy
+            </a>
+          </li>
+          
+          <li class="footi__sublist__item">
+            <a
+              class="footi__sublist__item__link"
+              href="https://s3.amazonaws.com/files.alpaca.markets/disclosures/CookiePolicy.pdf"
+               target="_blank" rel="noopener noreferrer"
+              >
+              Cookie Policy
+            </a>
+          </li>
+          
+          <li class="footi__sublist__item">
+            <a
+              class="footi__sublist__item__link"
+              href="https://s3.amazonaws.com/files.alpaca.markets/disclosures/library/TermsAndConditions.pdf"
+               target="_blank" rel="noopener noreferrer"
+              >
+              Terms &amp; Conditions
+            </a>
+          </li>
+          
+        </ul>
+      </li>
+      
+      
+    </ul>
+
+    <ul class="footi__social">
+      
+      
+      <li class="footi__social__item">
+        <a
+          class="footi__social__item__link"
+          href="https://twitter.com/AlpacaHQ"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="X / Twitter">
+          <svg width='17' height='17' viewBox='0 0 17 17' fill='none'
+        xmlns='http://www.w3.org/2000/svg'>
+        <path
+          d='M5.39209 0.149658L5.43701 0.215088L9.36572 5.93384L14.2974 0.202393L14.3423 0.149658H16.1187L15.9058 0.397705L10.1548 7.0813L16.4253 16.2073L16.5864 16.4417H11.563L11.519 16.3772L7.36182 10.3284L2.14795 16.3899L2.10303 16.4417H0.32666L0.540527 16.1936L6.57373 9.17993L0.529785 0.38501L0.368652 0.149658H5.39209ZM7.57959 8.2981L8.19873 9.18286L12.3696 15.1497H14.1235L9.12256 7.99536L8.50342 7.1106L4.57373 1.4895H2.81982L7.57959 8.2981Z'
+          fill='#454545' stroke='#454545' stroke-width='0.3' />
+      </svg>
+        </a>
+      </li>
+      
+      <li class="footi__social__item">
+        <a
+          class="footi__social__item__link"
+          href="https://www.linkedin.com/company/9300556/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="LinkedIn">
+          <svg width='19' height='19' viewBox='0 0 19 19'
+        fill='none'><title>LinkedIn</title><path fill-rule='evenodd'
+          clip-rule='evenodd'
+          d='M2.28119 4.5846C1.02187 4.5846 0 3.54129 0 2.2817C0 1.0221 1.02187 0 2.28119 0C3.5405 0 4.56237 1.0221 4.56237 2.2817C4.56237 3.54129 3.5405 4.5846 2.28119 4.5846ZM4.25285 19H0.313769V6.31496H4.25285V19ZM15.0652 19H18.9958H19V12.0319C19 8.6221 18.2665 5.99687 14.2807 5.99687C12.3642 5.99687 11.0794 7.04866 10.5537 8.04531H10.4985V6.31496H6.7206V19H10.6554V12.719C10.6554 11.065 10.9692 9.46607 13.0172 9.46607C15.0355 9.46607 15.0652 11.3533 15.0652 12.825V19Z'
+          fill='#454545' /></svg>
+        </a>
+      </li>
+      
+      <li class="footi__social__item">
+        <a
+          class="footi__social__item__link"
+          href="https://github.com/alpacahq"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="GitHub">
+          <svg width='19' height='19' viewBox='0 0 98 96'
+        xmlns='http://www.w3.org/2000/svg'><title>GitHub</title><path
+          fill-rule='evenodd' clip-rule='evenodd'
+          d='M48.854 0C21.839 0 0 22 0 49.217c0 21.756 13.993 40.172 33.405 46.69 2.427.49 3.316-1.059 3.316-2.362 0-1.141-.08-5.052-.08-9.127-13.59 2.934-16.42-5.867-16.42-5.867-2.184-5.704-5.42-7.17-5.42-7.17-4.448-3.015.324-3.015.324-3.015 4.934.326 7.523 5.052 7.523 5.052 4.367 7.496 11.404 5.378 14.235 4.074.404-3.178 1.699-5.378 3.074-6.6-10.839-1.141-22.243-5.378-22.243-24.283 0-5.378 1.94-9.778 5.014-13.2-.485-1.222-2.184-6.275.486-13.038 0 0 4.125-1.304 13.426 5.052a46.97 46.97 0 0 1 12.214-1.63c4.125 0 8.33.571 12.213 1.63 9.302-6.356 13.427-5.052 13.427-5.052 2.67 6.763.97 11.816.485 13.038 3.155 3.422 5.015 7.822 5.015 13.2 0 18.905-11.404 23.06-22.324 24.283 1.78 1.548 3.316 4.481 3.316 9.126 0 6.6-.08 11.897-.08 13.526 0 1.304.89 2.853 3.316 2.364 19.412-6.52 33.405-24.935 33.405-46.691C97.707 22 75.788 0 48.854 0z'
+          fill='#454545' /></svg>
+        </a>
+      </li>
+      
+      <li class="footi__social__item">
+        <a
+          class="footi__social__item__link"
+          href="https://alpaca.markets/slack"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Slack">
+          <svg width='19' height='19' viewBox='0 0 19 19'
+        fill='none'><title>Slack</title><path fill-rule='evenodd'
+          clip-rule='evenodd'
+          d='M16.9718 9.13776C17.7818 8.87477 18.6597 9.30318 18.9227 10.1091C19.1856 10.9151 18.7573 11.7931 17.9515 12.0476L16.0261 12.6881L16.6919 14.6817C16.9506 15.4919 16.5265 16.3657 15.7165 16.6287C14.8131 16.8875 14.0158 16.3742 13.7656 15.6574L13.0998 13.6637L9.13021 14.9914L9.79604 16.985C10.0547 17.7952 9.63064 18.669 8.82061 18.932C7.91728 19.1907 7.11997 18.6775 6.86975 17.9606L6.20391 15.967C5.80795 16.0987 5.48367 16.2081 5.21587 16.2985C4.17283 16.6504 3.98633 16.7134 3.75686 16.6796C3.14191 16.6542 2.54393 16.2512 2.33188 15.6361C2.07318 14.8302 2.50152 13.9522 3.30731 13.6892L5.23272 13.0487L3.9477 9.23107C3.55174 9.36279 3.22747 9.47221 2.95967 9.56257C1.91662 9.91451 1.73011 9.97744 1.50064 9.94369C0.885699 9.91824 0.287717 9.51527 0.0756672 8.90022C-0.183034 8.09004 0.241066 7.21623 1.0511 6.95324L2.97227 6.31698L2.30643 4.32335C2.04773 3.51317 2.47183 2.63937 3.28186 2.37638C4.0919 2.11339 4.96978 2.5418 5.23272 3.34774L5.89856 5.34137L9.85966 4.01794L9.19382 2.02431C8.93512 1.21413 9.35922 0.340327 10.1693 0.0773372C10.9793 -0.185653 11.8572 0.242766 12.1201 1.0487L12.7859 3.04233L14.7114 2.40183C15.5214 2.13884 16.3993 2.56726 16.6622 3.37319C16.9209 4.18337 16.4968 5.05717 15.6868 5.32016L13.7614 5.96067L15.0464 9.77826L16.9718 9.13776ZM6.86127 8.28516L8.14629 12.1112L12.1116 10.7836L10.8266 6.95749L6.86127 8.28516Z'
+          fill='#454545' /></svg>
+        </a>
+      </li>
+      
+      
+    </ul>
+
+    <section class="footi__disclosures">
+      <a href="/" class="footi__logo">
+        <svg width="89" height="25" viewBox="0 0 89 25" fill="none"
+          xmlns="http://www.w3.org/2000/svg">
+          <title>Alpaca</title>
+          <desc>http://alpaca.markets/</desc>
+          <path class="footi__logo__text"
+            d="M40.583 18.3716L39.7605 15.9376H34.4966L33.6741 18.3716H31.2798L35.8309 5.36523H38.4262L42.9773 18.3716H40.583ZM35.1546 13.9309H39.1025L37.1651 8.17089H37.092L35.1546 13.9309Z"
+            fill="black" />
+          <path class="footi__logo__text"
+            d="M44.2587 18.3716V5.36523H46.452V18.3716H44.2587Z"
+            fill="black" />
+          <path class="footi__logo__text"
+            d="M53.6686 9.24857C54.814 9.24857 55.7644 9.68211 56.5198 10.5492C57.2875 11.4163 57.6713 12.5435 57.6713 13.9309C57.6713 15.3058 57.2875 16.4268 56.5198 17.2939C55.7522 18.161 54.8018 18.5946 53.6686 18.5946C53.0837 18.5946 52.5537 18.4769 52.0784 18.2415C51.6032 17.9938 51.2499 17.6779 51.0184 17.2939H50.9635V22.5336H48.7702V9.47153H50.7625L50.8539 10.6049H50.927C51.1585 10.1962 51.524 9.86792 52.0236 9.62018C52.5232 9.37244 53.0715 9.24857 53.6686 9.24857ZM53.1568 16.6065C53.8392 16.6065 54.3875 16.3649 54.8018 15.8818C55.2282 15.3987 55.4415 14.7484 55.4415 13.9309C55.4415 13.1009 55.2282 12.4444 54.8018 11.9613C54.3875 11.4782 53.8392 11.2367 53.1568 11.2367C52.5354 11.2367 52.0114 11.4411 51.5849 11.8498C51.1707 12.2462 50.9635 12.7355 50.9635 13.3177V14.5254C50.9635 15.1076 51.1707 15.6031 51.5849 16.0119C52.0114 16.4083 52.5354 16.6065 53.1568 16.6065Z"
+            fill="black" />
+          <path class="footi__logo__text"
+            d="M65.9264 9.47153H67.9186V18.3716H65.9264L65.8167 17.2382H65.7619C65.5182 17.647 65.1466 17.9752 64.647 18.223C64.1596 18.4707 63.6174 18.5946 63.0203 18.5946C61.8749 18.5946 60.9184 18.161 60.1508 17.2939C59.3831 16.4268 58.9993 15.3058 58.9993 13.9309C58.9993 12.5559 59.3831 11.4349 60.1508 10.5678C60.9184 9.68831 61.8749 9.24857 63.0203 9.24857C63.6174 9.24857 64.1596 9.37244 64.647 9.62018C65.1466 9.86792 65.5182 10.1962 65.7619 10.6049H65.8167L65.9264 9.47153ZM65.7254 14.5254V13.3177C65.7254 12.7355 65.5121 12.2462 65.0856 11.8498C64.6714 11.4411 64.1474 11.2367 63.5138 11.2367C62.8436 11.2367 62.2953 11.4782 61.8688 11.9613C61.4424 12.4444 61.2291 13.1009 61.2291 13.9309C61.2291 14.7484 61.4424 15.3987 61.8688 15.8818C62.2953 16.3649 62.8436 16.6065 63.5138 16.6065C64.1474 16.6065 64.6714 16.4083 65.0856 16.0119C65.5121 15.6031 65.7254 15.1076 65.7254 14.5254Z"
+            fill="black" />
+          <path class="footi__logo__text"
+            d="M74.2002 18.5946C72.8964 18.5946 71.8241 18.161 70.9834 17.2939C70.1548 16.4268 69.7405 15.3058 69.7405 13.9309C69.7405 12.5559 70.1548 11.4349 70.9834 10.5678C71.8241 9.68831 72.9025 9.24857 74.2185 9.24857C75.3273 9.24857 76.2656 9.55824 77.0332 10.1776C77.8009 10.7846 78.2639 11.6021 78.4223 12.6302L76.2107 12.9833C76.1254 12.4506 75.8939 12.0295 75.5162 11.7198C75.1506 11.3977 74.712 11.2367 74.2002 11.2367C73.5544 11.2367 73.0183 11.4844 72.5918 11.9799C72.1775 12.463 71.9704 13.1133 71.9704 13.9309C71.9704 14.7484 72.1775 15.3987 72.5918 15.8818C73.0183 16.3649 73.5605 16.6065 74.2185 16.6065C74.7302 16.6065 75.175 16.4578 75.5527 16.1605C75.9426 15.8508 76.1863 15.4297 76.2838 14.897L78.4223 15.2501C78.2639 16.2534 77.7948 17.0648 77.0149 17.6841C76.2351 18.2911 75.2968 18.5946 74.2002 18.5946Z"
+            fill="black" />
+          <path class="footi__logo__text"
+            d="M86.5156 9.47153H88.5078V18.3716H86.5156L86.4059 17.2382H86.3511C86.1074 17.647 85.7358 17.9752 85.2362 18.223C84.7488 18.4707 84.2065 18.5946 83.6095 18.5946C82.4641 18.5946 81.5076 18.161 80.7399 17.2939C79.9723 16.4268 79.5885 15.3058 79.5885 13.9309C79.5885 12.5559 79.9723 11.4349 80.7399 10.5678C81.5076 9.68831 82.4641 9.24857 83.6095 9.24857C84.2065 9.24857 84.7488 9.37244 85.2362 9.62018C85.7358 9.86792 86.1074 10.1962 86.3511 10.6049H86.4059L86.5156 9.47153ZM86.3145 14.5254V13.3177C86.3145 12.7355 86.1013 12.2462 85.6748 11.8498C85.2605 11.4411 84.7366 11.2367 84.103 11.2367C83.4328 11.2367 82.8845 11.4782 82.458 11.9613C82.0315 12.4444 81.8183 13.1009 81.8183 13.9309C81.8183 14.7484 82.0315 15.3987 82.458 15.8818C82.8845 16.3649 83.4328 16.6065 84.103 16.6065C84.7366 16.6065 85.2605 16.4083 85.6748 16.0119C86.1013 15.6031 86.3145 15.1076 86.3145 14.5254Z"
+            fill="black" />
+          <path
+            d="M13.3774 25C20.281 25 25.8774 19.4036 25.8774 12.5C25.8774 5.59644 20.281 0 13.3774 0C6.47388 0 0.877441 5.59644 0.877441 12.5C0.877441 19.4036 6.47388 25 13.3774 25Z"
+            fill="#FCD72B" />
+          <mask id="mask0_820_26366" style="mask-type:alpha"
+            maskUnits="userSpaceOnUse" x="0" y="0" width="26"
+            height="25">
+            <path
+              d="M13.3774 25C20.281 25 25.8774 19.4036 25.8774 12.5C25.8774 5.59644 20.281 0 13.3774 0C6.47388 0 0.877441 5.59644 0.877441 12.5C0.877441 19.4036 6.47388 25 13.3774 25Z"
+              fill="black" />
+          </mask>
+          <g mask="url(#mask0_820_26366)">
+            <path
+              class="footi__logo__alpaca"
+              d="M18.2035 23.6534C18.0193 23.6534 17.8427 23.5803 17.7124 23.45C17.5822 23.3198 17.509 23.1432 17.509 22.959V10.3895C17.5093 9.79006 17.36 9.19998 17.0748 8.67268C16.7897 8.14538 16.3775 7.69749 15.8757 7.36954C16.0301 7.11689 16.1143 6.82769 16.1198 6.53167C16.1253 6.23566 16.0519 5.94352 15.9071 5.6853C15.7622 5.42709 15.5512 5.21211 15.2957 5.06249C15.0403 4.91286 14.7495 4.83399 14.4535 4.83398V6.22287H14.4301C14.3645 5.83452 14.1634 5.48196 13.8626 5.22772C13.5618 4.97348 13.1807 4.83399 12.7868 4.83398V6.77843H12.2313V6.78176C11.4089 6.81741 10.632 7.16921 10.0627 7.76376C9.49341 8.35832 9.17565 9.14971 9.17571 9.97287C9.17571 9.97787 9.17571 9.98287 9.17571 9.98787L7.30737 11.1957C7.43299 11.9782 7.83333 12.6904 8.43657 13.2044C9.03981 13.7185 9.69537 14.0008 10.4879 14.0007C10.5185 14.0007 10.5479 14.0007 10.5779 14.0007L9.45348 25.834L17.4396 26.3895L17.8563 25.3479L25.8385 25.0701V23.6534H18.2035Z"
+              fill="white" />
+            <path
+              d="M10.9466 10.5631C10.9468 10.4619 10.987 10.3649 11.0586 10.2934C11.1301 10.2218 11.2271 10.1815 11.3283 10.1814H12.4394C12.4394 10.384 12.3589 10.5784 12.2157 10.7217C12.0724 10.8649 11.8781 10.9454 11.6755 10.9454H10.9116L10.9466 10.5631Z"
+              fill="#FCD72B" />
+          </g>
+        </svg>
+      </a>
+      <p>
+        © 2026 Alpaca Securities LLC (dba "Alpaca Clearing") All Rights Reserved.
+        
+        <br />
+        © 2026 Alpaca Crypto LLC All rights reserved.
+        
+        <br />
+        © 2026 AlpacaDB, Inc. All rights reserved.
+        <br /><br />
+        Securities brokerage services are provided by Alpaca Clearing, member
+        <a href="https://www.finra.org/" target="_blank"
+          rel="noreferrer">FINRA</a>/<a
+          href="https://www.sipc.org/"
+          target="_blank" rel="noreferrer">SIPC</a>, a wholly-owned subsidiary
+        of AlpacaDB, Inc. Technology and services are offered by AlpacaDB, Inc.
+        <br /><br />
+        Options trading is not suitable for all investors due to its inherent
+        high risk, which can potentially result in significant losses. Please
+        read <a
+          href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document"
+          target="_blank" rel="noreferrer">Characteristics and Risks of
+          Standardized Options</a> before investing in options.
+        
+        <br /><br />
+        Cryptocurrency services are made available by Alpaca Crypto LLC
+        ("Alpaca Crypto"), a FinCEN registered money services business (NMLS #
+        2160858), and a wholly-owned subsidiary of AlpacaDB, Inc. Alpaca Crypto
+        is not a member of SIPC or FINRA. Cryptocurrencies are not stocks and
+        your cryptocurrency investments are not protected by either FDIC or
+        SIPC.
+        <br /><br />
+        Cryptocurrency is highly speculative in nature, involves a high degree
+        of risks, such as volatile market price swings, market manipulation,
+        flash crashes, and cybersecurity risks. Cryptocurrency regulations are
+        continuously evolving, and it is your responsibility to understand and
+        abide by them. Cryptocurrency trading can lead to large, immediate and
+        permanent loss of financial value. You should have appropriate knowledge
+        and experience before engaging in cryptocurrency trading. For additional
+        information, please click <a
+          href="https://files.alpaca.markets/disclosures/library/CryptoRiskDisclosures.pdf"
+          target="_blank" rel="noreferrer">here</a>.
+        
+      </p>
+    </section>
+  </div>
+
+  <script type="text/javascript">
+    _linkedin_partner_id = "3289932";
+    window._linkedin_data_partner_ids = window._linkedin_data_partner_ids || [];
+    window._linkedin_data_partner_ids.push(_linkedin_partner_id);
+  </script>
+  <script type="text/javascript">
+    (function () {
+      var s = document.getElementsByTagName("script")[0];
+      var b = document.createElement("script");
+      b.type = "text/javascript";
+      b.async = true;
+      b.src = "https://snap.licdn.com/li.lms-analytics/insight.min.js";
+      s.parentNode.insertBefore(b, s);
+    })();
+  </script>
+  <noscript>
+    <img height="1" width="1" style="display: none" alt
+      src="https://px.ads.linkedin.com/collect/?pid=3289932&fmt=gif" />
+  </noscript>
+</footer>
+
+<div id="disclosureModal" class="modal" data-modal="disclosures">
+  <div class="modal__content disclosure-modal-content">
+    <button class="modal__close" id="close"
+      data-modal-close="disclosures"><img src="../img/x.png"
+        alt="Close modal" /></button>
+    <h1>Disclosures</h1>
+    <div class="disclosureModal__body">
+      <div class="footer__description">
+        <p>
+          Brokerage services are provided by Alpaca Clearing,
+          member <a href="https://www.finra.org/"
+            target="_blank">FINRA</a>/<a
+            href="https://www.sipc.org/"
+            target="_blank">SIPC</a>, a wholly-owned subsidiary of
+          AlpacaDB, Inc.
+        </p>
+        <p>Technology and services are offered by AlpacaDB, Inc.</p>
+        <p>
+          Brokerage services are provided to customers who can write
+          automated
+          investment code and self-direct their own investments.
+          Alpaca
+          brokerage services are only provided to customers who agree
+          to
+          electronically sign agreements and agree to receive
+          messages,
+          confirmations, and statements electronically.
+          <a href="https://docs.alpaca.markets/docs/about-alpaca"
+            rel="noopener noreferrer" target="_blank">Is Alpaca
+            right for me?</a>
+        </p>
+        <p>
+          
+          This is not an offer, solicitation of an offer, or advice to
+          buy or
+          sell securities or cryptocurrencies, or open a brokerage
+          account or
+          cryptocurrency account in any jurisdiction where
+          Alpaca Clearing or Alpaca Crypto respectively, are not
+          registered or licensed, as applicable.
+          
+        </p>
+        <p>
+          The Paper Trading API is offered by AlpacaDB, Inc. and does
+          not
+          require real money or permit a user to transact in real
+          securities
+          in the market. Providing use of the Paper Trading API is not
+          an
+          offer or solicitation to buy or sell securities, securities
+          derivative or futures products of any kind, or any type of
+          trading
+          or investment advice, recommendation or strategy, given or
+          in any
+          manner endorsed by AlpacaDB, Inc. or any AlpacaDB, Inc.
+          affiliate
+          and the information made available through the Paper Trading
+          API is
+          not an offer or solicitation of any kind in any jurisdiction
+          where
+          AlpacaDB, Inc. or any AlpacaDB, Inc. affiliate
+          (collectively, "Alpaca") is not authorized to
+          do business.
+        </p>
+        <p>
+          You should know that the use or granting of any third party
+          access
+          to your account information or place transactions in your
+          account at
+          your direction is solely at your risk. Alpaca does not
+          warrant
+          against loss of use or any direct, indirect or consequential
+          damages
+          or losses to you caused by your assent, expressed or
+          implied, to a
+          third party accessing your account or information, including
+          access
+          provided through any other third party apps, systems, or
+          sites.
+        </p>
+        <p>
+          Market prices, data and other information available through
+          Alpaca
+          are not warranted as to completeness or accuracy and are
+          subject to
+          change without notice.
+          <em>System response and account access times may vary due to
+            a
+            variety of factors, including trading volumes, market
+            conditions,
+            system performance, and other factors.</em>
+          A more complete description of the impact these factors may
+          have can
+          be found in our
+          <a
+            href="https://alpaca.markets/learn/risks-of-automated-trading-systems/"
+            target="_blank">risks of
+            automated trading systems section</a>.
+        </p>
+        <p>
+          All investments involve risk and the past performance of a
+          security,
+          or financial product does not guarantee future results or
+          returns.
+          Keep in mind that while diversification may help spread risk
+          it does
+          not assure a profit, or protect against loss, in a down
+          market.
+          There is always the potential of losing money when you
+          invest in
+          securities, or other financial products. Investors should
+          consider
+          their investment objectives and risks carefully before
+          investing.
+        </p>
+        <p>
+          There are risks unique to automated trading algorithms that
+          you
+          should know about and plan for. You should setup a method or
+          system
+          of continuous monitoring or alerting to let you know if
+          there is a
+          mechanical failure, such as connectivity issues, power loss,
+          a
+          computer crash, or system quirk. You should also monitor for
+          instances where your automated trading system experiences
+          anomalies
+          that could result in errant, missing, or duplicated orders.
+          A more
+          complete description of these and other risks can be found
+          in our
+          <a
+            href="https://alpaca.markets/learn/risks-of-automated-trading-systems/"
+            target="_blank">FAQ section.</a>
+        </p>
+        <p>
+          Conditional orders may have increased risk as a result of
+          their
+          reliance on trigger processing, market data, and other
+          internal and
+          external systems. Such orders are not sent to the market
+          until
+          specified conditions are met. During that time, issues such
+          as
+          system outages with downstream technologies or third parties
+          may
+          occur. Conditional orders triggering near the market close
+          may fail
+          to execute that day. Furthermore, our executing partner may
+          impose
+          controls on conditional orders to limit erroneous trades
+          triggering
+          downstream orders. Alpaca Clearing may not always be made
+          aware of
+          such changes to external controls immediately, which may
+          lead to
+          some conditional orders not being executed. As such, it is
+          important
+          to monitor conditional orders for reasonability. Conditional
+          orders
+          are “Not Held” orders whose execution instructions are on a
+          best
+          efforts basis upon being triggered. Furthermore, conditional
+          orders
+          may be subject to the increased risks of stop orders and
+          market
+          orders outlined above. Given the increased potential risk of
+          using
+          conditional orders, the client agrees that Alpaca Clearing
+          cannot
+          be held responsible for losses, damages, or missed
+          opportunity costs
+          associated with market data problems, systems issues, and
+          user
+          error, among other factors. By using conditional orders the
+          client
+          understands and accepts the risks outlined above. Alpaca
+          Clearing
+          encourages leveraging the use of Paper accounts to become
+          more
+          comfortable with the intricacies associated with these
+          orders.
+        </p>
+        <p>
+          ETFs can entail risks similar to direct stock ownership,
+          including
+          market, sector, or industry risks. Some ETFs may involve
+          international risk, currency risk, commodity risk, and
+          interest rate
+          risk. Trading prices may not reflect the net asset value of
+          the
+          underlying securities.
+        </p>
+        <p>
+          All accounts are opened as limited purpose margin accounts.
+          You should know that
+          margin trading involves interest charges and risks,
+          including the
+          potential to lose more than deposited or the need to deposit
+          additional collateral in a falling market. Before using
+          margin,
+          customers must determine whether this type of trading
+          strategy is
+          right for them given their specific investment objectives,
+          experience, risk tolerance, and financial situation. For
+          more
+          information please see
+          <a
+            href="https://files.alpaca.markets/disclosures/library/MarginDiscStmt.pdf"
+            target="_blank">Alpaca's
+            Margin Disclosure Statement</a>
+          and
+          <a
+            href="https://files.alpaca.markets/disclosures/library/AcctAppMarginAndCustAgmt.pdf"
+            target="_blank">Margin Agreement.</a>
+          These disclosures contain information on Alpaca Clearing's
+          lending policies,
+          interest charges, and the risks associated with margin
+          accounts.
+        </p>
+        <p>
+          Any fee you pay is based on the specific transaction and not
+          the value of your account.
+          In general, we do not charge a commission for trades.
+          However, certain arrangements
+          with authorized business partners may preclude commission
+          free trades by Alpaca Clearing.
+          If your account is established via an authorized business
+          partner,
+          please refer to the fee schedule provided through your
+          authorized partner’s website or platform.
+          Customers of Alpaca Clearing should refer to the
+          <a
+            href="https://files.alpaca.markets/disclosures/library/BrokFeeSched.pdf">Alpaca
+            Clearing Brokerage Fee
+            Schedule</a>.
+          Please ensure you review the fees and costs identified on
+          any confirmations and statements you receive.
+        </p>
+        
+        <p>
+          Cryptocurrency is highly speculative in nature, involves a
+          high
+          degree of risks, such as volatile market price swings,
+          market
+          manipulation, flash crashes, and cybersecurity risks.
+          Cryptocurrency
+          is not regulated or is lightly regulated in most countries.
+          Cryptocurrency trading can lead to large, immediate and
+          permanent
+          loss of financial value. You should have appropriate
+          knowledge and
+          experience before engaging in cryptocurrency trading. For
+          additional
+          information please click
+          <a
+            href="https://files.alpaca.markets/disclosures/library/CryptoRiskDisclosures.pdf"
+            target="_blank">here.</a>
+        </p>
+        <p>
+          Cryptocurrency services are made available by Alpaca Crypto,
+          a FinCEN registered money services business (NMLS #
+          2160858),
+          and a wholly-owned subsidiary of AlpacaDB, Inc. Alpaca
+          Crypto
+          is not a member of SIPC or FINRA. Cryptocurrencies are not
+          stocks and your cryptocurrency investments are not protected
+          by
+          either FDIC or SIPC.
+          Please see the <a href="/disclosures">Disclosure Library</a>
+          for more information.
+        </p>
+        
+        <p>&copy; 2026 Alpaca Securities LLC (dba "Alpaca Clearing") All Rights
+          Reserved.</p>
+        
+        <p>&copy; 2026 Alpaca Crypto LLC All rights reserved.</p>
+        
+        <p>&copy; 2026 AlpacaDB, Inc. All rights reserved.</p>
+      </div>
+    </div>
+  </div>
+</div>
+<div
+  id="disclosureCommissionsModal"
+  class="modal"
+  data-modal="commission-disclosure">
+  <div class="modal__content commission-disclosure">
+    <button class="modal__close" id="modal-close"
+      data-modal-close="commission-disclosure">
+      <img src="../img/x.png" alt="Close modal" />
+    </button>
+
+    <h1>Commissions Disclosure</h1>
+      <p>
+        Commission-free trading is available to Alpaca's retail customers. Commission-free trading means that there are no commission charges for Alpaca self-directed individual cash brokerage accounts that trade U.S.-listed securities and options through an API. However, certain arrangements with authorized business partners or the use of the Elite Smart Router as part of the Alpaca Elite offering may preclude commission free trades by Alpaca Clearing. Please refer to the <a href="https://files.alpaca.markets/disclosures/library/BrokFeeSched.pdf" target="_blank">Brokerage Fee Schedule</a> for more information. Relevant regulatory fees may apply.  Alpaca reserves the right to charge additional fees if it is determined that order flow is non-retail in nature.
+      </p>
+  </div>
+</div>
+
+    <script src="js/main.min.js?b68efcf5d29d3d2d24b30d060434a126"></script>
+    <script
+      src="js/glide.min.js?de9b93e271b99391ff0d096ce5ae73a5"></script>
+    <script
+      src="js/animated-code-box/index.min.js?0e760d68f6847b809f7075e19d6120a5"></script>
+    <script nomodule
+      src="js/animated-code-box/index.nomodule.min.js?aa4028e7465ce73fd0d3ce134cd87b8c"></script>
+    <script
+      src="js/homepage/index.js?00427c49cc070b4fa003f18a7d923516"></script>
+
+    
+     <!-- Twitter universal website tag code -->
+ <script>
+!function (e, t, n, s, u, a) {
+    e.twq || (s = e.twq = function () {
+    s.exe ? s.exe.apply(s, arguments) : s.queue.push(arguments);
+    }, s.version = '1.1', s.queue = [], u = t.createElement(n), u.async = !0, u.src = '//static.ads-twitter.com/uwt.js',
+    a = t.getElementsByTagName(n)[0], a.parentNode.insertBefore(u, a))
+}(window, document, 'script');
+// Insert Twitter Pixel ID and Standard Event data below
+twq('init', 'o0b5r');
+twq('track', 'PageView');
+</script>
+<!-- End Twitter universal website tag code -->
+
+    
+    <div
+  id="cookie-policy-banner"
+  style="
+    font-family: 'BROmega', sans-serif; 
+    align-items: baseline;
+    background: rgb(43, 55, 59);
+    color: white;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    left: 0px;
+    position: fixed;
+    width: 100%;
+    z-index: 999;
+    bottom: 0px;
+  "
+>
+  <div style="flex: 1 0 300px; margin: 15px">
+    Alpaca and selected third parties use cookies on this website as specified
+    in the <a
+      href="https://files.alpaca.markets/disclosures/CookiePolicy.pdf"
+      class="Link-sc-14d6pce-0 wvoiB"
+      style="color: rgb(252, 211, 5)"
+      >cookie policy</a
+    >. You accept the use of these cookies or other identifiers by pressing
+    'Accept', closing this notice, or logging into your account.
+  </div>
+  <div>
+    <button
+      id="rcc-confirm-button"
+      aria-label="Accept cookies"
+      style="
+        background: rgb(255, 212, 45);
+        border: 0px;
+        border-radius: 0px;
+        box-shadow: none;
+        color: rgb(78, 80, 59);
+        cursor: pointer;
+        flex: 0 0 auto;
+        padding: 5px 10px;
+        margin: 15px 7em 15px 15px;
+        font-size: 13px;
+      "
+    >
+      Accept
+    </button>
+  </div>
+</div>
+<script src="/js/cookie-banner.js"></script>
+
+    
+    
+<script src="/js/hubspot.js?7225d7d4d013178c13aa40ea3d31bc32"></script>
+
+<script async defer id="hs-script-loader" src="//js.hs-scripts.com/7664709.js" type="text/javascript"></script>
+
+    
+    <!-- Structured Data -->
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "url": "https://alpaca.markets",
+    "logo": "https://alpaca.markets/static/images/email/logo-plain.png",
+    "name": "Alpaca Markets",
+    "legalName": "AlpacaDB, Inc.",
+    "description": "Alpaca is a modern platform for trading. Alpaca's API is the interface for your trading algorithms, bots, or applications to communicate with Alpaca''s brokerage and other services.",
+    "image": "https://alpaca.markets/static/images/meta-image-homepage.png",
+    "award": "Best API - POST/CON 2024",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "3 East Third Ave Suite 214",
+      "addressLocality": "San Mateo",
+      "addressRegion": "California",
+      "postalCode": "94401",
+      "addressCountry": "US"
+    },
+    "telephone": "+1-669-257-2221",
+    "email": "support@alpaca.markets",
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "email": "support@alpaca.markets",
+      "url": "https://docs.alpaca.markets",
+      "contactType": "Technical Support",
+      "availableLanguage": "English"
+    },
+    "sameAs": [
+      "http://www.facebook.com/alpacahq",
+      "https://twitter.com/alpacahq",
+      "https://www.linkedin.com/company/9300556/"
+    ]
+  }
+</script>
+<script type="application/ld+json">
+  {
+    "@context": "http://schema.org",
+    "@type": "WebAPI",
+    "name": "Alpaca API",
+    "description": "The official docs for Alpaca's suite of developer-first APIs.",
+    "award": "Best API - POST/CON 2024",
+    "documentation": "https://docs.alpaca.markets/",
+    "url": "https://docs.alpaca.markets/",
+    "logo": "https://alpaca.markets/static/images/email/logo-plain.png",
+    "image": "https://alpaca.markets/static/images/meta-image-homepage.png",
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "email": "support@alpaca.markets",
+      "url": "https://docs.alpaca.markets",
+      "contactType": "Technical Support",
+      "availableLanguage": "English"
+    },
+    "sameAs": [
+      "https://github.com/alpacahq"
+    ],
+    "provider": {
+      "@type": "Organization",
+      "name": "Alpaca Markets",
+      "legalName": "AlpacaDB, Inc.",
+      "url": "https://alpaca.markets",
+      "logo": "https://alpaca.markets/static/images/email/logo-plain.png",
+      "description": "Alpaca is a modern platform for trading. Alpaca's API is the interface for your trading algorithms, bots, or applications to communicate with Alpaca''s brokerage and other services.",
+      "image": "https://alpaca.markets/static/images/meta-image-homepage.png"
+    }
+  }
+</script>
+
+  </body>
+
+</html>

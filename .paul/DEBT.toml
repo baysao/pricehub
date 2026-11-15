@@ -1,0 +1,46 @@
+# .paul/DEBT.toml — the debt store for this project.
+#
+# A SET with state, not a log: a row is edited in place, so every discharge is a
+# diff. Contrast `.paul/ledger.toml`, which is append-only.
+#
+# Written by: apply-phase deviations, unify-phase reconciliation, verify-work UAT.
+# Read by:    ~/.agents/paul-framework/scripts/debt.py at the gates PAUL passes.
+#
+# status: open | done | dropped     (overdue/scheduled/waiting are COMPUTED)
+# Schema: @src/templates/DEBT.toml.md
+
+[[debt]]
+id = "DEBT-001"
+title = "Checkpoint 00-01 human-action pending: operator must supply gate0/assets/qr-presale.png, fill bank name + account number + recipient, set the receive channel, and confirm the refund-window copy before the page can deploy"
+kind = "decision"
+origin = "00-01 checkpoint:human-action"
+owner = "owner"
+trigger = "event:checkpoint-00-01-human-action"
+check = { type = "command", run = "bash -c \"test -f gate0/assets/qr-presale.png && ! grep -q 'điền trước khi triển khai' gate0/index.html && ! grep -q 'data-qr-slot' gate0/index.html\"", expect = "exit 0" }
+
+[[debt]]
+id = "DEBT-002"
+title = "rsi experiment deferred: run the L-002 marker+decision-row pattern on the next design build and compare gate friction vs redesign, record at .paul/experiments/L-002.md"
+kind = "experiment"
+origin = "00-01 post-apply rsi pass"
+owner = "agent"
+trigger = "phase:01"
+check = { type = "file_exists", path = ".paul/experiments/L-002.md" }
+
+[[debt]]
+id = "DEBT-003"
+title = "Commit the gate0/ instrument files: gate0/index.html, gate0/GATE0-TRACKER.csv, gate0/README.md (UNIFIED does not mean landed)"
+kind = "artifact"
+origin = "00-01 unify"
+owner = "owner"
+trigger = "event:first-commit"
+check = { type = "command", run = "bash -c \"git ls-files --error-unmatch gate0/index.html gate0/GATE0-TRACKER.csv gate0/README.md\"", expect = "exit 0" }
+
+[[debt]]
+id = "DEBT-004"
+title = "Commit the loop state and design evidence: .paul/ (PROJECT, STATE, ROADMAP, DECISIONS, LEARNINGS, DEBT.toml, SPECIAL-FLOWS, config, paul.toml, ledger, phases/, design/) and .taste-skill/inspect/"
+kind = "artifact"
+origin = "00-01 unify"
+owner = "owner"
+trigger = "event:first-commit"
+check = { type = "command", run = "bash -c \"git ls-files --error-unmatch .paul/STATE.md .paul/DECISIONS.md .paul/DEBT.toml .paul/phases/00-gates-demand-landing/00-01-SUMMARY.md gate0/index.html\"", expect = "exit 0" }
