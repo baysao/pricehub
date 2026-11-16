@@ -69,7 +69,7 @@ special_flows:
 preferences:
   auto_commit: false
   verbose_output: false
-  parallel_agents: false
+  parallel_agents: true    # operator default; APPLY waves + pstack fan-out run concurrently
   cstack_reflect: true    # default; cstack-reflect -> rsi at each plan's UNIFY
   pstack_reflect: false   # default; true = run the pstack reflect panel -> rsi handoff at each phase UNIFY
 ```
@@ -87,6 +87,7 @@ preferences:
 | 2026-11-16 | `security_audit.enabled: true → false` (off is now the framework default) | operator request: no automatic guidance reviews on trust-surface plans and no `--full` at phase exits; `paul-security` row in SPECIAL-FLOWS.md gated on the setting; existing security debt rows (SEC-002, SEC-007, SEC-020) kept; `/paul:security` still runs when typed; via /paul-config |
 | 2026-11-16 | `pstack_reflect: false` added (new key, default off) | operator request: the phase-scope pstack `reflect` panel and its rsi handoff no longer run at UNIFY; SUMMARY records `reflect (phase): skipped (pstack_reflect: false)`; the `reflect` row in SPECIAL-FLOWS.md is treated as off; close-out writes and LEARNINGS hit bumps still run; via /paul-config |
 | 2026-11-16 | `cstack_reflect: false` added (new key, default off) | operator request: per-plan cstack-reflect -> rsi no longer runs at APPLY finalize; SUMMARY records `reflect:`/`rsi: skipped (cstack_reflect: false)`; the `cstack-reflect` row in SPECIAL-FLOWS.md and plan `<skills>` tables is treated as off; phase-scope `reflect` panel at UNIFY unchanged; via /paul-config |
+| 2026-11-16 | `parallel_agents` yaml synced to true (the earlier amendment row said true while the yaml held false — inconsistency resolved) and made the project default | operator directive via /paul-config: APPLY worktree waves (04-03 ∥ 04-04) and pstack fan-out run concurrently |
 | 2026-11-16 | `parallel_agents: false → true` | operator request mid-Phase-4 planning: APPLY task waves (worktree), pstack fan-out and egm-* reviewers now run concurrently; waves are the plan frontmatter values, so 04-02/03/04 wave fields (10/11/11) become real parallelism at APPLY |
 | 2026-11-15 | `pstack_parallel` merged into `parallel_agents` (stays `false`) | one switch now covers APPLY task waves and pstack fan-out (architect, arena, swarm, interrogate, how + why); via /paul-config |
 | 2026-11-15 | `open-design-lifecycle` row added to SPECIAL-FLOWS.md (design-research preset, required, per-task) | the preset had research rows but no design step; paul-plan already reads `.paul/design/opendesign/<slug>/` and nothing produced it. OpenDesign MCP verified connected |
