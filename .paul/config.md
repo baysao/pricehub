@@ -6,7 +6,7 @@
 ## Mode
 
 ```yaml
-mode: lite   # lite (default) | full; see paul-config "Mode". No customizations
+mode: standard   # lite (default) | standard | full; see paul-config "Mode". No customizations
 ```
 
 ## Project Settings
@@ -55,7 +55,7 @@ enterprise_plan_audit:
 
 ```yaml
 special_flows:
-  pstack: disabled           # lite
+  pstack: disabled           # standard (as lite)
   pstack_stage: plan         # lite; plan | apply | both (only used while pstack is enabled)
   uxui: disabled             # lite
   design_research: disabled  # lite (project renders UI; turn on with /paul-config before a UI phase)
@@ -80,6 +80,7 @@ preferences:
 
 | Date | Change | Reason |
 |------|--------|--------|
+| 2026-11-16 | `mode: lite → standard` | operator request via /paul-config "mode standart" (read as `standard`); every standard switch was already at its value (security_audit on with profile standard, cstack_reflect true, learnings true, debt_store true, pstack disabled, pstack_stage plan, Design off, pstack_reflect false, parallel_agents true), so only `mode` changed; no SPECIAL-FLOWS.md rows change (both features read config.md, pstack stays off) |
 | 2026-11-16 | `security_audit.enabled: false → true` (profile standard restored) + `cstack_reflect: false → true` (auto-turns `learnings: true`) | operator directive via /paul-config: the wave-11 SSE/collector surfaces and Phase 5's dashboard get the security review lane; reflect→rsi chain back on at every plan's UNIFY |
 | 2026-11-16 | `debt_store: false → true` (lite now keeps the debt store on); `learnings` stays `false` and turns on automatically while `cstack_reflect` or `pstack_reflect` is on | framework change via /paul-config: debt gates at session start, plan time, APPLY start and phase exit run again from the rows on disk (DEBT-001, DEBT-002, DEBT-009 still waiting); Session Rules R-4, R-5, R-7 active again; mode stays lite, no customizations |
 | 2026-11-16 | `mode: lite` applied with no customizations: `special_flows.pstack: enabled → disabled`; every other switch already at its lite value (pstack_stage plan, uxui/design_research disabled, debt_store/learnings/cstack_reflect/pstack_reflect false, security_audit off, parallel_agents true) | operator request via /paul-config "lite mode on"; pstack preset rows removed from SPECIAL-FLOWS.md (architect, interrogate, swarm, technical-writing, show-me-your-work, paul-security, cstack-reflect, reflect); Session Rules kept; drafted 04-03 and 04-04 list architect, cstack-reflect, poteto-mode (04-03 also paul-security) in `<skills>`: those rows are skipped at their checked moments |
