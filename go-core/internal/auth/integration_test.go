@@ -43,6 +43,10 @@ func testPool(t *testing.T) *pgxpool.Pool {
 			t.Fatalf("migration apply: %v", err)
 		}
 	}
+	// Shared-database hygiene (L-012): other packages' fixtures truncate on
+	// cleanup; this fixture also clears at START so prior runs' rows cannot
+	// break it.
+	pool.Exec(context.Background(), "TRUNCATE sessions, users CASCADE")
 	t.Cleanup(func() {
 		pool.Exec(context.Background(), "TRUNCATE sessions, users CASCADE")
 		pool.Close()

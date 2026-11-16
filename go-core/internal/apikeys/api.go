@@ -1,12 +1,14 @@
 // Session-plane key routes (create/list/revoke) + the key-plane usage route.
 // Session writes wrap RequireCSRF and enforce the workspace role; the usage
-// route is the API-key plane's activation surface (G3) and reads honestly
-// zero counters until Phase 4 wires metering into the quote path.
+// route is the API-key plane's activation surface (G3). Its §14 counters come
+// from the mounted UsageEnricher when one is present; without one (or on
+// enricher failure) the route reads honestly zero — best effort, never 500.
 package apikeys
 
 import (
 	"encoding/json"
 	"errors"
+	"log/slog"
 	"net/http"
 
 	"github.com/jackc/pgx/v5/pgxpool"
@@ -17,7 +19,7 @@ import (
 	"pricehub/core/internal/tenancy"
 )
 
-func Mount(mux *http.ServeMux, sessions *auth.SessionStore, keys *KeyStore, tenants *tenancy.TenantStore, pool *pgxpool.Pool) {
+func Mount(mux *http.ServeMux, sessions *auth.SessionStore, keys *KeyStore, tenants *tenancy.TenantStore, pool *pgxpool.Pool, enrichers ...UsageEnricher) {
 	// projectRole resolves the caller's role in the workspace that owns the project.
 	projectRole := func(w http.ResponseWriter, r *http.Request, projectID string) (authz.Role, bool) {
 		sess, err := sessions.FromRequest(r.Context(), r)
@@ -140,15 +142,23 @@ func Mount(mux *http.ServeMux, sessions *auth.SessionStore, keys *KeyStore, tena
 		httpx.WriteJSON(w, r, http.StatusOK, map[string]any{"revoked": r.PathValue("keyID")})
 	})))
 
-	// GET /v1/usage: the Market Data plane's key-authenticated surface (G3 activation).
+	// GET /v1/usage: the Market Data plane's key-authenticated surface (G3).
+	// Enrichment is the mounted UsageEnricher's job (marketdata adapts it);
+	// best effort — on failure or absence, the base payload serves zeros.
 	mux.Handle("GET /v1/usage", RequireAPIKey(keys)(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		kc := APIKeyFrom(r.Context())
-		httpx.WriteJSON(w, r, http.StatusOK, map[string]any{
-			"metering":   "call_count",
-			"counters":   []any{},
-			"scope":      kc.Scope,
-			"key_prefix": kc.Prefix,
+		data := map[string]any{
+			"metering":     "call_count",
+			"counters":     []any{},
+			"scope":        kc.Scope,
+			"key_prefix":   kc.Prefix,
 			"workspace_id": kc.WorkspaceID,
-		})
+		}
+		if len(enrichers) > 0 {
+			if err := enrichers[0].EnrichUsage(r.Context(), kc, data); err != nil {
+				slog.Warn("usage enrichment failed; serving base payload", "err", err.Error())
+			}
+		}
+		httpx.WriteJSON(w, r, http.StatusOK, data)
 	})))
 }

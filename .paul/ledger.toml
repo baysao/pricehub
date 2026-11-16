@@ -204,3 +204,39 @@ action = "plan"
 phase = 4
 plan = "04-01"
 at = "2026-11-16T04:30:00+07:00"
+
+[[entry]]
+action = "plan"
+phase = 4
+plan = "04-02"
+at = "2026-11-16T11:45:00+07:00"
+
+[[entry]]
+action = "plan"
+phase = 4
+plan = "04-03"
+at = "2026-11-16T11:48:00+07:00"
+
+[[entry]]
+action = "plan"
+phase = 4
+plan = "04-04"
+at = "2026-11-16T11:50:00+07:00"
+
+[[entry]]
+action = "apply"
+phase = 4
+plan = "04-01"
+at = "2026-11-16T12:05:00+07:00"
+
+[[entry]]
+action = "apply"
+phase = 4
+plan = "04-02"
+at = "2026-11-16T12:45:00+07:00"
+
+[[entry]]
+action = "unify"
+phase = 4
+plan = "04-02"
+at = "2026-11-16T19:35:00+07:00"

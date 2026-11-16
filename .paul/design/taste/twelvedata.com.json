@@ -1,0 +1,74 @@
+{
+  "source": "https://twelvedata.com/",
+  "tokens": {
+    "spacing": {
+      "scale": [5, 8, 10, 16, 20, 24, 30, 48, 60, 90, 120],
+      "base_unit": 10
+    },
+    "typography": {
+      "families": ["Montserrat", "Roboto Mono"],
+      "scale": [
+        { "role": "hero", "size": "46px", "weight": "700/400 mixed", "family": "Montserrat" },
+        { "role": "section-title", "size": "38px", "weight": "700", "family": "Montserrat" },
+        { "role": "stat", "size": "30px", "weight": "700", "family": "Montserrat" },
+        { "role": "card-title", "size": "20px", "weight": "700", "family": "Montserrat" },
+        { "role": "lead", "size": "20px", "weight": "400", "family": "Montserrat" },
+        { "role": "nav", "size": "16px", "weight": "600", "family": "Montserrat" },
+        { "role": "body", "size": "14px", "weight": "400", "family": "Montserrat" },
+        { "role": "ticker-and-prices", "size": "14px", "weight": "400", "family": "Roboto Mono" },
+        { "role": "caption", "size": "12px", "weight": "400", "family": "Montserrat" }
+      ]
+    },
+    "colors": [
+      { "role": "background", "value": "#F7F8FA" },
+      { "role": "surface", "value": "#FFFFFF" },
+      { "role": "dark-band", "value": "#1D1D1F" },
+      { "role": "dark-surface", "value": "#3A3A40" },
+      { "role": "text-primary", "value": "#212529" },
+      { "role": "accent-action", "value": "#2469F0" },
+      { "role": "price-up", "value": "#56B7B5" },
+      { "role": "price-down", "value": "#FF7070" },
+      { "role": "neutral-tint", "value": "#ECEFF5" }
+    ],
+    "radius": ["8px", "16px", "100px", "50%"],
+    "shadows": [
+      "0 20px 40px rgba(40,47,112,0.04)",
+      "0 0 20px rgba(40,47,112,0.08)",
+      "-50px 100px 120px rgba(60,78,125,0.14)"
+    ],
+    "image_ratios": [
+      { "usage": "hero", "ratio": "none: data cards instead of images" }
+    ],
+    "grid": { "max_width": "1170px", "columns": 2, "gutter": "~30px" }
+  },
+  "taste": [
+    {
+      "name": "Figures in mono, sentences in sans",
+      "trigger": "When the page had to show prices, symbols and percentage changes next to marketing sentences",
+      "decision": "Chose a second family, Roboto Mono, for every figure over one sans family with tabular-nums",
+      "reason": "Because a developer scanning a quote checks digit columns, and a monospaced face makes 3,426.00 and 1,799.74 line up without any table",
+      "evidence": ["Roboto Mono on 369 text nodes vs Montserrat 715", "ticker strip and every card price set in mono", "sentences, nav and headings all Montserrat"]
+    },
+    {
+      "name": "Product fragments instead of pictures",
+      "trigger": "When the hero needed something on the right of the headline",
+      "decision": "Chose four live-looking data cards (BTC quote, portfolio list with sparklines, AAPL detail with line chart, XAG/EUR OHLC table) over a photo, device mockup or illustration",
+      "reason": "Because the buyer is evaluating the data itself; a card with Open 112.68 and Volume 183,055,376 proves coverage faster than any picture",
+      "evidence": ["zero <img> above 80px on the page", "hero right column holds 4 cards, ~40 numeric values", "decorative imagery limited to inline SVG feature icons"]
+    },
+    {
+      "name": "Color only means direction or action",
+      "trigger": "When choosing where color appears on a mostly gray and white page",
+      "decision": "Chose to reserve teal and red for price deltas and blue for links and buttons, over brand-colored section backgrounds or tinted cards",
+      "reason": "Because in a market-data product a colored number is read as up or down; color spent on decoration would compete with that signal",
+      "evidence": ["#F7F8FA + #FFFFFF cover 71.1% of background area", "#2469F0 covers 0.5% of area, on CTAs and links", "#56B7B5 (57 nodes) and #FF7070 (28 nodes) only on change values"]
+    },
+    {
+      "name": "Dense first screen, slow body",
+      "trigger": "When balancing proof of depth against readability",
+      "decision": "Chose to pack the first viewport with data (ticker strip plus four cards) and then drop to a 2x2 feature panel with 14px/25px lines and ~120px section spacing, over an even density from top to bottom",
+      "reason": "Because the first screen answers 'is the data real and broad', and the rest of the page answers 'why trust it', which needs reading pace instead of scanning",
+      "evidence": ["~40 figures above the fold", "feature panel: 4 items, body 14px at 25px line-height", "footer padding-top 120px, spacing values 90px and 120px"]
+    }
+  ]
+}

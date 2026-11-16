@@ -6,21 +6,25 @@ import (
 	"errors"
 	"fmt"
 	"os"
+	"strconv"
 	"strings"
 	"time"
 )
 
 type Config struct {
-	GoogleClientID     string
-	GoogleClientSecret string
-	OAuthRedirectURL   string
-	OAuthStateKey      string // HMAC key for the signed state/nonce cookie
-	PostgresDSN        string
-	SessionTTL         time.Duration
-	LogLevel           string
-	AnnexVersion       string
+	GoogleClientID       string
+	GoogleClientSecret   string
+	OAuthRedirectURL     string
+	OAuthStateKey        string // HMAC key for the signed state/nonce cookie
+	PostgresDSN          string
+	SessionTTL           time.Duration
+	LogLevel             string
+	AnnexVersion         string
 	SepayWebhookUsername string
 	SepayWebhookPassword string
+	IngestSharedSecret   string // optional; the ingest route mounts only when set
+	QuoteTTL             time.Duration
+	QuoteStale           time.Duration
 }
 
 // Required returns the variables that must be present; Optional carries defaults.
@@ -62,6 +66,23 @@ func Parse() (Config, error) {
 	c.AnnexVersion = envOr("ANNEX_VERSION", "0.1.0")
 	c.SepayWebhookUsername = os.Getenv("SEPAY_WEBHOOK_USERNAME")
 	c.SepayWebhookPassword = os.Getenv("SEPAY_WEBHOOK_PASSWORD")
+	c.IngestSharedSecret = os.Getenv("INGEST_SHARED_SECRET")
+	c.QuoteTTL = 30 * time.Second
+	if v := os.Getenv("QUOTE_TTL_MS"); v != "" {
+		ms, err := strconv.Atoi(v)
+		if err != nil {
+			return Config{}, fmt.Errorf("QUOTE_TTL_MS: %w", err)
+		}
+		c.QuoteTTL = time.Duration(ms) * time.Millisecond
+	}
+	c.QuoteStale = 5 * time.Second
+	if v := os.Getenv("QUOTE_STALE_MS"); v != "" {
+		ms, err := strconv.Atoi(v)
+		if err != nil {
+			return Config{}, fmt.Errorf("QUOTE_STALE_MS: %w", err)
+		}
+		c.QuoteStale = time.Duration(ms) * time.Millisecond
+	}
 	if len(c.OAuthStateKey) < 32 {
 		return Config{}, errors.New("OAUTH_STATE_KEY must be at least 32 bytes")
 	}

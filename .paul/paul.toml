@@ -11,24 +11,24 @@ source = "https://chrisai.cv/skool"
 [milestone]
 name = "v0.1 MVP Sandbox"
 version = "0.1.0"
-status = "not_started"
+status = "in_progress"
 phases = 7
 
 [phase]
 number = 4
 name = "Data plane (collector, ingest, cache, REST+SSE)"
 status = "in_progress"
-plans_completed = 0
+plans_completed = 2
 
 [loop]
 position = "APPLY"
-plan = "04-01"
-plan_path = "phases/04-data-plane/04-01-PLAN.md"
+plan = "04-03"
+plan_path = "phases/04-data-plane/04-03-PLAN.md"
 
 [satellite]
 groom = true
 
 [stats]
-total_plans = 11
+total_plans = 16
 total_phases = 0
-last_activity = "2026-11-16T04:10:00+07:00"
+last_activity = "2026-11-16T19:35:00+07:00"

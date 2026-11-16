@@ -60,6 +60,8 @@ polygon.io returned a 53 KB JS shell (no extractable design); headless browser h
 
 **A's content skeleton on B's palette psychology.** Build the Twelve Data content model — top-edge live ticker, real-data hero cards (real quotes from feed #1 via app-screen fragments, `data-ui`), code panel, stats band (poll success, feeds live, quotes served), asset-class chips — rendered in the dealt one-motif system: bottle-green ground, gold ink/accent, Hanken Grotesk + a tabular-numeral mono for numbers/code, striped-card hero from the direction sheet. This is not a blend that dilutes either; A supplies what converts a developer-API landing (live proof, code, stats), B's palette is already locked as brand. The dealt "striped card beside the room" hero stays (the dealt sheet governs composition; the board steers content), and the ticker strip slots into the stripe motif naturally.
 
+**Correction 2026-11-16:** the rendered Bluejack demo (public "Try the demo") is a light page in DM Sans + Newsreader with a red accent, not the dark Inter page ref 4 describes from fetched HTML. Use `.paul/design/taste/me.thebluejackgroup.com.md` for the dashboard: one figure per tile, before and after values on every delta, hairline-joined tiles.
+
 **Dashboard note (Phase 5):** Bluejack's dark-ground widget density is the steal for the logged-in views; Inter-everywhere is the avoid — Hanken Grotesk carries it, gold is the only accent, and the app-screen-fragments rule (real labels, numbers that add up) applies to every widget.
 
 ---

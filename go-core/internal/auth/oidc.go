@@ -230,15 +230,17 @@ func (f *Flow) Me(w http.ResponseWriter, r *http.Request) {
 		httpx.WriteError(w, r, http.StatusUnauthorized, httpx.CodeUnauthenticated, "Missing, expired, or revoked session.", nil)
 		return
 	}
-	var email, role string
+	// Roles are per-workspace since 02-02 (memberships table): /v1/me returns the
+	// identity without a role; clients read roles per workspace via /v1/workspaces.
+	var email string
 	err = f.Pool.QueryRow(r.Context(),
-		`SELECT email, COALESCE(legacy_role, '') FROM users WHERE id = $1`, sess.UserID).Scan(&email, &role)
+		`SELECT email FROM users WHERE id = $1`, sess.UserID).Scan(&email)
 	if err != nil {
 		httpx.WriteError(w, r, http.StatusUnauthorized, httpx.CodeUnauthenticated, "Session user no longer exists.", nil)
 		return
 	}
 	httpx.WriteJSON(w, r, http.StatusOK, map[string]any{
-		"user_id": sess.UserID, "email": email, "role": role,
+		"user_id": sess.UserID, "email": email,
 		"csrf_token": sess.CSRFToken, "expires_at": sess.ExpiresAt.UTC().Format(time.RFC3339),
 	})
 }

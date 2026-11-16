@@ -1,0 +1,71 @@
+{
+  "source": "https://me.thebluejackgroup.com/#summary",
+  "tokens": {
+    "spacing": {
+      "scale": [4, 6, 8, 10, 18, 22, 24, 30, 38],
+      "base_unit": 2
+    },
+    "typography": {
+      "families": ["DM Sans", "Newsreader"],
+      "scale": [
+        { "role": "kpi", "size": "72px", "weight": "800", "family": "DM Sans", "letter_spacing": "-2.88px" },
+        { "role": "page-title", "size": "36px", "weight": "800", "family": "DM Sans", "letter_spacing": "-1.08px" },
+        { "role": "kpi-unit", "size": "32.4px", "weight": "800", "family": "DM Sans" },
+        { "role": "narrative", "size": "30px", "weight": "500", "family": "Newsreader" },
+        { "role": "row-title", "size": "17px", "weight": "800", "family": "DM Sans" },
+        { "role": "status-link", "size": "15px", "weight": "400 italic", "family": "Newsreader" },
+        { "role": "body", "size": "14.5px", "weight": "400", "family": "DM Sans" },
+        { "role": "delta", "size": "13.5px", "weight": "700", "family": "DM Sans" },
+        { "role": "eyebrow", "size": "11px", "weight": "700 uppercase, 1.76px to 1.98px tracking", "family": "DM Sans" }
+      ]
+    },
+    "colors": [
+      { "role": "background", "value": "#FDFDFB" },
+      { "role": "panel", "value": "#F8F8F5" },
+      { "role": "surface", "value": "#FFFFFF" },
+      { "role": "text-primary", "value": "#14181E" },
+      { "role": "text-secondary", "value": "#565E68" },
+      { "role": "text-muted", "value": "#9AA1A9" },
+      { "role": "positive", "value": "#1E7A46" },
+      { "role": "accent", "value": "#C0392B" }
+    ],
+    "radius": ["3px", "4px", "10px", "13px", "50%"],
+    "shadows": [
+      "0 18px 42px -12px rgba(20,24,30,0.28), 0 2px 6px rgba(20,24,30,0.08), 0 0 0 1px rgba(20,24,30,0.07) (floating concierge only)"
+    ],
+    "image_ratios": [
+      { "usage": "none in content; logo and avatar only", "ratio": "n/a" }
+    ],
+    "grid": { "max_width": "1168px", "columns": 4, "gutter": "0px (1px rules between tiles)" }
+  },
+  "taste": [
+    {
+      "name": "Every change shows its before and after",
+      "trigger": "When reporting that a metric went up",
+      "decision": "Chose to print the raw from and to values under every percentage (2,765 to 3,992 emails; Up from 1,406) over a bare percentage or an arrow alone",
+      "reason": "Because a percentage without its base cannot be checked; showing both numbers lets the reader verify the claim and judge its size",
+      "evidence": ["'44% Warmup volume / 2,765 -> 3,992 emails'", "'41% Visits / 1,406 -> 1,977 visits'", "tile caption 'Up from 1,406' under 1,977"]
+    },
+    {
+      "name": "One number per tile, at poster size",
+      "trigger": "When laying out the four service tiles",
+      "decision": "Chose a single 72px/800 figure with tight -2.88px tracking per tile, unit in the accent at 32.4px, over sparklines, mini charts or several small stats per tile",
+      "reason": "Because the client opens the page to learn whether each service is on track; one large figure answers that from across the room",
+      "evidence": ["4 tiles at 292px, each with one 72px figure", "units '%' and '/15' in #C0392B at 32.4px", "one status line per tile at the bottom (On course, Live, Recording, 6 positive)"]
+    },
+    {
+      "name": "Rules instead of cards",
+      "trigger": "When separating tiles and panels on a light page",
+      "decision": "Chose 1px hairlines and a 0px grid gap with no shadow on any content block, over floating cards with drop shadows",
+      "reason": "Because the tiles are parts of one report, not separate objects; shared edges read as a single sheet",
+      "evidence": ["grid template 292px x4, gap 0px", "the only multi-layer shadow sits on the floating concierge button", "radii stay at 3px to 13px"]
+    },
+    {
+      "name": "Accent spent on figures only",
+      "trigger": "When choosing where the brand red appears",
+      "decision": "Chose to put #C0392B on inline figures, units and the single CTA, over colored headers, nav or tile backgrounds",
+      "reason": "Because a reader skimming the page lands on the numbers that matter first",
+      "evidence": ["#C0392B covers 0.2% of background area (one button)", "red on '96%', '2,000', '123' and KPI units", "positive deltas use a separate green #1E7A46"]
+    }
+  ]
+}

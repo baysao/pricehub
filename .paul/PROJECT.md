@@ -131,7 +131,7 @@ None yet.
 
 ## Skill Integration Quick Reference
 
-Active map: `.paul/SPECIAL-FLOWS.md` (pstack preset + uxui kit preset, applied 2026-11-15). Required rows: poteto-mode (apply-start), architect (per-task), cstack-reflect (post-apply), reflect (unify), and the uxui design rows on UI phases. Session rules R-4/R-5: deferred work → `.paul/DEBT.toml`; evaluate the store at every gate.
+Active map: `.paul/SPECIAL-FLOWS.md`, mode lite customized (2026-11-16): pstack enabled at stage `plan` (architect required at PLAN; interrogate, swarm optional; no APPLY-time pstack stops). uxui and design-research off; reflect passes and Security Audit off. Session rules R-4..R-8 apply: deferred work → `.paul/DEBT.toml`; evaluate the store at every gate.
 
 ---
 *Created: 2026-11-15 (populated from SEED PLANNING.md + EGM design doc)*

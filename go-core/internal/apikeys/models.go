@@ -58,10 +58,17 @@ func sha256hex(s string) string {
 	return hex.EncodeToString(sum[:])
 }
 
-// Mint returns the full key (shown once) and its parsed parts.
+// Mint returns the full key (shown once) and its parsed parts. The keyid must
+// not contain '_' (base64url can emit it): Resolve splits keyid from secret on
+// the first '_' and would otherwise lose part of the keyid (~12% of mints).
 func mint() (full, keyid, secret string) {
-	keyid = randB64(6)
 	secret = randB64(32)
+	for {
+		keyid = randB64(6)
+		if !strings.Contains(keyid, "_") {
+			break
+		}
+	}
 	return keyPrefixConstant + keyid + "_" + secret, keyid, secret
 }
 

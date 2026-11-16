@@ -19,12 +19,19 @@ import (
 	core "pricehub/core"
 	"pricehub/core/internal/apikeys"
 	"pricehub/core/internal/auth"
-	"pricehub/core/internal/billing"
 	"pricehub/core/internal/authz"
+	"pricehub/core/internal/billing"
+	"pricehub/core/internal/catalog"
 	"pricehub/core/internal/config"
+	"pricehub/core/internal/entitlement"
 	"pricehub/core/internal/health"
 	"pricehub/core/internal/httpx"
+	"pricehub/core/internal/ingest"
+	"pricehub/core/internal/marketdata"
+	"pricehub/core/internal/quotes"
+	"pricehub/core/internal/ratelimit"
 	"pricehub/core/internal/tenancy"
+	"pricehub/core/internal/usage"
 )
 
 func main() {
@@ -57,6 +64,21 @@ func main() {
 	sessions := auth.NewSessionStore(pool, cfg.SessionTTL)
 	tenants := tenancy.NewTenantStore(pool)
 	keys := apikeys.NewKeyStore(pool)
+	quoteCache := quotes.New(cfg.QuoteTTL, cfg.QuoteStale)
+	lastSeen := marketdata.NewLastSeen()
+
+	// The market-data plane: API-key auth -> entitlement -> rate limit ->
+	// catalog + marketdata routes, all under /v1/. Built before apikeys.Mount
+	// so its usage enricher can be handed over; apikeys.Mount owns
+	// GET /v1/usage on the root mux directly (most-specific wins, so this
+	// subtree handler never shadows it). The ingest gateway below stays
+	// secret-gated; it is never public.
+	entRes := entitlement.NewResolver(pool)
+	rate := ratelimit.New(ratelimit.NewDBPlans(pool), usage.NewCounter(pool))
+	md := http.NewServeMux()
+	catalog.Mount(md, entRes, quoteCache)
+	marketdataEnricher := marketdata.Mount(md, pool, quoteCache, lastSeen)
+	mux.Handle("/v1/", apikeys.RequireAPIKey(keys)(entRes.Middleware(rate.Middleware(md))))
 	billingOps := billing.NewBilling(pool)
 	auth.Mount(mux, cfg.GoogleClientID, cfg.GoogleClientSecret, cfg.OAuthRedirectURL, cfg.OAuthStateKey, sessions, pool, auth.GoogleDefaults(),
 		func(ctx context.Context, userID, email string) error {
@@ -71,7 +93,7 @@ func main() {
 			}
 			return nil
 		})
-	apikeys.Mount(mux, sessions, keys, tenants, pool)
+	apikeys.Mount(mux, sessions, keys, tenants, pool, marketdataEnricher)
 	billing.MountWebhook(mux, billingOps, billing.SePayConfig{
 		Username: cfg.SepayWebhookUsername, Password: cfg.SepayWebhookPassword,
 	})
@@ -85,7 +107,13 @@ func main() {
 	authz.Mount(mux, resolveAdmin)
 	billing.MountAdmin(mux, sessions, billingOps, resolveAdmin)
 	tenancy.Mount(mux, sessions, tenants)
-	// Tenancy, billing, entitlement, and market-data mounts land in 02-02+.
+	if cfg.IngestSharedSecret != "" {
+		tracker := &ingest.RouteTracker{Pool: pool}
+		ingest.Mount(mux, quoteCache, tracker, cfg.IngestSharedSecret, lastSeen.Record)
+		slog.Info("ingest mounted", "ttl_ms", cfg.QuoteTTL.Milliseconds(), "stale_ms", cfg.QuoteStale.Milliseconds())
+	} else {
+		slog.Info("ingest not mounted: INGEST_SHARED_SECRET unset")
+	}
 
 	handler := httpx.RequestID(mux)
 	srv := &http.Server{Addr: ":8080", Handler: handler, ReadHeaderTimeout: 10 * time.Second}

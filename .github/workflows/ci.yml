@@ -33,7 +33,6 @@ jobs:
           [ "$sections" -ge 16 ] || { echo "CONTRACT.md section count dropped: $sections"; exit 1; }
           if grep -q "$(printf '\xe2\x80\x94')" CONTRACT.md; then echo "em dash in CONTRACT.md"; exit 1; fi
           grep -q "Reserved appendix" CONTRACT.md || { echo "WS reserved appendix missing"; exit 1; }
-
   go-core:
     if: ${{ hashFiles('go-core/go.mod') != '' }}
     runs-on: ubuntu-latest
@@ -86,7 +85,7 @@ jobs:
           go-version-file: go-core/go.mod
       - name: Test with coverage (per package; gates scoped to existing packages)
         run: |
-          for pkg in storage billing auth authz tenancy apikeys; do
+          for pkg in storage billing auth authz tenancy apikeys quotes ingest usage entitlement ratelimit catalog marketdata; do
             if [ ! -d "internal/$pkg" ]; then echo "package $pkg: not present yet, skipping"; continue; fi
             go test -coverprofile="cover_$pkg.out" "./internal/$pkg/..."
             pct=$(go tool cover -func="cover_$pkg.out" | tail -1 | awk '{print substr($3, 1, length($3)-1)}')
@@ -95,7 +94,7 @@ jobs:
       - name: Coverage gate (auth, authz, billing, entitlement >= 80% when present)
         run: |
           fail=0
-          for pkg in auth authz billing entitlement; do
+          for pkg in auth authz billing entitlement quotes ingest usage ratelimit catalog marketdata; do
             [ -f "cover_$pkg.out" ] || { echo "package $pkg: no profile (not present yet), skipping gate"; continue; }
             pct=$(go tool cover -func="cover_$pkg.out" | tail -1 | awk '{print substr($3, 1, length($3)-1)}')
             if awk -v a="$pct" 'BEGIN{exit !(a >= 80.0)}'; then

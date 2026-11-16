@@ -69,3 +69,21 @@ with a new entry that names the old id. -->
 - **Decision:** The production service (core API + dashboard behind caddy) serves at `pricehub.giaodich.online`. The caddy site block uses that hostname with ACME TLS; the ACME contact email stays an operator-fill placeholder in the Caddyfile. Any earlier placeholder hostname (api.pricehub.vn) is superseded.
 - **Why:** Owner directive; the domain belongs to the operator's giaodich.online zone, so DNS + TLS ownership already exists.
 - **Evidence:** Owner directive 2026-11-16; ops/caddy/Caddyfile updated in the same commit.
+
+## D-012: Route generation semantics — new instance bumps +1; operator_reset is the epoch jump
+- **Date:** 2026-11-16  **Plan:** 04-01 (apply, in-session ruling)  **Status:** decided
+- **Decision:** CONTRACT §7's "generation is epoch-incremented only on operator reset" and PLANNING.md's route rules ("new source_instance_id bumps route_generation monotonically +1") are read TOGETHER: a batch from a NEW `source_instance_id` bumps generation +1 (reason `failover`, or `primary_up` when the feed has zero prior events); `operator_reset` is the epoch jump reserved for an operator-forced reset. Same-instance batches never touch generation. This is what the 04-01 RouteTracker implements and what 04-02 (status endpoint) and 04-03 (`source_changed`) consume.
+- **Why:** The two normative texts conflict on their own; read together they partition cleanly into per-instance rotation (+1) vs epoch jump (operator action). Without the ruling, every consumer of route generations improvises.
+- **Evidence:** CONTRACT.md §7 status schema vs PLANNING.md lines 144/150; implemented in go-core/internal/ingest/routes.go, covered by TestIngestRotation/TestIngestMonotonicReturn.
+
+## D-013: API key minting must exclude `_` from the keyid charset
+- **Date:** 2026-11-16  **Plan:** 04-02 (apply, in-session)  **Status:** decided
+- **Decision:** The key wire format `ph_<keyid>_<secret>` (CONTRACT §1) is parsed by splitting on the FIRST `_`, so the keyid must never contain `_`. Base64url (RawURLEncoding) can emit `_`, so `mint()` regenerates the keyid until it is `_`-free (~12% of raw mints were structurally unresolvable: 8 chars × 1/64 each). The secret keeps base64url unchanged — it is never parsed positionally.
+- **Why:** Every minted key containing `_` in its keyid was permanently 401 — a silent production credential bug that only surfaced as test flakiness because keys are minted per test. The parse convention is frozen by the contract; the mint side is the only place the invariant can be enforced.
+- **Evidence:** DIAG-401 capture (re-Resolve=ErrNoKey, rowcount=0, no server-side SQL error); 6 consecutive green marketdata runs post-fix vs ~40% failure before; fix in go-core/internal/apikeys/models.go mint().
+
+## D-014: Catalog provider/instrument rows come from a static in-code table filtered by the entitlement resolver
+- **Date:** 2026-11-16  **Plan:** 04-02 (apply, in-session)  **Status:** decided
+- **Decision:** GET /v1/providers, /v1/feeds, /v1/instruments serve rows from a static in-code provider/instrument table (gate-01 placeholders: provider_id/instrument_type "unknown"), filtered per workspace by entitlement.Resolver.ViewFrom (the resolver is the single visibility authority). Real provider registration is Phase 0/gate-01; route_states pre-registration (04-01) remains the feed placeholder mechanism.
+- **Why:** There is no provider registry table yet and none is planned before gate-01; a static table keeps the catalog contract-shaped without inventing schema, and 04-03/04-04 must not re-invent a source.
+- **Evidence:** go-core/internal/catalog/handlers.go; TestCatalogFilter (per-workspace filter + '*' sentinel + none-workspace).

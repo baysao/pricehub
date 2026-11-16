@@ -101,3 +101,11 @@ origin = "03-04 sandbox harness"
 owner = "owner"
 trigger = "phase:03"
 check = { type = "file_exists", path = ".paul/phases/03-billing/E2E-REPORT.md" }
+
+# 04-01 apply-time deviation (recorded 2026-11-16 during APPLY):
+# Plan Fact 60 requires the CI suites loop to gain the quotes + ingest packages.
+# The workflow file is outside files_modified, so this is an in-session deviation:
+# both loops in .github/workflows/ci.yml now include quotes + ingest, and the
+# per-package 80% gate covers them (AC-4). The storage gate at
+# go-core/internal/storage/policy_test.go gains route_states + route_change_events
+# in Task 1. DEVIATION-04-01-CI is closed by this edit; no debt row needed (kind=record).

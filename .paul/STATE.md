@@ -11,26 +11,27 @@ about: "pricehub"
 See: .paul/PROJECT.md (updated 2026-11-15)
 
 **Core value:** VN fintech developers get broker-specific XAUUSD/BTCUSD quotes from many feeds through one API with per-quote provenance — without operating MT5 infrastructure — paying via VietQR/wallets.
-**Current focus:** Phase 0 — Gate 0 demand artifact + partner verification gates
+**Current focus:** Phase 4 — Data plane (4/4 plans planned; 04-01 + 04-02 applied, 04-03 ∥ 04-04 next)
 
 ## Current Position
 
 Milestone: v0.1 MVP Sandbox (v0.1.0)
-Phase: 4 of 7 (Data plane) — plan 1 of 4 applying
-Plan: 04-01 implementation delegated (ingest gateway + RAM cache + route processing)
-Status: APPLY in progress (delegated build running)
-Last activity: 2026-11-16T04:30 — Plan 04-01 filed (D-012-style ingest transport decision in-plan: HTTPS + shared secret); implementation delegated
+Phase: 4 of 7 (Data plane) — all 4 plans planned
+Plan: 04-03 (SSE stream) — APPLY next (wave 11, in parallel with 04-04)
+Status: 04-01 + 04-02 applied (SUMMARY + reflect/rsi recorded); wave 11 remaining: 04-03 ∥ 04-04
+Last activity: 2026-11-16T19:35 — 04-02 complete: catalog+quotes/status+entitlement+ratelimit landed, gates green (usage 92.9/entitlement 94.0/ratelimit 90.6/apikeys 80.1/catalog 82.7/marketdata 86.5), flaky-401 root-caused to mint() keyid `_` collision (D-013) and fixed; D-013/D-014 + L-016/L-017 recorded
 
 Progress:
-- Milestone: [███░░░░░░░] 50% (11 of 22 plans unified)
+- Milestone: [███░░░░░░░] 55% (12 of 22 plans unified; 16 of 22 planned)
 - Phase 3: [██████████] plans complete; sandbox live run = DEBT-009 (operator)
+- Phase 4: [██░░░░░░░░] 2/4 applied (04-01 + 04-02 done); 04-03 ∥ 04-04 queued (wave 11)
 
 ## Loop Position
 
 Current loop state:
 ```
 PLAN ──▶ APPLY ──▶ UNIFY
-  ✓        ✓        ✓     [03-04 closed; PHASE 3 COMPLETE; next: Phase 4 planning]
+  ✓        ▶        ·     [Phase 4: 04-01 + 04-02 applied; next 04-03 ∥ 04-04 (wave 11)]
 ```
 
 ## Accumulated Context
@@ -52,6 +53,9 @@ Full decision log: `.paul/PROJECT.md` → Key Decisions + `.paul/PLANNING.md` �
 | D-009: Annex drafted ahead of Gate 0 (owner sequencing override); freeze only at owner review gate | 1 | CONTRACT.md drafted with pending-Phase-0 placeholders; phase-exit gates unchanged |
 | D-010: Container interface = kiri locally, docker = fallback + CI runners | 1 | All local container ops via kiri; plans' docker verify commands run as kiri (recorded deviation) |
 | D-011: Production domain = pricehub.giaodich.online (caddy site block, ACME TLS) | 1 | Caddyfile updated; ACME mailbox is an operator-fill placeholder |
+| D-012: Route generation — new instance bumps +1 (failover/primary_up); operator_reset is the epoch jump | 4 | 04-01 RouteTracker implements; 04-02 status + 04-03 source_changed consume |
+| D-013: API key mint() excludes `_` from the keyid (parse splits keyid/secret on first `_`) | 4 | Fixed a ~12% silently-dead-key production bug; all mints resolvable |
+| D-014: Catalog rows from static in-code table filtered by entitlement resolver (gate-01 placeholders) | 4 | /v1/providers|feeds|instruments; resolver = single visibility authority |
 
 ### Deferred Issues
 
@@ -81,10 +85,14 @@ None yet (first plan not created).
 
 ## Session Continuity
 
-Last session: 2026-11-16T04:30
-Stopped at: Plan 04-01 applying (delegated implementation running)
-Next action: Verify delegated build, security review, unify; then 04-02
-Resume file: .paul/phases/04-data-plane/04-01-PLAN.md
+Last session: 2026-11-16T20:10
+Stopped at: 04-03 APPLY mid-flight — Task 1 (streamtoken) COMPLETE, tests green 4/4 with real DB; Task 2 (sse handler + ingest hook + config knobs + main wiring) NOT started in code
+Next action: Write go-core/internal/sse/handler.go per the locked Task-2 design in the handoff, then ingest hook + config knobs + main wiring; verify AC-3..AC-9; Task 3 = skipped-note (security_audit off); then SUMMARY + reflect/rsi + 04-04 + unify
+Resume file: .paul/HANDOFF-2026-11-16.md
+Resume context:
+- 04-03 Task 1 landed uncommitted: internal/streamtoken (service/api/service_test), AC-1/AC-2 green, L-005 negative controls in TestConsumeBurnsTokenOnce
+- Task 2 design fully locked in handoff (root-mux token-only lane, ingest hooks ...any type-switch, SSE_* knobs, AC-5 source_changed ordering) — do not re-derive
+- Standing: R-8 auto-next, all in-session, sequential tests via TEST_POSTGRES_DSN@5433, everything stays uncommitted on main; cstack-reflect → rsi at UNIFY; 04-04 (wave 11) after 04-03
 DUE NOW (2026-11-16): DEBT-001 operator assets before any deploy; Phase 0 exit = 9/9 ops/phase0 gates + DEBT-001.
 Resume context: Design doc `.paul/design/specs/pricehub.md` is the build brief; review debt R1–R7 mapped into ROADMAP phase scopes
 

@@ -1,0 +1,568 @@
+- generic [active] [ref=e1]:
+  - banner
+  - generic [ref=e2]:
+    - generic [ref=e3]:
+      - generic [ref=e5]:
+        - generic [ref=e6]:
+          - generic [ref=e12]: "Now Live: Cboe Europe real-time data for all major European stocks."
+          - link "Data add-ons " [ref=e14] [cursor=pointer]:
+            - /url: https://twelvedata.com/account/add-ons
+        - button "Close banner" [ref=e15] [cursor=pointer]
+      - generic [ref=e19]:
+        - button "United States opens in 1h 46m" [ref=e20] [cursor=pointer]:
+          - generic [ref=e22]: United States
+          - generic [ref=e23]: opens in 1h 46m
+        - generic [ref=e28]:
+          - list [ref=e29]:
+            - listitem [ref=e30]:
+              - link "0700" [ref=e32] [cursor=pointer]:
+                - /url: https://twelvedata.com/markets/354132/stock/hkex/0700
+              - text: "389.20"
+              - generic [ref=e33]: 0.67%
+            - listitem [ref=e34]:
+              - link "EUR/USD" [ref=e36] [cursor=pointer]:
+                - /url: https://twelvedata.com/markets/503145/forex/eur-usd
+              - text: "1.10"
+              - generic [ref=e37]: "-0.11%"
+            - listitem [ref=e38]:
+              - link "AAPL" [ref=e40] [cursor=pointer]:
+                - /url: https://twelvedata.com/markets/861640/stock/nasdaq/aapl
+              - text: "357.99"
+              - generic [ref=e41]: 0.88%
+            - listitem [ref=e42]:
+              - link "TSLA" [ref=e44] [cursor=pointer]:
+                - /url: https://twelvedata.com/markets/192184/stock/nasdaq/tsla
+              - text: "385.00"
+              - generic [ref=e45]: "-3.13%"
+            - listitem [ref=e46]:
+              - link "7203" [ref=e48] [cursor=pointer]:
+                - /url: https://twelvedata.com/markets/188605/stock/jpx/7203
+              - text: 3,426.00
+              - generic [ref=e49]: 0.23%
+            - listitem [ref=e50]:
+              - link "USD/JPY" [ref=e52] [cursor=pointer]:
+                - /url: https://twelvedata.com/markets/100641/forex/usd-jpy
+              - text: "159.47"
+              - generic [ref=e53]: "-0.09%"
+            - listitem [ref=e54]:
+              - link "XPT/USD" [ref=e56] [cursor=pointer]:
+                - /url: https://twelvedata.com/markets/609128/commodity/xpt-usd
+              - text: 1,003.20
+              - generic [ref=e57]: 0.33%
+            - listitem [ref=e58]:
+              - link "ETH/USD" [ref=e60] [cursor=pointer]:
+                - /url: https://twelvedata.com/markets/679245/crypto/binance/eth-usd
+              - text: 1,799.68
+              - generic [ref=e61]: "-1.94%"
+            - listitem [ref=e62]:
+              - link "2330" [ref=e64] [cursor=pointer]:
+                - /url: https://twelvedata.com/markets/655047/stock/twse/2330
+              - text: 2,225.00
+              - generic [ref=e65]: "-5.32%"
+            - listitem [ref=e66]:
+              - link "005930" [ref=e68] [cursor=pointer]:
+                - /url: https://twelvedata.com/markets/150300/stock/krx/005930
+              - text: 196,800.00
+              - generic [ref=e69]: "-4.47%"
+            - listitem [ref=e70]:
+              - link "MC" [ref=e72] [cursor=pointer]:
+                - /url: https://twelvedata.com/markets/925722/stock/euronext/mc
+              - text: "405.70"
+              - generic [ref=e73]: 0.56%
+            - listitem [ref=e74]:
+              - link "AZN" [ref=e76] [cursor=pointer]:
+                - /url: https://twelvedata.com/markets/107973/stock/lse/azn
+              - text: 14,094.00
+              - generic [ref=e77]: 0.80%
+            - listitem [ref=e78]:
+              - link "ASML" [ref=e80] [cursor=pointer]:
+                - /url: https://twelvedata.com/markets/890108/stock/euronext/asml
+              - text: 1,305.80
+              - generic [ref=e81]: "-2.46%"
+          - list [ref=e82]:
+            - listitem [ref=e83]:
+              - link "0700" [ref=e85] [cursor=pointer]:
+                - /url: https://twelvedata.com/markets/354132/stock/hkex/0700
+              - text: "389.20"
+              - generic [ref=e86]: 0.67%
+            - listitem [ref=e87]:
+              - link "EUR/USD" [ref=e89] [cursor=pointer]:
+                - /url: https://twelvedata.com/markets/503145/forex/eur-usd
+              - text: "1.10"
+              - generic [ref=e90]: "-0.11%"
+            - listitem [ref=e91]:
+              - link "AAPL" [ref=e93] [cursor=pointer]:
+                - /url: https://twelvedata.com/markets/861640/stock/nasdaq/aapl
+              - text: "357.99"
+              - generic [ref=e94]: 0.88%
+            - listitem [ref=e95]:
+              - link "TSLA" [ref=e97] [cursor=pointer]:
+                - /url: https://twelvedata.com/markets/192184/stock/nasdaq/tsla
+              - text: "385.00"
+              - generic [ref=e98]: "-3.13%"
+            - listitem [ref=e99]:
+              - link "7203" [ref=e101] [cursor=pointer]:
+                - /url: https://twelvedata.com/markets/188605/stock/jpx/7203
+              - text: 3,426.00
+              - generic [ref=e102]: 0.23%
+            - listitem [ref=e103]:
+              - link "USD/JPY" [ref=e105] [cursor=pointer]:
+                - /url: https://twelvedata.com/markets/100641/forex/usd-jpy
+              - text: "159.47"
+              - generic [ref=e106]: "-0.09%"
+            - listitem [ref=e107]:
+              - link "XPT/USD" [ref=e109] [cursor=pointer]:
+                - /url: https://twelvedata.com/markets/609128/commodity/xpt-usd
+              - text: 1,003.20
+              - generic [ref=e110]: 0.33%
+            - listitem [ref=e111]:
+              - link "ETH/USD" [ref=e113] [cursor=pointer]:
+                - /url: https://twelvedata.com/markets/679245/crypto/binance/eth-usd
+              - text: 1,799.68
+              - generic [ref=e114]: "-1.94%"
+            - listitem [ref=e115]:
+              - link "2330" [ref=e117] [cursor=pointer]:
+                - /url: https://twelvedata.com/markets/655047/stock/twse/2330
+              - text: 2,225.00
+              - generic [ref=e118]: "-5.32%"
+            - listitem [ref=e119]:
+              - link "005930" [ref=e121] [cursor=pointer]:
+                - /url: https://twelvedata.com/markets/150300/stock/krx/005930
+              - text: 196,800.00
+              - generic [ref=e122]: "-4.47%"
+            - listitem [ref=e123]:
+              - link "MC" [ref=e125] [cursor=pointer]:
+                - /url: https://twelvedata.com/markets/925722/stock/euronext/mc
+              - text: "405.70"
+              - generic [ref=e126]: 0.56%
+            - listitem [ref=e127]:
+              - link "AZN" [ref=e129] [cursor=pointer]:
+                - /url: https://twelvedata.com/markets/107973/stock/lse/azn
+              - text: 14,094.00
+              - generic [ref=e130]: 0.80%
+            - listitem [ref=e131]:
+              - link "ASML" [ref=e133] [cursor=pointer]:
+                - /url: https://twelvedata.com/markets/890108/stock/euronext/asml
+              - text: 1,305.80
+              - generic [ref=e134]: "-2.46%"
+      - navigation [ref=e135]:
+        - generic [ref=e136]:
+          - link "twelve data" [ref=e137] [cursor=pointer]:
+            - /url: https://twelvedata.com
+            - generic [ref=e138]: twelve
+            - text: data
+          - generic [ref=e139]:
+            - list [ref=e140]:
+              - listitem [ref=e141]:
+                - button "Products" [ref=e142] [cursor=pointer]
+              - listitem [ref=e144]:
+                - button "Developers" [ref=e145] [cursor=pointer]
+              - listitem [ref=e147]:
+                - button "Company" [ref=e148] [cursor=pointer]
+              - link "Pricing" [ref=e150] [cursor=pointer]:
+                - /url: https://twelvedata.com/pricing
+            - list [ref=e152]:
+              - listitem [ref=e153]:
+                - button "Search symbols" [ref=e154] [cursor=pointer]
+              - listitem [ref=e159]:
+                - link "Book a demo" [ref=e160] [cursor=pointer]:
+                  - /url: https://calendly.com/d/ctrc-8r3-zmw/demo-of-twelve-data
+              - listitem [ref=e161]:
+                - link "Sign in" [ref=e162] [cursor=pointer]:
+                  - /url: https://twelvedata.com/login
+    - generic [ref=e165]:
+      - generic [ref=e170]:
+        - heading [level=1] [ref=e171]:
+          - strong [ref=e172]: Financial Data
+          - text: that drives your success
+        - heading "Access stocks, forex and other financial assets from anywhere at any time." [level=2] [ref=e173]
+        - link "Start now" [ref=e174] [cursor=pointer]:
+          - /url: https://twelvedata.com/register
+        - link "Contact sales " [ref=e175] [cursor=pointer]:
+          - /url: https://twelvedata.com/contact/sales
+      - generic [ref=e416]:
+        - generic [ref=e417]:
+          - text: Single platform
+          - heading "APIs, WebSocket, SDKs unified for all financial data" [level=3] [ref=e418]
+          - paragraph [ref=e419]:
+            - text: We bring everything together that is required to build a successful trading system, fintech product, and empower your research. Twelve Data’s products include
+            - link "stock" [ref=e420] [cursor=pointer]:
+              - /url: https://twelvedata.com/stocks
+            - text: ","
+            - link "forex" [ref=e421] [cursor=pointer]:
+              - /url: https://twelvedata.com/forex
+            - text: ","
+            - link "cryptocurrency" [ref=e422] [cursor=pointer]:
+              - /url: https://twelvedata.com/cryptocurrency
+            - text: ","
+            - link "ETF" [ref=e423] [cursor=pointer]:
+              - /url: https://twelvedata.com/etf
+            - text: ","
+            - link "fundamentals" [ref=e424] [cursor=pointer]:
+              - /url: https://twelvedata.com/fundamentals
+            - text: ","
+            - link "various spreadsheets add-ins" [ref=e425] [cursor=pointer]:
+              - /url: https://twelvedata.com/spreadsheets
+            - text: ", and everything in between."
+          - paragraph [ref=e426]:
+            - text: We also help to build unique
+            - link "solutions" [ref=e427] [cursor=pointer]:
+              - /url: https://twelvedata.com/expertise
+            - text: ","
+            - link "educate" [ref=e428] [cursor=pointer]:
+              - /url: https://twelvedata.com/education
+            - text: ","
+            - link "level-up the business" [ref=e429] [cursor=pointer]:
+              - /url: https://twelvedata.com/customers
+            - text: ", and much more."
+          - link "Start with market data" [ref=e430] [cursor=pointer]:
+            - /url: https://twelvedata.com/market-data
+        - list [ref=e437]:
+          - listitem [ref=e438]:
+            - generic [ref=e439]: "{"
+          - listitem [ref=e440]:
+            - generic [ref=e441]: "\"symbol\": \"JPM\","
+          - listitem [ref=e442]:
+            - generic [ref=e443]: "\"name\": \"JPMorgan Chase & Co.\","
+          - listitem [ref=e444]:
+            - generic [ref=e445]: "\"exchange\": \"NYSE\","
+          - listitem [ref=e446]:
+            - generic [ref=e447]: "\"mic_code\": \"XNYS\","
+          - listitem [ref=e448]:
+            - generic [ref=e449]: "\"currency\": \"USD\","
+          - listitem [ref=e450]:
+            - generic [ref=e451]: "\"datetime\": \"2025-04-14\","
+          - listitem [ref=e452]:
+            - generic [ref=e453]: "\"timestamp\": 1744637400,"
+          - listitem [ref=e454]:
+            - generic [ref=e455]: "\"open\": \"237.10001\","
+          - listitem [ref=e456]:
+            - generic [ref=e457]: "\"high\": \"239.78000\","
+          - listitem [ref=e458]:
+            - generic [ref=e459]: "\"low\": \"233.63000\","
+          - listitem [ref=e460]:
+            - generic [ref=e461]: "\"close\": \"234.72000\","
+          - listitem [ref=e462]:
+            - generic [ref=e463]: "\"volume\": \"13015700\","
+          - listitem [ref=e464]:
+            - generic [ref=e465]: "\"previous_close\": \"236.20000\","
+          - listitem [ref=e466]:
+            - generic [ref=e467]: "\"change\": \"-1.48000\","
+          - listitem [ref=e468]:
+            - generic [ref=e469]: "\"percent_change\": \"-0.62658584\","
+          - listitem [ref=e470]:
+            - generic [ref=e471]: "\"average_volume\": \"17879180\","
+          - listitem [ref=e472]:
+            - generic [ref=e473]: "\"is_market_open\": false,"
+          - listitem [ref=e474]:
+            - generic [ref=e475]: "\"fifty_two_week\": {"
+          - listitem [ref=e476]:
+            - generic [ref=e477]: "\"low\": \"179.20000\","
+          - listitem [ref=e478]:
+            - generic [ref=e479]: "\"high\": \"280.25\","
+          - listitem [ref=e480]:
+            - generic [ref=e481]: "\"low_change\": \"55.52000\","
+          - listitem [ref=e482]:
+            - generic [ref=e483]: "\"high_change\": \"-45.53000\","
+          - listitem [ref=e484]:
+            - generic [ref=e485]: "\"low_change_percent\": \"30.98215\","
+          - listitem [ref=e486]:
+            - generic [ref=e487]: "\"high_change_percent\": \"-16.24621\","
+          - listitem [ref=e488]:
+            - generic [ref=e489]: "\"range\": \"179.199997 - 280.250000\""
+          - listitem [ref=e490]:
+            - generic [ref=e491]: "}"
+          - listitem [ref=e492]:
+            - generic [ref=e493]: "}"
+          - listitem [ref=e494]
+      - generic [ref=e502]:
+        - generic [ref=e503]:
+          - text: Designed for developers
+          - heading "The most powerful and easy-to-use APIs" [level=3] [ref=e504]
+          - paragraph [ref=e505]:
+            - text: We understand how tedious it is to think about different formats and integration barriers.
+            - link "Our APIs" [ref=e506] [cursor=pointer]:
+              - /url: https://support.twelvedata.com/en/collections/2999522-api-guide
+            - text: share easy to understand logic across all endpoints. WebSockets share the same structure, so you get 2 in 1.
+          - link "Read the docs" [ref=e507] [cursor=pointer]:
+            - /url: https://twelvedata.com/docs
+          - generic [ref=e508]:
+            - generic [ref=e509]:
+              - heading "Tools for your stack" [level=4] [ref=e517]
+              - paragraph [ref=e518]: We provide you with SDKs for the most popular languages.
+              - link "See libraries " [ref=e519] [cursor=pointer]:
+                - /url: https://twelvedata.com/docs#libraries
+            - generic [ref=e520]:
+              - heading "WebSocket" [level=4] [ref=e526]
+              - paragraph [ref=e527]: Connect to a real time stream of ultra low latency data.
+              - link "Explore docs " [ref=e528] [cursor=pointer]:
+                - /url: https://twelvedata.com/docs#websocket
+        - generic [ref=e530]:
+          - generic [ref=e532]:
+            - generic [ref=e533] [cursor=pointer]:
+              - radio "API" [checked]
+              - text: API
+            - generic [ref=e534] [cursor=pointer]:
+              - radio "WebSocket"
+              - text: WebSocket
+          - list [ref=e539]:
+            - listitem [ref=e540]:
+              - generic [ref=e541]: from twelvedata import TDClient
+            - listitem [ref=e542]
+            - listitem [ref=e544]:
+              - generic [ref=e545]: td = TDClient(apikey="YOUR_API_KEY_HERE")
+            - listitem [ref=e546]
+            - listitem [ref=e548]:
+              - generic [ref=e549]: ts = td.time_series(
+            - listitem [ref=e550]:
+              - generic [ref=e551]: symbol="AAPL",
+            - listitem [ref=e552]:
+              - generic [ref=e553]: interval="1min",
+            - listitem [ref=e554]:
+              - generic [ref=e555]: outputsize=12,
+            - listitem [ref=e556]:
+              - generic [ref=e557]: )
+            - listitem [ref=e558]
+            - listitem [ref=e560]:
+              - generic [ref=e561]: print(ts.as_json())
+            - listitem [ref=e562]
+          - generic [ref=e567]:
+            - generic [ref=e568] [cursor=pointer]:
+              - radio "Python" [checked]
+              - text: Python
+            - generic [ref=e569] [cursor=pointer]:
+              - radio "Go"
+              - text: Go
+            - generic [ref=e570] [cursor=pointer]:
+              - radio "C++"
+              - text: C++
+            - generic [ref=e571] [cursor=pointer]:
+              - radio "C#"
+              - text: C#
+            - generic [ref=e572] [cursor=pointer]:
+              - radio "Java"
+              - text: Java
+            - generic [ref=e573] [cursor=pointer]:
+              - radio "R"
+              - text: R
+      - generic [ref=e576]:
+        - generic [ref=e577]:
+          - text: Why Twelve Data
+          - heading "A technology-first approach together with exceptional service." [level=3] [ref=e578]
+        - generic [ref=e579]:
+          - generic [ref=e580]:
+            - heading "Data coverage" [level=4] [ref=e590]
+            - paragraph [ref=e591]: We support around 100 000 symbols across a different range of assets available from all over the world.
+          - generic [ref=e592]:
+            - heading "Fast moving" [level=4] [ref=e606]
+            - paragraph [ref=e607]: Every day, from year to year we release hundreds of new features to make sure that you stay ahead of the industry.
+          - generic [ref=e608]:
+            - heading "Reliability" [level=4] [ref=e615]
+            - paragraph [ref=e616]: Our system has 99.95% SLA. Twelve Data tends to raise the standards for quality and uptime to the next level.
+          - generic [ref=e617]:
+            - heading "Latency" [level=4] [ref=e628]
+            - paragraph [ref=e629]: Real time data streaming via WebSockets has ultra low latency at only ~170 ms on average for all instruments.
+      - generic [ref=e633]:
+        - text: Think globally
+        - heading "More than data provider" [level=3] [ref=e634]
+        - paragraph [ref=e635]: For those individuals and companies who want to challenge the world, Twelve Data makes it possible to achieve their goals. Our decentalized team is located across the world and helps to make next big step.
+        - generic [ref=e636]:
+          - generic [ref=e637]:
+            - generic [ref=e638]: 700M+
+            - paragraph [ref=e639]: API requests performed per day, peaking 1M+ per minute.
+          - generic [ref=e640]:
+            - generic [ref=e641]: 250+
+            - paragraph [ref=e642]: Exchanges are supported, across the world.
+          - generic [ref=e643]:
+            - generic [ref=e644]: 82,000+
+            - paragraph [ref=e645]: Different financial assets and many more to come.
+          - generic [ref=e646]:
+            - generic [ref=e647]: 90+
+            - paragraph [ref=e648]: Countries from where data comes from.
+      - generic [ref=e652]:
+        - generic [ref=e653]: Explore data
+        - heading "All world market data" [level=2] [ref=e654]
+        - button "Stock, crypto, forex, ETF, and other symbols" [ref=e655] [cursor=pointer]
+        - generic [ref=e658]:
+          - link [ref=e660] [cursor=pointer]:
+            - /url: https://twelvedata.com/stocks
+            - generic [ref=e661]:
+              - heading "Stocks" [level=2] [ref=e669]
+              - paragraph [ref=e670]: 190,000+ symbols
+          - link [ref=e672] [cursor=pointer]:
+            - /url: https://twelvedata.com/forex
+            - generic [ref=e673]:
+              - heading "Forex" [level=2] [ref=e690]
+              - paragraph [ref=e691]: 1,300+ pairs
+          - link [ref=e693] [cursor=pointer]:
+            - /url: https://twelvedata.com/cryptocurrency
+            - generic [ref=e694]:
+              - heading "Crypto" [level=2] [ref=e704]
+              - paragraph [ref=e705]: 1,900+ pairs
+          - link [ref=e707] [cursor=pointer]:
+            - /url: https://twelvedata.com/etf
+            - generic [ref=e708]:
+              - heading "ETFs" [level=2] [ref=e715]
+              - paragraph [ref=e716]: 56,000+ symbols
+          - link [ref=e718] [cursor=pointer]:
+            - /url: https://twelvedata.com/commodities
+            - generic [ref=e719]:
+              - heading "Commodities" [level=2] [ref=e740]
+              - paragraph [ref=e741]: 30+ symbols
+      - generic [ref=e744]:
+        - generic [ref=e745]:
+          - heading "Ready to get started?" [level=3] [ref=e746]
+          - paragraph [ref=e747]:
+            - text: Explore
+            - link "Market Data" [ref=e748] [cursor=pointer]:
+              - /url: https://twelvedata.com/market-data
+            - text: ", or create an account and start working with the data. You can also leave us a note and we will prepare custom plan for your needs."
+          - link "Start now" [ref=e749] [cursor=pointer]:
+            - /url: https://twelvedata.com/register
+          - link "Contact sales " [ref=e750] [cursor=pointer]:
+            - /url: https://twelvedata.com/contact/sales
+        - generic [ref=e751]:
+          - heading "Simple pricing" [level=4] [ref=e756]
+          - paragraph [ref=e757]: Pay for what you need. No hidden or implicit fees.
+          - strong [ref=e758]:
+            - link "Pricing " [ref=e759] [cursor=pointer]:
+              - /url: https://twelvedata.com/pricing
+        - generic [ref=e760]:
+          - heading "Begin with API" [level=4] [ref=e770]
+          - paragraph [ref=e771]: Integrate Twelve Data in as little as 5 minutes.
+          - strong [ref=e772]:
+            - link "Docs " [ref=e773] [cursor=pointer]:
+              - /url: https://twelvedata.com/docs
+    - contentinfo [ref=e775]:
+      - generic [ref=e777]:
+        - generic [ref=e778]:
+          - link "twelvedata" [ref=e779] [cursor=pointer]:
+            - /url: https://twelvedata.com
+          - paragraph [ref=e780]: Copyright © 2026 Twelve Data Pte. Ltd. All rights reserved.
+          - link "Twelve Data on GitHub" [ref=e781] [cursor=pointer]:
+            - /url: https://github.com/twelvedata
+          - link "Twelve Data on X (Twitter)" [ref=e784] [cursor=pointer]:
+            - /url: https://twitter.com/TwelveData
+          - link "Twelve Data on Telegram" [ref=e787] [cursor=pointer]:
+            - /url: https://t.me/twelvedata
+          - link "Twelve Data on LinkedIn" [ref=e790] [cursor=pointer]:
+            - /url: https://www.linkedin.com/company/twelvedata
+          - link "SOC 2 Type II · GDPR · CCPA" [ref=e793] [cursor=pointer]:
+            - /url: https://security.twelvedata.com/
+        - generic [ref=e796]:
+          - heading "Products" [level=4] [ref=e797]
+          - list [ref=e798]:
+            - listitem [ref=e799]:
+              - link "Stocks" [ref=e800] [cursor=pointer]:
+                - /url: https://twelvedata.com/stocks
+            - listitem [ref=e801]:
+              - link "Forex (FX)" [ref=e802] [cursor=pointer]:
+                - /url: https://twelvedata.com/forex
+            - listitem [ref=e803]:
+              - link "Crypto" [ref=e804] [cursor=pointer]:
+                - /url: https://twelvedata.com/cryptocurrency
+            - listitem [ref=e805]:
+              - link "ETFs" [ref=e806] [cursor=pointer]:
+                - /url: https://twelvedata.com/etf
+            - listitem [ref=e807]:
+              - link "Mutual funds" [ref=e808] [cursor=pointer]:
+                - /url: https://twelvedata.com/mutual-funds
+            - listitem [ref=e809]:
+              - link "Exchanges" [ref=e810] [cursor=pointer]:
+                - /url: https://twelvedata.com/exchanges
+            - listitem [ref=e811]:
+              - link "Search symbols" [ref=e812] [cursor=pointer]:
+                - /url: https://twelvedata.com/markets
+            - listitem [ref=e813]:
+              - link "Excel" [ref=e814] [cursor=pointer]:
+                - /url: https://twelvedata.com/excel
+            - listitem [ref=e815]:
+              - link "Google Sheets" [ref=e816] [cursor=pointer]:
+                - /url: https://twelvedata.com/google-sheets
+            - listitem [ref=e817]:
+              - link "Pricing" [ref=e818] [cursor=pointer]:
+                - /url: https://twelvedata.com/pricing
+        - generic [ref=e819]:
+          - heading "Developers" [level=4] [ref=e820]
+          - list [ref=e821]:
+            - listitem [ref=e822]:
+              - link "API documentation" [ref=e823] [cursor=pointer]:
+                - /url: https://twelvedata.com/docs
+            - listitem [ref=e824]:
+              - link "WebSocket documentation" [ref=e825] [cursor=pointer]:
+                - /url: https://twelvedata.com/docs#websocket
+            - listitem [ref=e826]:
+              - link "Request builder" [ref=e827] [cursor=pointer]:
+                - /url: https://twelvedata.com/request-builder
+            - listitem [ref=e828]:
+              - link "System status" [ref=e829] [cursor=pointer]:
+                - /url: https://twelvedata.isitup.cloud
+            - listitem [ref=e830]:
+              - link "Roadmap" [ref=e831] [cursor=pointer]:
+                - /url: https://roadmap.twelvedata.com/?statuses=open,completed&view=recent
+        - generic [ref=e832]:
+          - heading "Company" [level=4] [ref=e833]
+          - list [ref=e834]:
+            - listitem [ref=e835]:
+              - link "About" [ref=e836] [cursor=pointer]:
+                - /url: https://twelvedata.com/about
+            - listitem [ref=e837]:
+              - link "Customers" [ref=e838] [cursor=pointer]:
+                - /url: https://twelvedata.com/customers
+            - listitem [ref=e839]:
+              - link "Education" [ref=e840] [cursor=pointer]:
+                - /url: https://twelvedata.com/education
+            - listitem [ref=e841]:
+              - link "Expertise" [ref=e842] [cursor=pointer]:
+                - /url: https://twelvedata.com/expertise
+            - listitem [ref=e843]:
+              - link "Careers" [ref=e844] [cursor=pointer]:
+                - /url: https://twelvedata.com/careers
+            - listitem [ref=e845]:
+              - link "Brand assets" [ref=e846] [cursor=pointer]:
+                - /url: https://twelvedata.com/brand-assets
+            - listitem [ref=e847]:
+              - link "News" [ref=e848] [cursor=pointer]:
+                - /url: https://twelvedata.com/news
+        - generic [ref=e849]:
+          - heading "Resources" [level=4] [ref=e850]
+          - list [ref=e851]:
+            - listitem [ref=e852]:
+              - link "Support" [ref=e853] [cursor=pointer]:
+                - /url: https://support.twelvedata.com/
+            - listitem [ref=e854]:
+              - link "Contact" [ref=e855] [cursor=pointer]:
+                - /url: https://twelvedata.com/contact
+            - listitem [ref=e856]:
+              - link "Privacy policy" [ref=e857] [cursor=pointer]:
+                - /url: https://twelvedata.com/privacy
+            - listitem [ref=e858]:
+              - link "Terms of use" [ref=e859] [cursor=pointer]:
+                - /url: https://twelvedata.com/terms
+            - listitem [ref=e860]:
+              - link "Security center" [ref=e861] [cursor=pointer]:
+                - /url: https://security.twelvedata.com/
+            - listitem [ref=e862]:
+              - link "Cookie policy" [ref=e863] [cursor=pointer]:
+                - /url: https://twelvedata.com/cookies
+            - listitem [ref=e864]:
+              - link "Manage cookies" [ref=e865] [cursor=pointer]:
+                - /url: https://twelvedata.com/cookie-preferences
+            - listitem [ref=e866]:
+              - link "Sitemap" [ref=e867] [cursor=pointer]:
+                - /url: https://twelvedata.com/sitemap
+  - complementary [ref=e868]:
+    - region "We value your privacy" [ref=e870]:
+      - generic [ref=e871]:
+        - heading "We value your privacy" [level=2] [ref=e872]
+        - paragraph [ref=e873]:
+          - text: We use cookies to run the site, measure how it’s used, and support our marketing. Accept all, reject all, or choose which cookies to allow in settings. See
+          - link "our Cookie Policy" [ref=e874] [cursor=pointer]:
+            - /url: https://twelvedata.com/cookies
+          - text: for details.
+      - generic [ref=e875]:
+        - generic [ref=e876]:
+          - button "Reject all" [ref=e878] [cursor=pointer]
+          - link "Explain" [ref=e881] [cursor=pointer]:
+            - /url: "#cookie-consent-settings"
+        - button "Accept all cookies" [ref=e885] [cursor=pointer]

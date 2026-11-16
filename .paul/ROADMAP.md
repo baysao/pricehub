@@ -28,9 +28,7 @@ Phases: 0 of 7 complete
 | 1 | Contract annex & repo scaffold | 2 | Plans done; CI's real run = first push | - |
 | 2 | Auth, tenancy & API keys | 3 | Plans complete (phase exit pending) | - |
 | 3 | Billing (SePay/VietQR) | 4 | Plans complete (sandbox live run = DEBT-009) | - |
-| 4 | Data plane (collector, ingest, cache, REST+SSE) | 4 | In progress (04-01 applying) | - |
-| 3 | Billing (SePay/VietQR) | 4 | Not started | - |
-| 4 | Data plane (collector, ingest, cache, REST+SSE) | 4 | Not started | - |
+| 4 | Data plane (collector, ingest, cache, REST+SSE) | 4 | Plans complete (4); APPLY starting | - |
 | 5 | Dashboard (8 views, vi/en) | 4 | Not started | - |
 | 6 | Ops, hardening & sandbox exit | 3 | Not started | - |
 

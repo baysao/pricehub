@@ -27,6 +27,8 @@ var controlPlaneTables = map[string]bool{
 	"payment_intents": true, "payment_events": true,
 	"unmatched_transactions": true, "entitlements": true,
 	"invoices": true, "audit_events": true,
+	"route_states": true, "route_change_events": true,
+	"usage_counters": true,
 	"schema_migrations": true,
 }
 
