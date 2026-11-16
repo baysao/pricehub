@@ -6,7 +6,7 @@
 ## Mode
 
 ```yaml
-mode: lite   # lite (default) | full; see paul-config "Mode". Customized: pstack enabled
+mode: lite   # lite (default) | full; see paul-config "Mode". No customizations
 ```
 
 ## Project Settings
@@ -31,11 +31,11 @@ tools:
 
 ```yaml
 security_audit:
-  enabled: false              # default; true = trust-surface plans name /paul:security, phase exits run it
-  default_profile: standard   # quick | standard | deep (kept for a later re-enable)
+  enabled: true               # re-enabled 2026-11-16; trust-surface plans name /paul:security, phase exits run it
+  default_profile: standard   # quick | standard | deep (kept from the prior enable)
 ```
 
-*Off (2026-11-16): no automatic security review, no new security debt rows; `/paul:security` runs only when typed. When on: trust-surface plans (auth, payments, endpoints, parsing) name a guidance-mode review; confirmed critical/high findings land as `blocking = "phase-NN-exit"` debt rows. Validator caveat: full-audit `findings.json` cannot be validated on Windows (`O_NOFOLLOW` undefined) — guidance-mode review runs anywhere; expect blocking rows only on a POSIX host or when a finding is evidenced statically.*
+*Re-enabled (2026-11-16): trust-surface plans (auth, payments, endpoints, parsing) name a guidance-mode review; confirmed critical/high findings land as `blocking = "phase-NN-exit"` debt rows — with `debt_store: true` restored by the parallel session, they land in DEBT.toml as before. Validator caveat: full-audit `findings.json` cannot be validated on Windows (`O_NOFOLLOW` undefined) — guidance-mode review runs anywhere; expect blocking rows only on a POSIX host or when a finding is evidenced statically.*
 
 ### SonarQube
 
@@ -55,8 +55,8 @@ enterprise_plan_audit:
 
 ```yaml
 special_flows:
-  pstack: enabled            # the one pstack switch (mode lite, customized)
-  pstack_stage: plan         # default; plan | apply | both (only used while pstack is enabled)
+  pstack: disabled           # lite
+  pstack_stage: plan         # lite; plan | apply | both (only used while pstack is enabled)
   uxui: disabled             # lite
   design_research: disabled  # lite (project renders UI; turn on with /paul-config before a UI phase)
   row_overrides: {}
@@ -69,15 +69,22 @@ special_flows:
 preferences:
   auto_commit: false
   verbose_output: false
-  parallel_agents: true    # operator default; APPLY waves + pstack fan-out run concurrently
-  cstack_reflect: true    # default; cstack-reflect -> rsi at each plan's UNIFY
-  pstack_reflect: false   # default; true = run the pstack reflect panel -> rsi handoff at each phase UNIFY
+  debt_store: true         # default (lite and full); false = no DEBT.toml rows or gates
+  learnings: true          # auto-on with cstack_reflect; LEARNINGS.md read at plan, written at UNIFY
+  parallel_agents: true    # operator default; APPLY worktree waves + pstack fan-out + egm-* panels run concurrently; false = one at a time
+  cstack_reflect: true    # re-enabled 2026-11-16; true = cstack-reflect -> rsi at each plan's UNIFY
+  pstack_reflect: false   # lite default; true = run the pstack reflect panel -> rsi handoff at each phase UNIFY
 ```
 
 ## Amendment History
 
 | Date | Change | Reason |
 |------|--------|--------|
+| 2026-11-16 | `security_audit.enabled: false → true` (profile standard restored) + `cstack_reflect: false → true` (auto-turns `learnings: true`) | operator directive via /paul-config: the wave-11 SSE/collector surfaces and Phase 5's dashboard get the security review lane; reflect→rsi chain back on at every plan's UNIFY |
+| 2026-11-16 | `debt_store: false → true` (lite now keeps the debt store on); `learnings` stays `false` and turns on automatically while `cstack_reflect` or `pstack_reflect` is on | framework change via /paul-config: debt gates at session start, plan time, APPLY start and phase exit run again from the rows on disk (DEBT-001, DEBT-002, DEBT-009 still waiting); Session Rules R-4, R-5, R-7 active again; mode stays lite, no customizations |
+| 2026-11-16 | `mode: lite` applied with no customizations: `special_flows.pstack: enabled → disabled`; every other switch already at its lite value (pstack_stage plan, uxui/design_research disabled, debt_store/learnings/cstack_reflect/pstack_reflect false, security_audit off, parallel_agents true) | operator request via /paul-config "lite mode on"; pstack preset rows removed from SPECIAL-FLOWS.md (architect, interrogate, swarm, technical-writing, show-me-your-work, paul-security, cstack-reflect, reflect); Session Rules kept; drafted 04-03 and 04-04 list architect, cstack-reflect, poteto-mode (04-03 also paul-security) in `<skills>`: those rows are skipped at their checked moments |
+| 2026-11-16 | `debt_store` and `learnings` added, both `false` (new switches; lite turns them off) | operator request via /paul-config: lite drops the DEBT.toml store with its gates and LEARNINGS.md; DEBT.toml and LEARNINGS.md left on disk untouched; the 3 open rows (DEBT-001, DEBT-002, DEBT-009) copied to STATE.md Deferred Issues; new deferrals go to ISSUES.md + STATE.md; mode stays lite (customized: pstack enabled) |
+| 2026-11-16 | `cstack_reflect: true → false` (lite mode now turns cstack-reflect and rsi off; full keeps them on) | operator request via /paul-config: lite drops the per-plan cstack-reflect -> rsi pass; each plan's UNIFY writes `reflect: skipped (cstack_reflect: false)` and `rsi: skipped (cstack_reflect: false)`; mode stays lite (customized: pstack enabled) |
 | 2026-11-16 | `cstack_reflect: false → true` (new framework default); pass moved from APPLY to every plan's UNIFY | operator request: cstack-reflect is cheap, runs by default at UNIFY with rsi after it; pstack_reflect (phase panel) stays off; APPLY ends with the SUMMARY; via /paul-config |
 | 2026-11-16 | `special_flows.pstack: disabled → enabled` (stage `plan`) | operator request: pstack runs at PLAN (architect required; interrogate, swarm optional) and its sketch goes into each plan; APPLY runs in-session with no poteto-mode/architect stops; reflect rows and paul-security row re-written in gated form (cstack_reflect, pstack_reflect, security_audit all still off); mode stays lite, now customized; via /paul-config |
 | 2026-11-16 | `pstack_stage: plan` added (new key, default) | framework change: when pstack is on, architect (+ interrogate, swarm) runs at PLAN and its sketch goes into the plan; APPLY runs in-session with no poteto-mode/architect stops; pstack itself stays disabled here; via /paul-config |
