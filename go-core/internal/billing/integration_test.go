@@ -6,6 +6,9 @@ package billing
 
 import (
 	"context"
+	"encoding/json"
+	"net/http"
+	"net/http/httptest"
 	"os"
 	"strings"
 	"testing"
@@ -440,5 +443,71 @@ func TestQueryLayerAndGuards(t *testing.T) {
 			t.Fatalf("order_code collision at %d", i)
 		}
 		seen[ni.OrderCode] = true
+	}
+}
+
+func TestWebhookMatrix(t *testing.T) {
+	pool, b, _, wsID := billingFixture(t)
+	ctx := context.Background()
+	mux := http.NewServeMux()
+	MountWebhook(mux, b, SePayConfig{Username: "mch", Password: "sec"})
+
+	// Bad auth: 401 envelope, no state touched.
+	rec := httptest.NewRecorder()
+	req := httptest.NewRequest("POST", "/v1/webhooks/payments/sepay", strings.NewReader(`{"order_code":"x"}`))
+	req.SetBasicAuth("mch", "wrong")
+	mux.ServeHTTP(rec, req)
+	if rec.Code != http.StatusUnauthorized {
+		t.Fatalf("bad auth: want 401, got %d", rec.Code)
+	}
+
+	in, qr, err := b.CheckoutQR(ctx, wsID, "flat-monthly")
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Unknown order: acked + unmatched row.
+	body, _ := json.Marshal(map[string]any{"order_code": "PH1-UNKNOWN00", "amount": 750000, "transaction_id": "utx-w1"})
+	rec = webhookReq(mux, "mch", "sec", string(body))
+	if rec.Code != http.StatusOK {
+		t.Errorf("unknown order ack: want 200, got %d", rec.Code)
+	}
+	var n int
+	_ = pool.QueryRow(ctx, `SELECT count(*) FROM unmatched_transactions WHERE provider_transaction_id = 'utx-w1'`).Scan(&n)
+	if n != 1 {
+		t.Errorf("unmatched row: %d", n)
+	}
+
+	// Valid webhook: paid.
+	body, _ = json.Marshal(map[string]any{"order_code": qr.OrderCode, "amount": in.AmountMinor, "transaction_id": "utx-w2"})
+	rec = webhookReq(mux, "mch", "sec", string(body))
+	if rec.Code != http.StatusOK {
+		t.Fatalf("valid webhook: want 200, got %d", rec.Code)
+	}
+	if s := intentStatus(t, pool, in.ID); s != "paid" {
+		t.Errorf("valid webhook state: %q", s)
+	}
+
+	// Duplicate: acked, still paid, one event.
+	body, _ = json.Marshal(map[string]any{"order_code": qr.OrderCode, "amount": in.AmountMinor, "transaction_id": "utx-w2"})
+	rec = webhookReq(mux, "mch", "sec", string(body))
+	if rec.Code != http.StatusOK {
+		t.Fatalf("duplicate ack: want 200, got %d", rec.Code)
+	}
+	_ = pool.QueryRow(ctx, `SELECT count(*) FROM payment_events WHERE provider_transaction_id = 'utx-w2'`).Scan(&n)
+	if n != 1 {
+		t.Errorf("duplicate event rows: %d", n)
+	}
+
+	// CheckoutQR: P1 applied + QR fields present.
+	in2, qr2, err := b.CheckoutQR(ctx, wsID, "flat-monthly")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if s := intentStatus(t, pool, in2.ID); s != "pending" {
+		t.Errorf("CheckoutQR state: %q", s)
+	}
+	if qr2.OrderCode == "" || qr2.AmountMinor != 750000 || qr2.Description != qr2.OrderCode {
+		t.Errorf("QR payload wrong: %+v", qr2)
 	}
 }

@@ -89,4 +89,6 @@ kind = "tech"
 origin = "03-01 security review (SEC-020)"
 owner = "agent"
 trigger = "phase:03"
+status = "done"
+note = "Discharged 2026-11-16 in plan 03-02: webhook_amount_test.go TestWebhookAmountMatchBoundary asserts the boundary (one-VND-less webhook -> needs_reconciliation + zero entitlements; exact amount -> paid + entitlements); check passes bare"
 check = { type = "file_exists", path = "go-core/internal/billing/webhook_amount_test.go" }

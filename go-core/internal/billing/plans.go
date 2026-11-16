@@ -159,3 +159,22 @@ type Subscription struct {
 	Status      string
 	PeriodEnd   time.Time
 }
+
+// IntentByOrderCode resolves an intent by its SePay order reference.
+func (p *Plans) IntentByOrderCode(ctx context.Context, orderCode string) (Intent, error) {
+	var in Intent
+	err := p.pool.QueryRow(ctx, `
+		SELECT id, workspace_id, plan_version_id, amount_minor, currency, order_code, status, expires_at
+		FROM payment_intents WHERE order_code = $1`, orderCode).
+		Scan(&in.ID, &in.WorkspaceID, &in.PlanVersionID, &in.AmountMinor, &in.Currency,
+			&in.OrderCode, &in.Status, &in.ExpiresAt)
+	if err == pgx.ErrNoRows {
+		return Intent{}, ErrNotFound
+	}
+	return in, err
+}
+
+// IntentByOrderCode passthrough on Billing.
+func (b *Billing) IntentByOrderCode(ctx context.Context, orderCode string) (Intent, error) {
+	return (&Plans{pool: b.pool}).IntentByOrderCode(ctx, orderCode)
+}

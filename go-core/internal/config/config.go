@@ -19,6 +19,8 @@ type Config struct {
 	SessionTTL         time.Duration
 	LogLevel           string
 	AnnexVersion       string
+	SepayWebhookUsername string
+	SepayWebhookPassword string
 }
 
 // Required returns the variables that must be present; Optional carries defaults.
@@ -58,6 +60,8 @@ func Parse() (Config, error) {
 	}
 	c.LogLevel = envOr("LOG_LEVEL", "info")
 	c.AnnexVersion = envOr("ANNEX_VERSION", "0.1.0")
+	c.SepayWebhookUsername = os.Getenv("SEPAY_WEBHOOK_USERNAME")
+	c.SepayWebhookPassword = os.Getenv("SEPAY_WEBHOOK_PASSWORD")
 	if len(c.OAuthStateKey) < 32 {
 		return Config{}, errors.New("OAUTH_STATE_KEY must be at least 32 bytes")
 	}
@@ -69,6 +73,11 @@ func envOr(name, def string) string {
 		return v
 	}
 	return def
+}
+
+// SePayWebhookConfigured reports whether the webhook credentials exist.
+func (c Config) SePayWebhookConfigured() bool {
+	return c.SepayWebhookUsername != "" && c.SepayWebhookPassword != ""
 }
 
 // Complete reports whether every required var is set, for /readyz.

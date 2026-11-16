@@ -16,21 +16,21 @@ See: .paul/PROJECT.md (updated 2026-11-15)
 ## Current Position
 
 Milestone: v0.1 MVP Sandbox (v0.1.0)
-Phase: 3 of 7 (Billing) — plan 1 of 4 unified
-Plan: 03-01 unified (billing machines + storage; webhook caller is 03-02)
-Status: Loop closed; ready to plan 03-02 (SePay QR + webhook + single-writer enforcement)
-Last activity: 2026-11-16T03:00 — Applied 03-01: transition machines CAS-complete (83.7%), entitlements '*' sentinel, seed fixed (CTE visibility), DEBT-008 filed
+Phase: 3 of 7 (Billing) — plan 2 of 4 unified
+Plan: 03-02 unified (SePay checkout + webhook; DEBT-008 discharged)
+Status: Loop closed; ready to plan 03-03 (reconcile cron + admin queue + invoice)
+Last activity: 2026-11-16T03:20 — Applied 03-02: webhook boundary tested (amount-match regression = DEBT-008 discharged), unmatched intake, ack matrix
 
 Progress:
-- Milestone: [███░░░░░░░] 36% (8 of 22 plans unified)
-- Phase 3: [██░░░░░░░░] 25% (1 of 4 plans)
+- Milestone: [███░░░░░░░] 41% (9 of 22 plans unified)
+- Phase 3: [████░░░░░░] 50% (2 of 4 plans)
 
 ## Loop Position
 
 Current loop state:
 ```
 PLAN ──▶ APPLY ──▶ UNIFY
-  ✓        ✓        ✓     [03-01 closed; next: /paul:plan 03-02]
+  ✓        ✓        ✓     [03-02 closed; next: /paul:plan 03-03]
 ```
 
 ## Accumulated Context
@@ -81,10 +81,10 @@ None yet (first plan not created).
 
 ## Session Continuity
 
-Last session: 2026-11-16T03:00
-Stopped at: Plan 03-01 unified (billing machines + storage live)
-Next action: /paul:plan 03-02 (SePay QR + webhook handler — ships the DEBT-008 amount-match regression test); Phase 0 exit still awaits operator evidence
-Resume file: .paul/phases/03-billing/03-01-SUMMARY.md
+Last session: 2026-11-16T03:20
+Stopped at: Plan 03-02 unified (SePay webhook live, DEBT-008 discharged)
+Next action: /paul:plan 03-03 (reconcile cron + admin queue + AuditEvent + invoice); Phase 0 exit still awaits operator evidence
+Resume file: .paul/phases/03-billing/03-02-SUMMARY.md
 DUE NOW (2026-11-16): DEBT-001 operator assets before any deploy; Phase 0 exit = 9/9 ops/phase0 gates + DEBT-001.
 Resume context: Design doc `.paul/design/specs/pricehub.md` is the build brief; review debt R1–R7 mapped into ROADMAP phase scopes
 

@@ -72,6 +72,9 @@ func main() {
 			return nil
 		})
 	apikeys.Mount(mux, sessions, keys, tenants, pool)
+	billing.MountWebhook(mux, billingOps, billing.SePayConfig{
+		Username: cfg.SepayWebhookUsername, Password: cfg.SepayWebhookPassword,
+	})
 	authz.Mount(mux, func(r *http.Request) (authz.Role, error) {
 		sess, err := sessions.FromRequest(r.Context(), r)
 		if err != nil {
