@@ -16,21 +16,21 @@ See: .paul/PROJECT.md (updated 2026-11-15)
 ## Current Position
 
 Milestone: v0.1 MVP Sandbox (v0.1.0)
-Phase: 3 of 7 (Billing) — plan 3 of 4 unified
-Plan: 03-03 unified (reconcile sweep + admin queue + invoice issuance)
-Status: Loop closed; ready to plan 03-04 (idempotency suite + sandbox E2E) — completes Phase 3
-Last activity: 2026-11-16T03:50 — Applied 03-03: admin resolve routes (P8 + audit + invoice), expiry sweep, queue (billing 80.5%)
+Phase: 3 of 7 (Billing) — plans 4 of 4 unified; PHASE 3 COMPLETE
+Plan: 03-04 unified (storage-policy gate + idempotency suite + sandbox harness)
+Status: Loop closed; PHASE 3 COMPLETE — Phase 4 (data plane) unblocked; Phase 0 exit still awaits operator evidence
+Last activity: 2026-11-16T04:10 — Applied 03-04: storage gate (16 tables/109 cols/0 payloads), idempotency suite (6 cases + race under -race), sandbox harness (DEBT-009 filed)
 
 Progress:
-- Milestone: [███░░░░░░░] 45% (10 of 22 plans unified)
-- Phase 3: [██████░░░░] 75% (3 of 4 plans)
+- Milestone: [███░░░░░░░] 50% (11 of 22 plans unified)
+- Phase 3: [██████████] plans complete; sandbox live run = DEBT-009 (operator)
 
 ## Loop Position
 
 Current loop state:
 ```
 PLAN ──▶ APPLY ──▶ UNIFY
-  ✓        ✓        ✓     [03-03 closed; next: /paul:plan 03-04]
+  ✓        ✓        ✓     [03-04 closed; PHASE 3 COMPLETE; next: Phase 4 planning]
 ```
 
 ## Accumulated Context
@@ -81,10 +81,10 @@ None yet (first plan not created).
 
 ## Session Continuity
 
-Last session: 2026-11-16T03:50
-Stopped at: Plan 03-03 unified (admin reconcile surface live)
-Next action: /paul:plan 03-04 (idempotency suite + sandbox payment E2E) — completes Phase 3; Phase 0 exit still awaits operator evidence
-Resume file: .paul/phases/03-billing/03-03-SUMMARY.md
+Last session: 2026-11-16T04:10
+Stopped at: Plan 03-04 unified; PHASE 3 COMPLETE (4/4)
+Next action: Phase 4 planning (data plane: collector, ingest, cache, REST+SSE — 4 plans); Phase 0 exit still awaits operator evidence
+Resume file: .paul/phases/03-billing/03-04-SUMMARY.md
 DUE NOW (2026-11-16): DEBT-001 operator assets before any deploy; Phase 0 exit = 9/9 ops/phase0 gates + DEBT-001.
 Resume context: Design doc `.paul/design/specs/pricehub.md` is the build brief; review debt R1–R7 mapped into ROADMAP phase scopes
 

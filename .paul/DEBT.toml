@@ -92,3 +92,12 @@ trigger = "phase:03"
 status = "done"
 note = "Discharged 2026-11-16 in plan 03-02: webhook_amount_test.go TestWebhookAmountMatchBoundary asserts the boundary (one-VND-less webhook -> needs_reconciliation + zero entitlements; exact amount -> paid + entitlements); check passes bare"
 check = { type = "file_exists", path = "go-core/internal/billing/webhook_amount_test.go" }
+
+[[debt]]
+id = "DEBT-009"
+title = "Live sandbox E2E run: operator provides SePay sandbox credentials + executes the harness (go test -tags e2e ./internal/billing/ -run TestSandboxE2E) and saves the report at .paul/phases/03-billing/E2E-REPORT.md"
+kind = "decision"
+origin = "03-04 sandbox harness"
+owner = "owner"
+trigger = "phase:03"
+check = { type = "file_exists", path = ".paul/phases/03-billing/E2E-REPORT.md" }
