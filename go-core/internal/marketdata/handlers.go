@@ -60,6 +60,12 @@ func (ls *LastSeen) seen(feedID string) (time.Time, bool) {
 	return at, ok
 }
 
+// Seen exposes the last batch arrival for other market-data surfaces (the SSE
+// stream's section 7 collector field reads the same single source of truth).
+func (ls *LastSeen) Seen(feedID string) (time.Time, bool) {
+	return ls.seen(feedID)
+}
+
 // handler carries the stores. pool is read-only over control-plane tables.
 type handler struct {
 	pool    *pgxpool.Pool

@@ -6,6 +6,7 @@
 package ingest
 
 import (
+	"context"
 	"crypto/subtle"
 	"encoding/json"
 	"errors"
@@ -14,7 +15,10 @@ import (
 	"regexp"
 	"strconv"
 	"strings"
+	"sync"
 	"time"
+
+	"github.com/jackc/pgx/v5/pgxpool"
 
 	"pricehub/core/internal/httpx"
 	"pricehub/core/internal/quotes"
@@ -68,9 +72,102 @@ type batchResponse struct {
 // accepted, so it must be cheap and non-blocking.
 type BatchHook func(feedID string, at time.Time)
 
+// hubBuffer bounds each subscriber's event channel. A subscriber that falls
+// behind drops events (Publish never blocks): the SSE loop re-reads the quote
+// cache on every tick, so the latest state always wins and no unbounded queue
+// can form (CONTRACT.md section 6 slow-consumer invariant).
+const hubBuffer = 8
+
+// RouteChange is one route rotation (generation N -> N+1) fanned out to
+// in-process stream subscribers. It is the payload behind the section 6
+// source_changed and source_status SSE events.
+type RouteChange struct {
+	FeedID           string
+	SourceInstanceID string
+	FromGeneration   int
+	ToGeneration     int
+	At               time.Time
+}
+
+// Hub is the minimal in-process pub/sub for route changes (sync package only,
+// no deps). Subscribers register a small buffered channel; publishes are
+// non-blocking and coalescing by construction.
+type Hub struct {
+	mu   sync.RWMutex
+	next int
+	subs map[int]chan RouteChange
+}
+
+// NewHub returns an empty Hub.
+func NewHub() *Hub {
+	return &Hub{subs: make(map[int]chan RouteChange)}
+}
+
+// Subscribe registers a subscriber and returns its event channel plus a cancel
+// func that unregisters and closes the channel exactly once. The cancel func is
+// the stream's disconnect-cleanup path: it must run when the stream ends, or
+// the subscriber leaks.
+func (h *Hub) Subscribe() (<-chan RouteChange, func()) {
+	ch := make(chan RouteChange, hubBuffer)
+	h.mu.Lock()
+	id := h.next
+	h.next++
+	h.subs[id] = ch
+	h.mu.Unlock()
+	return ch, func() {
+		h.mu.Lock()
+		if _, live := h.subs[id]; live {
+			delete(h.subs, id)
+			close(ch)
+		}
+		h.mu.Unlock()
+	}
+}
+
+// Count returns the live subscriber count (the disconnect-cleanup proof seam).
+func (h *Hub) Count() int {
+	h.mu.RLock()
+	defer h.mu.RUnlock()
+	return len(h.subs)
+}
+
+// Publish fans one route change out to every registered subscriber without
+// blocking; a subscriber whose buffer is full drops the event.
+func (h *Hub) Publish(ev RouteChange) {
+	h.mu.RLock()
+	snapshot := make([]chan RouteChange, 0, len(h.subs))
+	for _, ch := range h.subs {
+		snapshot = append(snapshot, ch)
+	}
+	h.mu.RUnlock()
+	for _, ch := range snapshot {
+		select {
+		case ch <- ev:
+		default:
+		}
+	}
+}
+
+// publishRotation looks up the tracker's authoritative from/to generations from
+// route_change_events and notifies every stream subscriber. A lookup failure
+// must not fail the already-committed batch: log and skip.
+func (h *Hub) publishRotation(ctx context.Context, pool *pgxpool.Pool, feedID, instanceID string, at time.Time) {
+	var from, to int
+	err := pool.QueryRow(ctx,
+		`SELECT from_generation, to_generation FROM route_change_events WHERE feed_id = $1 ORDER BY id DESC LIMIT 1`,
+		feedID).Scan(&from, &to)
+	if err != nil {
+		slog.Warn("ingest route-change lookup failed", "feed_id", feedID, "err", err.Error())
+		return
+	}
+	h.Publish(RouteChange{FeedID: feedID, SourceInstanceID: instanceID, FromGeneration: from, ToGeneration: to, At: at})
+}
+
 // Mount registers POST /ingest/v1/batch on mux. The route only exists when a
-// shared secret is configured; there is no public ingest.
-func Mount(mux *http.ServeMux, cache *quotes.QuoteCache, routes *RouteTracker, secret string, hooks ...BatchHook) {
+// shared secret is configured; there is no public ingest. hub (may be nil)
+// receives one RouteChange after every generation change, published after the
+// cache update so waking streams read the new route's quotes first.
+func Mount(mux *http.ServeMux, cache *quotes.QuoteCache, routes *RouteTracker, secret string, hub *Hub, hooks ...BatchHook) {
 	mux.HandleFunc("POST /ingest/v1/batch", func(w http.ResponseWriter, r *http.Request) {
 		got := r.Header.Get("X-Ingest-Secret")
 		if subtle.ConstantTimeCompare([]byte(got), []byte(secret)) != 1 {
@@ -145,6 +242,9 @@ func Mount(mux *http.ServeMux, cache *quotes.QuoteCache, routes *RouteTracker, s
 
 		if len(accepted) > 0 {
 			cache.Set(batch.FeedID, batch.SourceInstanceID, generation, accepted)
+		}
+		if changed && hub != nil {
+			hub.publishRotation(r.Context(), routes.Pool, batch.FeedID, batch.SourceInstanceID, now)
 		}
 		for _, hook := range hooks {
 			hook(batch.FeedID, now)

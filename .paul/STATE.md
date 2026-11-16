@@ -59,11 +59,15 @@ Full decision log: `.paul/PROJECT.md` → Key Decisions + `.paul/PLANNING.md` �
 
 ### Deferred Issues
 
-The countable source is `.paul/DEBT.toml` — report the computed counts, do not retype the table:
+**Debt store back on (2026-11-16).** `.paul/DEBT.toml` is the countable source again; report the computed counts
+with `python ~/.agents/paul-framework/scripts/debt.py`, do not retype the table. It was briefly off the same day;
+the rows open at that time, kept here for reference (still tracked in DEBT.toml):
 
-```bash
-python ~/.agents/paul-framework/scripts/debt.py
-```
+| Debt row | What is owed | Owner | Trigger |
+|---|---|---|---|
+| DEBT-001 | Checkpoint 00-01 human-action: supply `gate0/assets/qr-presale.png`, fill bank name + account number + recipient, set the receive channel, confirm the refund-window copy before the presale page can deploy | owner | checkpoint 00-01 |
+| DEBT-002 | rsi experiment: run the L-002 marker + decision-row pattern on the next design build, compare gate friction vs redesign, record at `.paul/experiments/L-002.md` | agent | phase 01 (rsi is off in lite; runs only if `cstack_reflect` or `pstack_reflect` is turned on) |
+| DEBT-009 | Live SePay sandbox E2E: operator provides sandbox credentials and runs `go test -tags e2e ./internal/billing/ -run TestSandboxE2E`, report at `.paul/phases/03-billing/E2E-REPORT.md` | owner | phase 03 |
 
 Only rows the next plan must actually act on belong here as prose.
 

@@ -1,0 +1,15 @@
+# Feed #1 operating config (plan 04-04, spec target file 40).
+# Feed id uses the CONTRACT.md section 14 placeholder naming; the concrete
+# feed ID list is pending Phase 0 gate-01, and stale_threshold_ms is the
+# gate-04 placeholder. Schema + cross-field rules are frozen (CONTRACT.md
+# section 7): stale >= poll, TTL >= stale.
+version: 1
+feed_id: "feed_exness_mt5_a"  # placeholder pending Phase 0 gate-01
+source_instance_id: "src_e2e_7f21"
+poll_interval_ms: 1000
+stale_threshold_ms: 5000  # pending Phase 0 gate-04
+ttl_ms: 30000
+symbols:
+  - XAUUSD
+  - BTCUSD
+session_calendar: open

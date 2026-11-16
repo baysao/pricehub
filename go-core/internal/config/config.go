@@ -25,11 +25,17 @@ type Config struct {
 	IngestSharedSecret   string // optional; the ingest route mounts only when set
 	QuoteTTL             time.Duration
 	QuoteStale           time.Duration
+	SSEPollInterval      time.Duration // stream poll cadence until gate-04 per-feed config
+	SSEKeepalive         time.Duration // section 6 keep-alive interval
+	SSEIdleResend        time.Duration // section 6 idle re-send cap
+	SSESaturation        time.Duration // section 6 sustained-saturation window
 }
 
-// Required returns the variables that must be present; Optional carries defaults.
-func required() map[string]*string {
-	c := &Config{}
+// required returns the variables that must be present, bound to c's fields;
+// Optional carries defaults. The pointers MUST target the caller's Config:
+// a throwaway struct here would make Parse write every variable into a
+// discarded value (the core booted with empty required config).
+func required(c *Config) map[string]*string {
 	return map[string]*string{
 		"GOOGLE_CLIENT_ID":     &c.GoogleClientID,
 		"GOOGLE_CLIENT_SECRET": &c.GoogleClientSecret,
@@ -42,7 +48,7 @@ func required() map[string]*string {
 func Parse() (Config, error) {
 	var missing []string
 	c := Config{}
-	for name, dst := range required() {
+	for name, dst := range required(&c) {
 		v := strings.TrimSpace(os.Getenv(name))
 		if v == "" {
 			missing = append(missing, name)
@@ -83,6 +89,40 @@ func Parse() (Config, error) {
 		}
 		c.QuoteStale = time.Duration(ms) * time.Millisecond
 	}
+	// SSE stream knobs (CONTRACT.md section 6): contract defaults, shrinkable
+	// in test environments via the _MS env vars.
+	c.SSEPollInterval = 5 * time.Second
+	if v := os.Getenv("SSE_POLL_INTERVAL_MS"); v != "" {
+		ms, err := strconv.Atoi(v)
+		if err != nil {
+			return Config{}, fmt.Errorf("SSE_POLL_INTERVAL_MS: %w", err)
+		}
+		c.SSEPollInterval = time.Duration(ms) * time.Millisecond
+	}
+	c.SSEKeepalive = 15 * time.Second
+	if v := os.Getenv("SSE_KEEPALIVE_MS"); v != "" {
+		ms, err := strconv.Atoi(v)
+		if err != nil {
+			return Config{}, fmt.Errorf("SSE_KEEPALIVE_MS: %w", err)
+		}
+		c.SSEKeepalive = time.Duration(ms) * time.Millisecond
+	}
+	c.SSEIdleResend = 30 * time.Second
+	if v := os.Getenv("SSE_IDLE_RESEND_MS"); v != "" {
+		ms, err := strconv.Atoi(v)
+		if err != nil {
+			return Config{}, fmt.Errorf("SSE_IDLE_RESEND_MS: %w", err)
+		}
+		c.SSEIdleResend = time.Duration(ms) * time.Millisecond
+	}
+	c.SSESaturation = 60 * time.Second
+	if v := os.Getenv("SSE_SATURATION_MS"); v != "" {
+		ms, err := strconv.Atoi(v)
+		if err != nil {
+			return Config{}, fmt.Errorf("SSE_SATURATION_MS: %w", err)
+		}
+		c.SSESaturation = time.Duration(ms) * time.Millisecond
+	}
 	if len(c.OAuthStateKey) < 32 {
 		return Config{}, errors.New("OAUTH_STATE_KEY must be at least 32 bytes")
 	}
@@ -103,7 +143,7 @@ func (c Config) SePayWebhookConfigured() bool {
 
 // Complete reports whether every required var is set, for /readyz.
 func Complete() bool {
-	for name := range required() {
+	for name := range required(&Config{}) {
 		if strings.TrimSpace(os.Getenv(name)) == "" {
 			return false
 		}

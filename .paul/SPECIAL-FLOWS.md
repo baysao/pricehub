@@ -46,6 +46,8 @@ Turn presets on with `/paul-config` (Presets, or Mode → full) before a UI phas
 *2026-11-16: debt store on again (`preferences.debt_store: true`, the new lite default), so R-4, R-5 and R-7 apply.*
 *2026-11-16 (supersedes the note above): debt store back OFF (`preferences.debt_store: false`, the new-template lite default — lite turns the store off). R-4/R-5/R-7 operate in the ISSUES.md + STATE Deferred form; DEBT.toml stays on disk with its 9 rows (3 waiting: DEBT-001/002/009) but no gate reads it. Turning `debt_store: true` on restores the DEBT.toml mechanism and re-enters the waiting rows. Via /paul-config (config.md `debt_store: false` is the operative switch).*
 
+*2026-11-16: mode standard (lite + Security Audit + cstack-reflect -> rsi). No rows added: both run from config.md (`security_audit.enabled`, `preferences.cstack_reflect`) with pstack off.*
+
 ## Phase Overrides
 
 Per-phase additions/overrides recorded here by `/paul-config` (configure special flows). None yet.

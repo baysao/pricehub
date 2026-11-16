@@ -71,7 +71,7 @@ func ingestFixture(t *testing.T) (*pgxpool.Pool, *quotes.QuoteCache, *httptest.S
 	cache := quotes.New(30*time.Second, 5*time.Second)
 	tracker := &RouteTracker{Pool: pool}
 	mux := http.NewServeMux()
-	Mount(mux, cache, tracker, testSecret)
+	Mount(mux, cache, tracker, testSecret, NewHub())
 	return pool, cache, httptest.NewServer(mux)
 }
 

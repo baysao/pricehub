@@ -30,6 +30,8 @@ import (
 	"pricehub/core/internal/marketdata"
 	"pricehub/core/internal/quotes"
 	"pricehub/core/internal/ratelimit"
+	"pricehub/core/internal/sse"
+	"pricehub/core/internal/streamtoken"
 	"pricehub/core/internal/tenancy"
 	"pricehub/core/internal/usage"
 )
@@ -79,6 +81,27 @@ func main() {
 	catalog.Mount(md, entRes, quoteCache)
 	marketdataEnricher := marketdata.Mount(md, pool, quoteCache, lastSeen)
 	mux.Handle("/v1/", apikeys.RequireAPIKey(keys)(entRes.Middleware(rate.Middleware(md))))
+
+	// The stream plane (CONTRACT.md section 6): the mint route lives on the
+	// session plane (dashboard flow, CUJ 3); GET /v1/stream authenticates ONLY
+	// with a minted single-use token and re-checks entitlement per poll tick.
+	// Stream concurrency is bounded by the token registry's per-workspace
+	// session cap, not the rate limiter (section 3).
+	streamTokens := streamtoken.New()
+	streamtoken.Mount(mux, tenants, sessions, streamTokens, streamtoken.DefaultTTL)
+	streamHub := ingest.NewHub()
+	sse.Mount(mux, sse.Deps{
+		Registry:    streamTokens,
+		Cache:       quoteCache,
+		Entitlement: entRes,
+		Hub:         streamHub,
+		LastSeen:    lastSeen,
+	}, sse.Config{
+		PollInterval: cfg.SSEPollInterval,
+		Keepalive:    cfg.SSEKeepalive,
+		IdleResend:   cfg.SSEIdleResend,
+		Saturation:   cfg.SSESaturation,
+	})
 	billingOps := billing.NewBilling(pool)
 	auth.Mount(mux, cfg.GoogleClientID, cfg.GoogleClientSecret, cfg.OAuthRedirectURL, cfg.OAuthStateKey, sessions, pool, auth.GoogleDefaults(),
 		func(ctx context.Context, userID, email string) error {
@@ -109,7 +132,7 @@ func main() {
 	tenancy.Mount(mux, sessions, tenants)
 	if cfg.IngestSharedSecret != "" {
 		tracker := &ingest.RouteTracker{Pool: pool}
-		ingest.Mount(mux, quoteCache, tracker, cfg.IngestSharedSecret, lastSeen.Record)
+		ingest.Mount(mux, quoteCache, tracker, cfg.IngestSharedSecret, streamHub, lastSeen.Record)
 		slog.Info("ingest mounted", "ttl_ms", cfg.QuoteTTL.Milliseconds(), "stale_ms", cfg.QuoteStale.Milliseconds())
 	} else {
 		slog.Info("ingest not mounted: INGEST_SHARED_SECRET unset")
