@@ -16,10 +16,10 @@ See: .paul/PROJECT.md (updated 2026-11-15)
 ## Current Position
 
 Milestone: v0.1 MVP Sandbox (v0.1.0)
-Phase: 3 of 7 (Billing) — plans 4 of 4 unified; PHASE 3 COMPLETE
-Plan: 03-04 unified (storage-policy gate + idempotency suite + sandbox harness)
-Status: Loop closed; PHASE 3 COMPLETE — Phase 4 (data plane) unblocked; Phase 0 exit still awaits operator evidence
-Last activity: 2026-11-16T04:10 — Applied 03-04: storage gate (16 tables/109 cols/0 payloads), idempotency suite (6 cases + race under -race), sandbox harness (DEBT-009 filed)
+Phase: 4 of 7 (Data plane) — plan 1 of 4 applying
+Plan: 04-01 implementation delegated (ingest gateway + RAM cache + route processing)
+Status: APPLY in progress (delegated build running)
+Last activity: 2026-11-16T04:30 — Plan 04-01 filed (D-012-style ingest transport decision in-plan: HTTPS + shared secret); implementation delegated
 
 Progress:
 - Milestone: [███░░░░░░░] 50% (11 of 22 plans unified)
@@ -81,10 +81,10 @@ None yet (first plan not created).
 
 ## Session Continuity
 
-Last session: 2026-11-16T04:10
-Stopped at: Plan 03-04 unified; PHASE 3 COMPLETE (4/4)
-Next action: Phase 4 planning (data plane: collector, ingest, cache, REST+SSE — 4 plans); Phase 0 exit still awaits operator evidence
-Resume file: .paul/phases/03-billing/03-04-SUMMARY.md
+Last session: 2026-11-16T04:30
+Stopped at: Plan 04-01 applying (delegated implementation running)
+Next action: Verify delegated build, security review, unify; then 04-02
+Resume file: .paul/phases/04-data-plane/04-01-PLAN.md
 DUE NOW (2026-11-16): DEBT-001 operator assets before any deploy; Phase 0 exit = 9/9 ops/phase0 gates + DEBT-001.
 Resume context: Design doc `.paul/design/specs/pricehub.md` is the build brief; review debt R1–R7 mapped into ROADMAP phase scopes
 

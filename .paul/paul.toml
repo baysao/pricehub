@@ -15,15 +15,15 @@ status = "not_started"
 phases = 7
 
 [phase]
-number = 3
-name = "Billing (SePay/VietQR)"
+number = 4
+name = "Data plane (collector, ingest, cache, REST+SSE)"
 status = "in_progress"
-plans_completed = 4
+plans_completed = 0
 
 [loop]
-position = "IDLE"
-plan = "03-04"
-plan_path = "phases/03-billing/03-04-PLAN.md"
+position = "APPLY"
+plan = "04-01"
+plan_path = "phases/04-data-plane/04-01-PLAN.md"
 
 [satellite]
 groom = true
