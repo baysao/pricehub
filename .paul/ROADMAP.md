@@ -28,7 +28,7 @@ Phases: 0 of 7 complete
 | 1 | Contract annex & repo scaffold | 2 | Plans done; CI's real run = first push | - |
 | 2 | Auth, tenancy & API keys | 3 | Plans complete (phase exit pending) | - |
 | 3 | Billing (SePay/VietQR) | 4 | Plans complete (sandbox live run = DEBT-009) | - |
-| 4 | Data plane (collector, ingest, cache, REST+SSE) | 4 | Plans complete (4); APPLY starting | - |
+| 4 | Data plane (collector, ingest, cache, REST+SSE) | 4 | Plans complete; working data plane E2E-verified | - |
 | 5 | Dashboard (8 views, vi/en) | 4 | Not started | - |
 | 6 | Ops, hardening & sandbox exit | 3 | Not started | - |
 
@@ -104,8 +104,8 @@ Phases: 0 of 7 complete
 **Plans:**
 - [ ] 04-01: Ingest gateway + RAM cache + route processing
 - [ ] 04-02: Catalog/quotes/status endpoints + entitlement middleware + rate limiter
-- [ ] 04-03: SSE stream + stream tokens + failover `source_changed`
-- [ ] 04-04: Collector package + feed #1 config + E2E quote flow
+- [x] 04-03: SSE stream + stream tokens + failover `source_changed`
+- [x] 04-04: Collector package + feed #1 config + E2E quote flow
 
 ### Phase 5: Dashboard
 

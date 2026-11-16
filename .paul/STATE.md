@@ -16,15 +16,15 @@ See: .paul/PROJECT.md (updated 2026-11-15)
 ## Current Position
 
 Milestone: v0.1 MVP Sandbox (v0.1.0)
-Phase: 4 of 7 (Data plane) — all 4 plans planned
-Plan: 04-03 (SSE stream) — APPLY next (wave 11, in parallel with 04-04)
-Status: 04-01 + 04-02 applied (SUMMARY + reflect/rsi recorded); wave 11 remaining: 04-03 ∥ 04-04
+Phase: 4 of 7 (Data plane) — plans 4 of 4 unified; PHASE 4 COMPLETE
+Plan: 04-03 + 04-04 unified (SSE plane + Python collector; wave-11 parallel delegates)
+Status: Loop closed; PHASE 4 COMPLETE — working data plane E2E-verified; Phase 0 exit still awaits operator evidence
 Last activity: 2026-11-16T19:35 — 04-02 complete: catalog+quotes/status+entitlement+ratelimit landed, gates green (usage 92.9/entitlement 94.0/ratelimit 90.6/apikeys 80.1/catalog 82.7/marketdata 86.5), flaky-401 root-caused to mint() keyid `_` collision (D-013) and fixed; D-013/D-014 + L-016/L-017 recorded
 
 Progress:
 - Milestone: [███░░░░░░░] 55% (12 of 22 plans unified; 16 of 22 planned)
 - Phase 3: [██████████] plans complete; sandbox live run = DEBT-009 (operator)
-- Phase 4: [██░░░░░░░░] 2/4 applied (04-01 + 04-02 done); 04-03 ∥ 04-04 queued (wave 11)
+- Phase 4: [██████████] plans complete; the working data plane E2E-verified end to end
 
 ## Loop Position
 
@@ -89,10 +89,10 @@ None yet (first plan not created).
 
 ## Session Continuity
 
-Last session: 2026-11-16T20:10
-Stopped at: 04-03 APPLY mid-flight — Task 1 (streamtoken) COMPLETE, tests green 4/4 with real DB; Task 2 (sse handler + ingest hook + config knobs + main wiring) NOT started in code
-Next action: Write go-core/internal/sse/handler.go per the locked Task-2 design in the handoff, then ingest hook + config knobs + main wiring; verify AC-3..AC-9; Task 3 = skipped-note (security_audit off); then SUMMARY + reflect/rsi + 04-04 + unify
-Resume file: .paul/HANDOFF-2026-11-16.md
+Last session: 2026-11-17T00:45
+Stopped at: 04-03 + 04-04 unified (wave-11 delegates; PHASE 4 COMPLETE) — the 20:10 handoff's locked Task-2 design was implemented and tested by the resumed session's delegate (sse handler per plan AC-3..AC-9, ingest publish hook, wiring); design divergences (Hub 8-slot channels vs latest-only, Mount signature) are tested implementations of the same semantics, noted in 04-03-SUMMARY.md
+Next action: /paul:plan 04-05?? no — Phase 4 is COMPLETE (4/4). Phase 5 (dashboard) next: turn design presets on via /paul-config before UI work. Phase 0 exit still awaits operator evidence
+Resume file: .paul/phases/04-data-plane/04-04-SUMMARY.md
 Resume context:
 - 04-03 Task 1 landed uncommitted: internal/streamtoken (service/api/service_test), AC-1/AC-2 green, L-005 negative controls in TestConsumeBurnsTokenOnce
 - Task 2 design fully locked in handoff (root-mux token-only lane, ingest hooks ...any type-switch, SSE_* knobs, AC-5 source_changed ordering) — do not re-derive
