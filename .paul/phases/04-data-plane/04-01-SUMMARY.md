@@ -1,7 +1,7 @@
 ---
 phase: 04-data-plane
 plan: 01
-status: applied
+status: unified
 autonomous: true
 date: 2026-11-16
 ---
@@ -25,10 +25,15 @@ date: 2026-11-16
 ## Verification (bare commands, re-run in-session by the orchestrator)
 
 - `go build ./...` + `go vet ./...`: clean
-- Sequential per-package (DSN-gated, count=1): **quotes 100.0%** / **ingest 85.5%** — both ≥ the 80% gate; storage policy gate green with both new tables allowlisted
+- Sequential per-package (DSN-gated, count=1): **quotes 98.1% → 100.0%** (orchestrator added the Symbols-surface test the delegate left untested) / **ingest 85.5%** — both ≥ the 80% gate; storage policy gate green with both new tables allowlisted (18 tables / 121 columns on the full schema)
+- **All 8 packages green count=1 sequential** (auth 81.5 / authz 100.0 / tenancy 81.3 / apikeys 80.1 / billing 81.7 / storage / ingest 85.5 / quotes 100.0)
 - L-005 negative control: inverted the secret compare (`!= 1` → `!= 0`) → `TestIngestAuth` FAILED, exit code read bare = 1; restored → exit 0. The suite genuinely detects the auth fault.
 - L-007: delegated test files re-read intact (6 cache fake-clock cases + 8 ingest DSN-gated cases, no `t.Parallel`)
 - Scope: `git status` shows exactly the 9 listed files (+ loop state + the recorded ci.yml deviation)
+
+## Cross-plan regression caught at unify
+
+`/v1/me` still queried `users.legacy_role` (dropped in 02-02) — masked for two plans because the auth tests ran on 0001-only databases; this loop's shared test database (all migrations) exposed it: /v1/me 401'd deterministically. Fixed: /v1/me returns identity without a role (roles are per-workspace via /v1/workspaces). The auth fixture gained truncate-at-START hygiene (L-012 applied at fixture start, not just cleanup). Recorded as an additional deviation beyond the delegate's list.
 
 ## Acceptance criteria
 
@@ -63,7 +68,9 @@ Generated view of `.paul/DEBT.toml`: DEBT-001 (gate0 operator assets, waiting) �
 
 rules: +0 · decisions: +1 (D-012) · learnings: +2 (L-014, L-015), 0 bumped, 0 promoted · debt: +0 added, 0 discharged
 
-## Open risk
+Orchestrator reconcile additions: quotes Symbols test (+coverage), /v1/me legacy_role regression fix, auth fixture start-hygiene, all-8-package sequential verification.
+
+## Open risk (reconciled)
 
 - The ingest mount is live-but-unreachable until the collector lands (04-04): no client exists yet, so the shared-secret path has no real traffic. 04-04's E2E (black-box via kiri compose + wrong-secret negative control) is the first live exercise.
 - 04-02 must add an `OnBatch(feedID, at)` hook to `server.go` for collector liveness — the only sanctioned edit to this plan's landed code.
