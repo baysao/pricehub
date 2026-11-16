@@ -75,13 +75,15 @@ func main() {
 	billing.MountWebhook(mux, billingOps, billing.SePayConfig{
 		Username: cfg.SepayWebhookUsername, Password: cfg.SepayWebhookPassword,
 	})
-	authz.Mount(mux, func(r *http.Request) (authz.Role, error) {
+	resolveAdmin := func(r *http.Request) (authz.Role, error) {
 		sess, err := sessions.FromRequest(r.Context(), r)
 		if err != nil {
 			return "", err
 		}
 		return tenants.AnyAdminRole(r.Context(), sess.UserID)
-	})
+	}
+	authz.Mount(mux, resolveAdmin)
+	billing.MountAdmin(mux, sessions, billingOps, resolveAdmin)
 	tenancy.Mount(mux, sessions, tenants)
 	// Tenancy, billing, entitlement, and market-data mounts land in 02-02+.
 

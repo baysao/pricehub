@@ -272,12 +272,18 @@ func (b *Billing) Cancel(ctx context.Context, intentID string) error {
 func (b *Billing) AdminResolvePaid(ctx context.Context, intentID string, adminUserID string) error {
 	e, _ := findEdge(paymentEdges(), "P8")
 	return b.withTx(ctx, func(tx pgx.Tx) error {
-		if err := transitionCAS(ctx, tx, "payment_intents", intentID, e); err != nil {
+		// Distinguish unknown intent (404 at the route) from a state race (409):
+		// existence first, then the CAS.
+		var wsID string
+		err := tx.QueryRow(ctx,
+			`SELECT workspace_id FROM payment_intents WHERE id = $1`, intentID).Scan(&wsID)
+		if errors.Is(err, pgx.ErrNoRows) {
+			return ErrNotFound
+		}
+		if err != nil {
 			return err
 		}
-		var wsID string
-		if err := tx.QueryRow(ctx,
-			`SELECT workspace_id FROM payment_intents WHERE id = $1`, intentID).Scan(&wsID); err != nil {
+		if err := transitionCAS(ctx, tx, "payment_intents", intentID, e); err != nil {
 			return err
 		}
 		if err := grantAllFeeds(ctx, tx, wsID); err != nil {
