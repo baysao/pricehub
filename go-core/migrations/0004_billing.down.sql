@@ -1,0 +1,11 @@
+DROP TABLE IF EXISTS audit_events;
+DROP TABLE IF EXISTS invoices;
+DROP SEQUENCE IF EXISTS inv_seq;
+DROP TABLE IF EXISTS entitlements;
+DROP TABLE IF EXISTS unmatched_transactions;
+DROP TABLE IF EXISTS payment_events;
+DROP TABLE IF EXISTS payment_intents;
+DROP TABLE IF EXISTS subscriptions;
+ALTER TABLE plans DROP CONSTRAINT IF EXISTS fk_plan_current_version;
+DROP TABLE IF EXISTS plan_versions;
+DROP TABLE IF EXISTS plans;

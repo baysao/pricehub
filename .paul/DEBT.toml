@@ -81,3 +81,12 @@ trigger = "phase:02"
 status = "done"
 note = "Discharged 2026-11-16 in plan 02-02: RequireCSRF wraps POST /v1/auth/logout and every member/role/project write route (internal/tenancy/api.go + internal/auth/oidc.go); check passes bare; SEC-012 (owner-lock race) and SEC-013 (error-class collapse) fixed in the same plan with tests"
 check = { type = "command", run = "bash -c \"grep -q RequireCSRF go-core/internal/auth/oidc.go\"", expect = "exit 0" }
+
+[[debt]]
+id = "DEBT-008"
+title = "SEC-020: 03-02 SePay webhook ships with the amount-match regression test the machine guard requires (go-core/internal/billing/webhook_amount_test.go: amount-mismatch rejected at the machine boundary)"
+kind = "tech"
+origin = "03-01 security review (SEC-020)"
+owner = "agent"
+trigger = "phase:03"
+check = { type = "file_exists", path = "go-core/internal/billing/webhook_amount_test.go" }

@@ -19,6 +19,7 @@ import (
 	core "pricehub/core"
 	"pricehub/core/internal/apikeys"
 	"pricehub/core/internal/auth"
+	"pricehub/core/internal/billing"
 	"pricehub/core/internal/authz"
 	"pricehub/core/internal/config"
 	"pricehub/core/internal/health"
@@ -56,11 +57,19 @@ func main() {
 	sessions := auth.NewSessionStore(pool, cfg.SessionTTL)
 	tenants := tenancy.NewTenantStore(pool)
 	keys := apikeys.NewKeyStore(pool)
+	billingOps := billing.NewBilling(pool)
 	auth.Mount(mux, cfg.GoogleClientID, cfg.GoogleClientSecret, cfg.OAuthRedirectURL, cfg.OAuthStateKey, sessions, pool, auth.GoogleDefaults(),
 		func(ctx context.Context, userID, email string) error {
-			// The signup event is recorded inside ProvisionSignup's transaction.
-			_, _, _, err := tenants.ProvisionSignup(ctx, userID, email)
-			return err
+			// The signup event is recorded inside ProvisionSignup's transaction;
+			// S1 lands here: the workspace's subscription opens as trialing.
+			ws, _, created, err := tenants.ProvisionSignup(ctx, userID, email)
+			if err != nil {
+				return err
+			}
+			if created {
+				return billingOps.EnsureTrialing(ctx, ws.ID, "flat-monthly")
+			}
+			return nil
 		})
 	apikeys.Mount(mux, sessions, keys, tenants, pool)
 	authz.Mount(mux, func(r *http.Request) (authz.Role, error) {

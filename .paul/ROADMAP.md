@@ -27,6 +27,7 @@ Phases: 0 of 7 complete
 | 0 | Gates & demand landing (operator + landing page) | 2 | Plans done; phase exit gated on ops/phase0 (0/9) + DEBT-001/005 | - |
 | 1 | Contract annex & repo scaffold | 2 | Plans done; CI's real run = first push | - |
 | 2 | Auth, tenancy & API keys | 3 | Plans complete (phase exit pending) | - |
+| 3 | Billing (SePay/VietQR) | 4 | In progress (1 of 4 plans) | - |
 | 3 | Billing (SePay/VietQR) | 4 | Not started | - |
 | 4 | Data plane (collector, ingest, cache, REST+SSE) | 4 | Not started | - |
 | 5 | Dashboard (8 views, vi/en) | 4 | Not started | - |
@@ -87,7 +88,7 @@ Phases: 0 of 7 complete
 - Billing domain + HTTP handlers; email module (receipts — provider per OQ13); idempotency suite incl. expired-but-paid + webhook-vs-cron race; sandbox E2E
 
 **Plans:**
-- [ ] 03-01: Plans/plan_versions + PaymentIntent machine + storage
+- [x] 03-01: Plans/plan_versions + PaymentIntent machine + storage
 - [ ] 03-02: SePay QR + webhook handler + single-writer enforcement
 - [ ] 03-03: Reconcile cron + admin queue + AuditEvent + Invoice skeleton
 - [ ] 03-04: Idempotency suite + sandbox payment E2E

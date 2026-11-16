@@ -16,21 +16,21 @@ See: .paul/PROJECT.md (updated 2026-11-15)
 ## Current Position
 
 Milestone: v0.1 MVP Sandbox (v0.1.0)
-Phase: 2 of 7 (Auth, tenancy & API keys) — plans 3 of 3 unified; PHASE 2 COMPLETE
-Plan: 02-03 unified (API keys + activation events + isolation tests)
-Status: Loop closed; PHASE 2 COMPLETE — Phase 3 (billing) unblocked; Phase 0 exit still awaits operator evidence
-Last activity: 2026-11-16T02:30 — Applied 02-03: API keys hashed/shown-once, Bearer middleware, G3 funnel events, /v1/usage, isolation tests (apikeys 80.1%)
+Phase: 3 of 7 (Billing) — plan 1 of 4 unified
+Plan: 03-01 unified (billing machines + storage; webhook caller is 03-02)
+Status: Loop closed; ready to plan 03-02 (SePay QR + webhook + single-writer enforcement)
+Last activity: 2026-11-16T03:00 — Applied 03-01: transition machines CAS-complete (83.7%), entitlements '*' sentinel, seed fixed (CTE visibility), DEBT-008 filed
 
 Progress:
-- Milestone: [███░░░░░░░] 32% (7 of 22 plans unified)
-- Phase 2: [██████████] plans complete; phase exit = /paul:complete-phase (gates: none blocking)
+- Milestone: [███░░░░░░░] 36% (8 of 22 plans unified)
+- Phase 3: [██░░░░░░░░] 25% (1 of 4 plans)
 
 ## Loop Position
 
 Current loop state:
 ```
 PLAN ──▶ APPLY ──▶ UNIFY
-  ✓        ✓        ✓     [02-03 closed; PHASE 2 COMPLETE; next: Phase 3 planning]
+  ✓        ✓        ✓     [03-01 closed; next: /paul:plan 03-02]
 ```
 
 ## Accumulated Context
@@ -81,10 +81,10 @@ None yet (first plan not created).
 
 ## Session Continuity
 
-Last session: 2026-11-16T02:30
-Stopped at: Plan 02-03 unified; PHASE 2 COMPLETE (3/3)
-Next action: Phase 3 planning (billing: plans/PaymentIntent machine, SePay webhook, reconcile, idempotency suite); Phase 0 exit still awaits operator evidence
-Resume file: .paul/phases/02-auth-tenancy-keys/02-03-SUMMARY.md
+Last session: 2026-11-16T03:00
+Stopped at: Plan 03-01 unified (billing machines + storage live)
+Next action: /paul:plan 03-02 (SePay QR + webhook handler — ships the DEBT-008 amount-match regression test); Phase 0 exit still awaits operator evidence
+Resume file: .paul/phases/03-billing/03-01-SUMMARY.md
 DUE NOW (2026-11-16): DEBT-001 operator assets before any deploy; Phase 0 exit = 9/9 ops/phase0 gates + DEBT-001.
 Resume context: Design doc `.paul/design/specs/pricehub.md` is the build brief; review debt R1–R7 mapped into ROADMAP phase scopes
 
