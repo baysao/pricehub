@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>pricehub · Đăng nhập</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+@layer od-layout {
+  [hidden]:not([hidden="until-found" i]) { display: none !important; }
+  dialog:not([open]) { display: none !important; }
+  :where(.od-stack,.od-row,.od-row-top,.od-cluster,.od-grid,.od-field,.od-stat,.od-cell,.od-tile) > :where(*) { min-width: 0; }
+  .od-stack { display: flex; flex-direction: column; gap: var(--od-gap, 8px); }
+  .od-row { display: flex; align-items: center; gap: var(--od-gap, 8px); }
+  .od-cluster { display: flex; flex-wrap: wrap; align-items: center; gap: var(--od-gap, 8px); }
+  .od-stat, .od-field, .od-cell { display: grid; gap: var(--od-gap, 2px); }
+  :where(.od-stat,.od-field,.od-cell) > :where(*) { display: block; }
+  .od-icon { display: inline-block; inline-size: var(--od-icon-size, 1em); block-size: var(--od-icon-size, 1em); flex: none; }
+  .od-nowrap { white-space: nowrap; }
+}
+:root {
+  --ground: #133621;
+  --surface: #1a4429;
+  --hairline: rgba(179,165,94,0.20);
+  --gold: #f4d96c;
+  --gold-dim: #c9bd6e;
+  --ink-on-gold: #133621;
+  --radius: 16px;
+  --font-ui: "Hanken Grotesk", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "SF Mono", "Cascadia Mono", Consolas, monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  background: var(--ground);
+  color: var(--gold);
+  font-family: var(--font-ui);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+.mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+/* ---- layout ---- */
+.login-wrap {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  padding: 48px 24px;
+}
+
+/* ---- card ---- */
+.auth-card {
+  width: 100%;
+  max-width: 440px;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  padding: 40px 36px 32px;
+}
+.wordmark {
+  font-weight: 500;
+  font-size: 28px;
+  letter-spacing: -0.01em;
+  color: var(--gold);
+  display: block;
+}
+.wordmark .mono { font-weight: 500; }
+.auth-sub {
+  margin-top: 10px;
+  color: var(--gold-dim);
+  font-size: 16px;
+}
+.auth-rule {
+  margin: 28px 0;
+  height: 3px;
+  border: none;
+  background: repeating-linear-gradient(90deg, var(--gold) 0 10px, transparent 10px 18px);
+  opacity: 0.55;
+}
+.google-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: var(--gold);
+  color: var(--ink-on-gold);
+  border: none;
+  border-radius: var(--radius);
+  font-family: var(--font-ui);
+  font-weight: 500;
+  font-size: 17px;
+  padding: 15px 24px;
+  cursor: pointer;
+  transition: opacity 160ms ease-out;
+}
+.google-btn:hover { opacity: 0.92; }
+.google-btn:disabled { opacity: 0.4; cursor: default; }
+.g-mark { color: var(--ink-on-gold); --od-icon-size: 20px; }
+.consent {
+  margin-top: 22px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  cursor: pointer;
+  color: var(--gold-dim);
+  font-size: 16px;
+  line-height: 1.5;
+}
+.consent a {
+  color: var(--gold);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.consent a:hover { opacity: 0.9; }
+.checkbox-wrap {
+  position: relative;
+  flex: none;
+  inline-size: 20px;
+  block-size: 20px;
+  margin-top: 2px;
+}
+.checkbox {
+  appearance: none;
+  position: absolute;
+  inset: 0;
+  inline-size: 20px;
+  block-size: 20px;
+  border: 1.5px solid var(--gold-dim);
+  border-radius: 6px;
+  background: transparent;
+  cursor: pointer;
+  transition: background 160ms ease-out, border-color 160ms ease-out;
+}
+.checkbox:hover { border-color: var(--gold); }
+.checkbox:checked { background: var(--gold); border-color: var(--gold); }
+.check-mark {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink-on-gold);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 120ms ease-out;
+  --od-icon-size: 14px;
+}
+.checkbox:checked ~ .check-mark { opacity: 1; }
+.locale-caption {
+  margin-top: 26px;
+  padding-top: 20px;
+  border-top: 1px solid var(--hairline);
+  color: var(--gold-dim);
+  font-size: 15px;
+}
+
+/* ---- ticker ---- */
+.ticker {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: 28px;
+  row-gap: 6px;
+  font-size: 14px;
+  color: var(--gold-dim);
+  min-height: 22px;
+}
+.ticker .pair { display: flex; gap: 8px; align-items: baseline; }
+.ticker .sym { color: var(--gold); font-weight: 500; letter-spacing: 0.02em; }
+.ticker .sep { opacity: 0.5; }
+.sample-note { font-size: 14px; color: var(--gold-dim); font-style: normal; }
+
+/* ---- states ---- */
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 4px; }
+.google-btn:focus-visible { outline-offset: 3px; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+.google-btn.loading { opacity: 0.7; cursor: progress; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
+
+@media (max-width: 480px) {
+  .auth-card { padding: 32px 24px 24px; }
+  .login-wrap { padding: 32px 16px; }
+}
+</style>
+</head>
+<body>
+<main class="login-wrap">
+  <section class="auth-card" aria-labelledby="auth-title">
+    <span class="wordmark" id="auth-title" data-i18n="wordmark">pricehub</span>
+    <p class="auth-sub" data-i18n="authSub">Đăng nhập để truy cập feeds và API keys của bạn.</p>
+    <hr class="auth-rule" aria-hidden="true">
+    <button type="button" class="google-btn" id="googleBtn">
+      <svg class="g-mark od-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M21.6 12.23c0-.68-.06-1.36-.19-2.02H12v3.83h5.4a4.6 4.6 0 0 1-2 3.02v2.5h3.23c1.89-1.74 2.97-4.3 2.97-7.33Z" fill="currentColor"/>
+        <path d="M12 22c2.7 0 4.96-.9 6.62-2.43l-3.23-2.5c-.9.6-2.05.95-3.39.95-2.6 0-4.81-1.76-5.6-4.12H3.07v2.58A10 10 0 0 0 12 22Z" fill="currentColor"/>
+        <path d="M6.4 13.9a6 6 0 0 1 0-3.8V7.52H3.07a10 10 0 0 0 0 8.96L6.4 13.9Z" fill="currentColor"/>
+        <path d="M12 5.98c1.47 0 2.79.5 3.83 1.5l2.86-2.86A10 10 0 0 0 3.07 7.52L6.4 10.1c.79-2.36 3-4.12 5.6-4.12Z" fill="currentColor"/>
+      </svg>
+      <span data-i18n="googleBtn">Tiếp tục với Google</span>
+    </button>
+    <label class="consent">
+      <span class="checkbox-wrap">
+        <input type="checkbox" class="checkbox" id="consentBox">
+        <svg class="check-mark od-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5 10 17.5 19 7" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <span><span data-i18n="consent">Tôi đồng ý với </span><a href="#" data-i18n="tosLink">Điều khoản dịch vụ</a><span data-i18n="consentAnd"> và </span><a href="#" data-i18n="privacyLink">Chính sách quyền riêng tư</a></span>
+    </label>
+    <p class="locale-caption" data-i18n="caption">Chỉ phục vụ khách hàng tại Việt Nam.</p>
+  </section>
+
+  <div class="ticker mono" aria-live="off">
+    <span class="pair"><span class="sym">XAUUSD</span><span class="ticker-value"><span>3,021.08</span> <span class="sep">/</span> <span>3,021.12</span></span></span>
+    <span class="sep" aria-hidden="true">·</span>
+    <span class="pair"><span class="sym">BTCUSD</span><span class="ticker-value"><span>97,412.50</span> <span class="sep">/</span> <span>97,413.10</span></span></span>
+    <span class="sep" aria-hidden="true">·</span>
+    <span class="sample-note" data-i18n="sampleNote">dữ liệu mẫu</span>
+  </div>
+</main>
+
+<div class="sr-only" role="status" id="authStatus" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---- i18n ---- */
+  var I18N = {
+    wordmark: { vi: "pricehub", en: "pricehub" },
+    authSub: { vi: "Đăng nhập để truy cập feeds và API keys của bạn.", en: "Sign in to access your feeds and API keys." },
+    googleBtn: { vi: "Tiếp tục với Google", en: "Continue with Google" },
+    tosLink: { vi: "Điều khoản dịch vụ", en: "Terms of Service" },
+    privacyLink: { vi: "Chính sách quyền riêng tư", en: "Privacy Policy" },
+    caption: { vi: "Chỉ phục vụ khách hàng tại Việt Nam.", en: "Available to customers in Vietnam only." },
+    sampleNote: { vi: "dữ liệu mẫu", en: "sample data" }
+  };
+  var consentVI = "Tôi đồng ý với ";
+  var consentEN = "I agree to the ";
+  var andVI = " và ";
+  var andEN = " and ";
+
+  var lang = "vi";
+  var nodes = document.querySelectorAll("[data-i18n]");
+  var consentTexts = document.querySelectorAll(".consent span > span:first-child");
+  var consentAnds = document.querySelectorAll(".consent span > span:nth-child(3)");
+
+  function setConsent(target) {
+    consentTexts.forEach(function (el) { el.textContent = target === "en" ? consentEN : consentVI; });
+    consentAnds.forEach(function (el) { el.textContent = target === "en" ? andEN : andVI; });
+  }
+
+  function setLang(target) {
+    lang = target;
+    nodes.forEach(function (el) {
+      var entry = I18N[el.getAttribute("data-i18n")];
+      if (entry && entry[target]) el.textContent = entry[target];
+    });
+    setConsent(target);
+    document.documentElement.lang = target === "en" ? "en" : "vi";
+  }
+
+  var toggle = document.querySelector("[data-lang-toggle]");
+  if (toggle) {
+    toggle.addEventListener("click", function () {
+      setLang(lang === "vi" ? "en" : "vi");
+      toggle.textContent = lang === "vi" ? "EN" : "VI";
+      toggle.setAttribute("aria-pressed", lang === "en" ? "true" : "false");
+    });
+  }
+
+  /* ---- google button feedback ---- */
+  var btn = document.getElementById("googleBtn");
+  var status = document.getElementById("authStatus");
+  var consent = document.getElementById("consentBox");
+  var loginMsg = {
+    vi: "Đang chuyển đến Google…",
+    en: "Redirecting to Google…"
+  };
+  var consentMsg = {
+    vi: "Vui lòng đồng ý với điều khoản trước khi tiếp tục.",
+    en: "Please accept the terms before continuing."
+  };
+  if (btn) {
+    btn.addEventListener("click", function () {
+      if (btn.classList.contains("loading")) return;
+      if (!consent.checked) {
+        status.textContent = consentMsg[lang];
+        consent.focus();
+        return;
+      }
+      status.textContent = loginMsg[lang];
+      btn.classList.add("loading");
+      setTimeout(function () {
+        btn.classList.remove("loading");
+        status.textContent = "";
+      }, 1200);
+    });
+  }
+})();
+</script>
+</body>
+</html>

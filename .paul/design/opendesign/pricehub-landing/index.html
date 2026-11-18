@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>pricehub · API giá broker cho fintech Việt Nam</title>
+<title>pricehub: API giá broker cho fintech Việt Nam</title>
 <meta name="description" content="Một API, nhiều feed broker, giá gắn nguồn gốc rõ ràng. 750.000₫ mỗi tháng, dùng thử 7 ngày không cần thẻ.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -69,7 +69,7 @@
   --f-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   --w-body: 400;
   --w-display: 500;
-  --fs-xs: 13px;
+  --fs-xs: 14px;   /* 2026-11-17 ruling: no text below 14px (huashu body floor beats the spec's 13px house rule) */
   --fs-sm: 14px;
   --fs-body: 16px;
   --fs-lead: 18px;
@@ -226,6 +226,8 @@ code, .mono { font-family: var(--f-mono); font-variant-numeric: tabular-nums sla
 .stat > * { display: block; }
 .stat .num { font-family: var(--f-mono); font-weight: 500; font-size: var(--fs-stat); line-height: 1.1; white-space: nowrap; }
 .stat .cap { font-size: var(--fs-body); }
+.stat-lead { grid-column: 1 / -1; }
+.stat-lead .num { font-size: calc(var(--fs-stat) * 1.6); }
 
 /* ---------- 4. Features ---------- */
 .features { padding-block: var(--s-16) 0; }
@@ -236,6 +238,7 @@ code, .mono { font-family: var(--f-mono); font-variant-numeric: tabular-nums sla
   border-top: var(--border) solid var(--c-line);
 }
 .feature:last-child { border-bottom: var(--border) solid var(--c-line); }
+.feature .idx-ic { --od-icon-size: 48px; color: var(--c-gold); }
 .feature .idx { font-family: var(--f-mono); font-size: var(--fs-sm); color: var(--c-text-2); }
 .feature h3 { font-size: var(--fs-h3); max-width: 30ch; }
 .feature code { font-size: 0.86em; padding-inline: var(--s-1); border: var(--border) solid var(--c-line-strong); border-radius: var(--radius); }
@@ -260,16 +263,19 @@ pre.code {
   margin: 0; padding: var(--s-4); border-radius: var(--radius);
   border: var(--border) solid var(--c-line);
   font: 400 var(--fs-sm)/1.7 var(--f-mono); font-variant-numeric: tabular-nums;
-  overflow-x: auto; white-space: pre; color: var(--c-gold);
+  overflow-x: auto; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--c-gold);
 }
-pre.code .k { color: var(--c-text-2); }
+pre.code .k { color: var(--c-text-2); white-space: nowrap; }
+pre.code .v { white-space: nowrap; }
+
 .code-note { font-size: var(--fs-sm); color: var(--c-text-2); }
 
 /* ---------- 6. Feed picker ---------- */
-.chips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3); }
+.chips { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-2); }
 .chip {
   display: grid; gap: var(--s-1); align-content: start; text-align: start;
-  min-height: 96px; padding: var(--s-4);
+  min-height: 64px; padding: var(--s-3) var(--s-4);
+  grid-template-columns: minmax(0, 1fr) auto; align-items: center;
   background: var(--c-surface); color: var(--c-gold);
   border: var(--border) solid var(--c-line); border-radius: var(--radius);
   font: inherit; cursor: pointer;
@@ -277,15 +283,17 @@ pre.code .k { color: var(--c-text-2); }
   transition: border-color var(--dur-fast) var(--ease-out), outline-color var(--dur-fast) var(--ease-out);
 }
 .chip > span { display: block; }
-.chip .chip-name { font-weight: 500; font-size: var(--fs-lead); }
-.chip .chip-avail { font-family: var(--f-mono); font-size: var(--fs-xs); color: var(--c-text-2); white-space: nowrap; }
+.chip .chip-name { font-weight: 500; font-size: var(--fs-h3); }
+.chip .chip-avail .gap { display: inline-block; width: var(--s-3); }
+.chip .chip-avail { font-family: var(--f-mono); font-size: var(--fs-xs); color: var(--c-text-2); }
 .chip .chip-avail .od-icon { --od-icon-size: 14px; vertical-align: -2px; color: var(--c-gold); }
 .chip .chip-state { font-family: var(--f-mono); font-size: var(--fs-xs); }
 .chip:hover { border-color: var(--c-line-strong); }
 .chip:active { border-color: var(--c-gold-active); }
 .chip[aria-checked="true"] { border-color: var(--c-gold); outline: var(--border-strong) solid var(--c-gold); outline-offset: 0; }
 .chip[aria-checked="true"]:focus-visible { outline-offset: var(--focus-off); }
-.feed-result { margin-top: var(--s-5); font-size: var(--fs-body); }
+.feed-result { margin-top: var(--s-6); font-size: var(--fs-body); }
+.feed-result strong { display: block; font-size: var(--fs-h2); line-height: 1.1; color: var(--c-gold); margin-bottom: var(--s-2); }
 .feed-result code { font-size: var(--fs-sm); overflow-wrap: anywhere; }
 
 /* ---------- 7. Pricing ---------- */
@@ -355,9 +363,12 @@ pre.code .k { color: var(--c-text-2); }
   .section { padding-block: var(--s-20); }
   .hero-body { padding: var(--s-8) var(--s-10) var(--s-10); }
   .quote-card { padding: var(--s-6); }
-  .stats-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .feature { grid-template-columns: 8ch minmax(0, 1fr); align-items: baseline; padding-block: var(--s-10); }
-  .chips { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .chips { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-3); }
+  .chip { grid-template-columns: minmax(0, 1fr); align-items: start; min-height: 96px; padding: var(--s-4); }
+  .stats-grid { grid-template-columns: 2fr repeat(3, minmax(0, 1fr)); }
+  .stat-lead { grid-column: auto; }
+  pre.code { white-space: pre; overflow-wrap: normal; }
   .tabpanel { padding: var(--s-6); }
   .faq-card { padding: var(--s-8) var(--s-10); }
   .faq-list { --tab-step: 20%; }
@@ -383,19 +394,20 @@ pre.code .k { color: var(--c-text-2); }
 </svg>
 
 <!-- 1. Live ticker -->
-<div class="ticker surface" id="ticker" role="region" aria-label="Báo giá trực tiếp">
+<div class="ticker surface" id="ticker" role="region" aria-label="Báo giá trực tiếp (dữ liệu mẫu)">
   <span class="ticker-live label-en" lang="en"><span class="dot" aria-hidden="true"></span>live</span>
+  <span class="muted" lang="vi">dữ liệu mẫu, schema theo hợp đồng</span>
   <div class="ticker-viewport">
     <div class="ticker-track">
       <ul class="ticker-list">
-        <li>XAUUSD 3,021.12 / 3,021.34 <span class="muted">· age 185ms · route gen 4 ·</span> GTC</li>
-        <li>XAUUSD 3,021.08 / 3,021.30 <span class="muted">· age 212ms · route gen 2 ·</span> Exness</li>
-        <li>BTCUSD 97,412.50 / 97,413.10 <span class="muted">· age 96ms · route gen 7 ·</span> Vantage</li>
+        <li class="tk">XAUUSD 3,021.12 / 3,021.34 <span class="muted">age 185ms, route gen 4</span> GTC</li>
+        <li class="tk">XAUUSD 3,021.08 / 3,021.30 <span class="muted">age 212ms, route gen 2</span> Exness</li>
+        <li class="tk">BTCUSD 97,412.50 / 97,413.10 <span class="muted">age 96ms, route gen 7</span> Vantage</li>
       </ul>
       <ul class="ticker-list" aria-hidden="true">
-        <li>XAUUSD 3,021.12 / 3,021.34 <span class="muted">· age 185ms · route gen 4 ·</span> GTC</li>
-        <li>XAUUSD 3,021.08 / 3,021.30 <span class="muted">· age 212ms · route gen 2 ·</span> Exness</li>
-        <li>BTCUSD 97,412.50 / 97,413.10 <span class="muted">· age 96ms · route gen 7 ·</span> Vantage</li>
+        <li class="tk">XAUUSD 3,021.12 / 3,021.34 <span class="muted">age 185ms, route gen 4</span> GTC</li>
+        <li class="tk">XAUUSD 3,021.08 / 3,021.30 <span class="muted">age 212ms, route gen 2</span> Exness</li>
+        <li class="tk">BTCUSD 97,412.50 / 97,413.10 <span class="muted">age 96ms, route gen 7</span> Vantage</li>
       </ul>
     </div>
   </div>
@@ -431,7 +443,7 @@ pre.code .k { color: var(--c-text-2); }
           <div class="qc-head">
             <div class="qc-symbol">
               <strong>XAUUSD</strong>
-              <span class="label-en" lang="en">feed_gtc_mt5_a · GTC</span>
+              <span class="label-en" lang="en">feed_gtc_mt5_a, GTC</span>
             </div>
             <span class="qc-status" lang="en"><span class="dot" aria-hidden="true"></span>collector connected</span>
           </div>
@@ -447,20 +459,20 @@ pre.code .k { color: var(--c-text-2); }
             <div class="qc-row"><dt>route</dt><dd>gen 4</dd></div>
             <div class="qc-row"><dt>spread</dt><dd>0.22</dd></div>
           </dl>
-          <figcaption class="qc-foot">GET /v1/quotes/latest · 200 OK</figcaption>
+          <figcaption class="qc-foot">GET /v1/quotes/latest, 200 OK</figcaption>
         </figure>
       </div>
     </div>
   </section>
 
-  <!-- 3. Stats -->
-  <section class="stats surface" aria-label="Số liệu vận hành hôm nay">
+  <!-- 3. Stats — subject-true product facts (G5: owner-supplied or labeled targets; no invented operational maturity) -->
+  <section class="stats surface" aria-label="Thông số sản phẩm">
     <div class="wrap">
       <ul class="stats-grid">
-        <li class="stat"><span class="num">1.2M+</span><span class="cap">báo giá đã phục vụ hôm nay</span><span class="label-en" lang="en">quotes served today</span></li>
-        <li class="stat"><span class="num">4</span><span class="cap">feed đang live</span><span class="label-en" lang="en">feeds live</span></li>
-        <li class="stat"><span class="num">99.2%</span><span class="cap">lượt poll thành công</span><span class="label-en" lang="en">poll success</span></li>
-        <li class="stat"><span class="num">218ms</span><span class="cap">tuổi báo giá trung vị</span><span class="label-en" lang="en">median quote age</span></li>
+        <li class="stat stat-lead"><span class="num">750.000₫</span><span class="cap">mỗi tháng, mọi feed — giá thử Gate 0</span></li>
+        <li class="stat"><span class="num">2</span><span class="cap">mã tài sản: XAUUSD và BTCUSD</span></li>
+        <li class="stat"><span class="num">7 ngày</span><span class="cap">dùng thử toàn bộ feeds, không cần thẻ</span></li>
+        <li class="stat"><span class="num">1 API</span><span class="cap">REST + SSE, schema đóng trong hợp đồng</span></li>
       </ul>
     </div>
   </section>
@@ -469,13 +481,12 @@ pre.code .k { color: var(--c-text-2); }
   <section class="features" aria-labelledby="feat-h">
     <div class="wrap">
       <div class="section-head">
-        <span class="label-en" lang="en">How it works</span>
         <h2 id="feat-h">Ba điều chúng tôi cam kết</h2>
       </div>
       <ol class="feature-list">
-        <li class="feature"><span class="idx">01</span><h3>Giá từ đúng feed broker bạn chọn, không trộn lẫn</h3></li>
-        <li class="feature"><span class="idx">02</span><h3>Failover trong cùng feed, báo <code>source_changed</code> trước khi giá mới về</h3></li>
-        <li class="feature"><span class="idx">03</span><h3>Không lưu lịch sử: bạn tự persist, chúng tôi trung thực về điều đó</h3></li>
+        <li class="feature"><svg class="od-icon idx-ic" aria-hidden="true" focusable="false"><use href="#i-circle-check"/></svg><h3>Giá từ đúng feed broker bạn chọn, không trộn lẫn</h3></li>
+        <li class="feature"><svg class="od-icon idx-ic" aria-hidden="true" focusable="false"><use href="#i-circle-check"/></svg><h3>Failover trong cùng feed, báo <code>source_changed</code> trước khi giá mới về</h3></li>
+        <li class="feature"><svg class="od-icon idx-ic" aria-hidden="true" focusable="false"><use href="#i-circle-check"/></svg><h3>Không lưu lịch sử: bạn tự persist, chúng tôi trung thực về điều đó</h3></li>
       </ol>
     </div>
   </section>
@@ -484,7 +495,6 @@ pre.code .k { color: var(--c-text-2); }
   <section class="section" id="api" aria-labelledby="api-h">
     <div class="wrap code-layout">
       <div class="section-head">
-        <span class="label-en" lang="en">API</span>
         <h2 id="api-h">Lấy giá mới nhất, hoặc nhận luồng realtime</h2>
         <p class="text-2">REST cho từng lần hỏi giá. SSE khi bạn cần mọi thay đổi ngay khi collector nhận được.</p>
       </div>
@@ -497,8 +507,8 @@ pre.code .k { color: var(--c-text-2); }
           <p class="req"><span class="verb">GET</span>/v1/quotes/latest?feed_id=feed_exness_mt5_a&amp;symbols=XAUUSD</p>
 <pre class="code" tabindex="0" aria-label="Phản hồi JSON"><span class="k">{ "feed_id":</span> "feed_exness_mt5_a", <span class="k">"symbol":</span> "XAUUSD",
 <span class="k">  "bid":</span> "3021.120", <span class="k">"ask":</span> "3021.340",
-<span class="k">  "broker_ts":</span> "2026-11-15T10:30:00.105Z",
-<span class="k">  "received_at":</span> "2026-11-15T10:30:00.290Z",
+<span class="k">  "broker_ts":</span> <span class="v">"2026-11-15T10:30:00.105Z"</span>,
+<span class="k">  "received_at":</span> <span class="v">"2026-11-15T10:30:00.290Z"</span>,
 <span class="k">  "age_ms":</span> { <span class="k">"broker_to_collector":</span> 120, <span class="k">"observed":</span> 185 },
 <span class="k">  "route_gen":</span> 4, <span class="k">"status":</span> "live" }</pre>
           <p class="code-note">Giá trả về dạng chuỗi để không mất chữ số thập phân.</p>
@@ -521,28 +531,27 @@ pre.code .k { color: var(--c-text-2); }
   <section class="section surface" aria-labelledby="feeds-h">
     <div class="wrap">
       <div class="section-head">
-        <span class="label-en" lang="en">Feeds</span>
         <h2 id="feeds-h">Bạn cần feed nào trước?</h2>
       </div>
       <div class="chips" role="radiogroup" aria-labelledby="feeds-h" id="chips">
         <button class="chip" type="button" role="radio" aria-checked="false" tabindex="-1" data-name="GTC" data-id="feed_gtc_mt5_a">
           <span class="chip-name">GTC</span>
-          <span class="chip-avail">XAUUSD <svg class="od-icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span class="sr-only">có</span> · BTCUSD <svg class="od-icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span class="sr-only">có</span></span>
+          <span class="chip-avail">XAUUSD <svg class="od-icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span class="sr-only">có</span> <span class="gap"></span>BTCUSD <svg class="od-icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span class="sr-only">có</span></span>
           <span class="chip-state" hidden>đang chọn</span>
         </button>
         <button class="chip" type="button" role="radio" aria-checked="true" tabindex="0" data-name="Exness" data-id="feed_exness_mt5_a">
           <span class="chip-name">Exness</span>
-          <span class="chip-avail">XAUUSD <svg class="od-icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span class="sr-only">có</span> · BTCUSD <svg class="od-icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span class="sr-only">có</span></span>
+          <span class="chip-avail">XAUUSD <svg class="od-icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span class="sr-only">có</span> <span class="gap"></span>BTCUSD <svg class="od-icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span class="sr-only">có</span></span>
           <span class="chip-state">đang chọn</span>
         </button>
         <button class="chip" type="button" role="radio" aria-checked="false" tabindex="-1" data-name="Vantage" data-id="feed_vantage_mt5_a">
           <span class="chip-name">Vantage</span>
-          <span class="chip-avail">XAUUSD <svg class="od-icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span class="sr-only">có</span> · BTCUSD <svg class="od-icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span class="sr-only">có</span></span>
+          <span class="chip-avail">XAUUSD <svg class="od-icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span class="sr-only">có</span> <span class="gap"></span>BTCUSD <svg class="od-icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span class="sr-only">có</span></span>
           <span class="chip-state" hidden>đang chọn</span>
         </button>
         <button class="chip" type="button" role="radio" aria-checked="false" tabindex="-1" data-name="RoboForex" data-id="feed_roboforex_mt5_a">
           <span class="chip-name">RoboForex</span>
-          <span class="chip-avail">XAUUSD <svg class="od-icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span class="sr-only">có</span> · BTCUSD <svg class="od-icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span class="sr-only">có</span></span>
+          <span class="chip-avail">XAUUSD <svg class="od-icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span class="sr-only">có</span> <span class="gap"></span>BTCUSD <svg class="od-icon" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span class="sr-only">có</span></span>
           <span class="chip-state" hidden>đang chọn</span>
         </button>
       </div>
@@ -554,7 +563,6 @@ pre.code .k { color: var(--c-text-2); }
   <section class="section pricing" id="gia" aria-labelledby="price-h">
     <div class="wrap">
       <div class="inner">
-        <span class="label-en" lang="en">Pricing</span>
         <h2 id="price-h" class="sr-only">Giá: 750.000₫ mỗi tháng</h2>
         <p class="price" aria-hidden="true">750.000₫</p>
         <p class="price-per">mỗi tháng, mọi feed đang live</p>
@@ -569,26 +577,25 @@ pre.code .k { color: var(--c-text-2); }
   <section class="section" aria-labelledby="faq-h">
     <div class="wrap">
       <div class="section-head">
-        <span class="label-en" lang="en">FAQ</span>
         <h2 id="faq-h">Câu hỏi thường gặp</h2>
       </div>
       <ol class="faq-list">
         <li class="faq-item" style="--i:0">
-          <span class="faq-tab" aria-hidden="true">01 · feed</span>
+          <span class="faq-tab" aria-hidden="true">Feed</span>
           <div class="faq-card surface">
             <h3>Feed là gì?</h3>
             <p>Feed là một nguồn giá cụ thể từ một broker, ví dụ máy chủ MT5 của Exness, được collector của chúng tôi kết nối trực tiếp. Mỗi báo giá trả về đều kèm <code>feed_id</code> để bạn biết chính xác giá đến từ đâu.</p>
           </div>
         </li>
         <li class="faq-item" style="--i:1">
-          <span class="faq-tab" aria-hidden="true">02 · trial</span>
+          <span class="faq-tab" aria-hidden="true">Dùng thử</span>
           <div class="faq-card surface">
             <h3>Dùng thử hoạt động thế nào?</h3>
             <p>Bạn đăng ký bằng email và nhận API key dùng được ngay với mọi feed đang live trong 7 ngày. Không cần thẻ, hết hạn dùng thử thì key tạm dừng cho đến khi bạn thanh toán qua VietQR.</p>
           </div>
         </li>
         <li class="faq-item" style="--i:2">
-          <span class="faq-tab" aria-hidden="true">03 · history</span>
+          <span class="faq-tab" aria-hidden="true">Lịch sử</span>
           <div class="faq-card surface">
             <h3>Tại sao không có lịch sử giá?</h3>
             <p>pricehub chỉ phục vụ giá mới nhất và luồng realtime, chúng tôi không lưu chuỗi giá quá khứ. Nếu cần lịch sử, bạn tự ghi các báo giá nhận được vào hệ thống của mình.</p>
@@ -610,6 +617,7 @@ pre.code .k { color: var(--c-text-2); }
         </div>
       </div>
       <p class="form-msg" id="email-msg" role="status" aria-live="polite" hidden></p>
+      <p class="cta-sub">Bước tiếp theo: gửi cho chúng tôi qua <a id="cta-mailto" href="mailto:hello@pricehub.vn?subject=%C4%90%C4%83ng%20k%C3%BD%20pricehub">email (bản nháp đã điền sẵn)</a> hoặc Zalo. Trang này không có form ẩn, không lưu dữ liệu.</p>
       <p class="cta-sub">Dùng thử 7 ngày, không cần thẻ. Sau đó 750.000₫ mỗi tháng.</p>
     </div>
   </section>
@@ -747,22 +755,29 @@ pre.code .k { color: var(--c-text-2); }
     if (!err || !v) clearMsg();
     return !err;
   }
+  function legacyCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "absolute";
+    ta.style.left = "-9999px";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); } catch (err) {}
+    document.body.removeChild(ta);
+  }
   function send() {
     if (!email || !submit) return;
     if (!validate(true)) { email.focus(); return; }
     var v = email.value.trim();
-    submit.disabled = true;
-    submit.setAttribute("aria-busy", "true");
-    submit.textContent = "đang gửi";
-    email.disabled = true;
-    window.setTimeout(function () {
-      submit.disabled = false;
-      submit.removeAttribute("aria-busy");
-      submit.textContent = "bắt đầu";
-      email.disabled = false;
-      showMsg("ok", "Đã ghi nhận " + v + ". Hướng dẫn kích hoạt API key dùng thử sẽ được gửi tới hộp thư này.");
-      email.value = "";
-    }, 700);
+    var template = "Đăng ký pricehub (Gate 0)\nEmail: " + v + "\nNgày: " + new Date().toISOString().slice(0, 10) + "\nNguồn: landing pricehub";
+    legacyCopy(template);
+    var mail = document.getElementById("cta-mailto");
+    if (mail) {
+      mail.href = "mailto:hello@pricehub.vn?subject=" + encodeURIComponent("Đăng ký pricehub") + "&body=" + encodeURIComponent(template);
+    }
+    showMsg("ok", "Đã sao chép nội dung đăng ký. Gửi cho chúng tôi qua Zalo hoặc email hello@pricehub.vn để được xác nhận thủ công — trang này không có form ẩn và không lưu dữ liệu.");
+    email.value = "";
   }
   if (email && submit) {
     email.addEventListener("blur", function () { if (email.value.trim()) validate(false); });

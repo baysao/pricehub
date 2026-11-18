@@ -22,6 +22,7 @@ type Config struct {
 	AnnexVersion         string
 	SepayWebhookUsername string
 	SepayWebhookPassword string
+	SepayWebhookSecret   string // optional HMAC secret for webhook signature verification (CONTRACT §9 P2)
 	IngestSharedSecret   string // optional; the ingest route mounts only when set
 	QuoteTTL             time.Duration
 	QuoteStale           time.Duration
@@ -72,6 +73,7 @@ func Parse() (Config, error) {
 	c.AnnexVersion = envOr("ANNEX_VERSION", "0.1.0")
 	c.SepayWebhookUsername = os.Getenv("SEPAY_WEBHOOK_USERNAME")
 	c.SepayWebhookPassword = os.Getenv("SEPAY_WEBHOOK_PASSWORD")
+	c.SepayWebhookSecret = os.Getenv("SEPAY_WEBHOOK_SECRET")
 	c.IngestSharedSecret = os.Getenv("INGEST_SHARED_SECRET")
 	c.QuoteTTL = 30 * time.Second
 	if v := os.Getenv("QUOTE_TTL_MS"); v != "" {

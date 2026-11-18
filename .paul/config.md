@@ -31,7 +31,7 @@ tools:
 
 ```yaml
 security_audit:
-  enabled: true               # re-enabled 2026-11-16; trust-surface plans name /paul:security, phase exits run it
+  enabled: true               # re-enabled 2026-11-17 (mode standard); trust-surface plans name /paul:security, phase exits run --full
   default_profile: standard   # quick | standard | deep (kept from the prior enable)
 ```
 
@@ -57,8 +57,8 @@ enterprise_plan_audit:
 special_flows:
   pstack: disabled           # standard (as lite)
   pstack_stage: plan         # lite; plan | apply | both (only used while pstack is enabled)
-  uxui: disabled             # applied by paul-plan for the next UI phase (landing and dashboard D3 done)
-  design_research: disabled  # applied by paul-plan when a UI phase's spec specifies motion (no Design option)
+  uxui: enabled              # applied by paul-plan 2026-11-18: Phase 5 dashboard UI phase, D3 done (10 kit rows in SPECIAL-FLOWS.md)
+  design_research: disabled  # not applied: the dashboard spec has no animated element (no motion spec)
   row_overrides: {}
   disabled_rows: []
 ```
@@ -70,15 +70,19 @@ preferences:
   auto_commit: false
   verbose_output: false
   debt_store: true         # default (lite and full); false = no DEBT.toml rows or gates
-  learnings: true          # auto-on while reflect is not none; LEARNINGS.md read at plan, written at UNIFY
-  parallel_agents: true    # operator default; APPLY worktree waves + pstack fan-out + egm-* panels run concurrently; false = one at a time
-  reflect: cstack          # standard; none | cstack | pstack: the skill run (then rsi) once per phase, at the last plan's UNIFY
+  learnings: true        # auto-on while reflect is not none; LEARNINGS.md read at plan, written at UNIFY
+  parallel_agents: true  # operator default; APPLY worktree waves + pstack fan-out + egm-* panels run concurrently; false = one at a time
+  reflect: cstack        # standard; none | cstack | pstack: the skill run (then rsi) once per phase, at the last plan's UNIFY
 ```
 
 ## Amendment History
 
 | Date | Change | Reason |
 |------|--------|--------|
+| 2026-11-18 | `uxui: disabled → enabled`; 10 uxui-kit preset rows written to SPECIAL-FLOWS.md (`design-doctrine`, `design-tokens`, `design-component`, `design-code`, `a11y-audit`, `design-gate`, `design-taste-frontend`, `dashboard-design`, `modern-web-guidance`, `huashu-design`) | applied by paul-plan: UI phase — Phase 5 (dashboard) plans drafted against a surface whose design track shows D3 done (D4–D6 closed); design-research not applied (no motion spec in the dashboard spec); per paul-config "Design Presets" |
+| 2026-11-17 | SPECIAL-FLOWS.md user rows added: `context-budget` (required, plan), `ponytail` (required, apply-start), `caveman` (required, plan); no config switch changed | operator request via /paul-config: working-mode skills on by default to optimize tokens; R-10 / D-019 already encoded the directive, the rows make PLAN/APPLY load them; user rows, so mode and preset toggles do not remove them |
+| 2026-11-17 | `mode: lite → standard`: `reflect: none → cstack`, `learnings: false → true`, `security_audit.enabled: false → true` (profile `standard`); every other switch already at its standard value (debt_store, parallel_agents, pstack disabled, pstack_stage plan, tools kiri/obscura) | operator request via /paul-config after seeing 14 waiting debt rows; noted to the operator: the debt store was already on in lite (`debt_store: true`), so mode does not change debt handling — standard adds the Security Audit lane (which creates new security debt rows on trust-surface phases) and the phase-close cstack-reflect → rsi pass; no SPECIAL-FLOWS.md rows added or removed (reflect runs from config.md with pstack off; paul-security row re-armed in place); LEARNINGS.md read/write resumes (file was kept on disk, 5 rows) |
+| 2026-11-17 | `mode: standard → lite`: `reflect: cstack → none`, `learnings: true → false`, `security_audit.enabled: true → false` (profile `standard` kept); every other switch already at its lite value (debt_store, parallel_agents, pstack disabled, pstack_stage plan, tools kiri/obscura) | operator request via /paul-config "lite"; no SPECIAL-FLOWS.md rows added or removed (paul-security stays gated, now inactive; no reflect rows exist since the pstack disable); no drafted plans affected (Phase 4 complete, no Phase 5 plans drafted yet); LEARNINGS.md stays on disk, read/write stops |
 | 2026-11-17 | `reflect: cstack` now runs at phase close (framework change: cstack and pstack share the moment, the UNIFY of each phase's last plan; the value only picks the skill) | Phase 4: 04-03 is the only plan without a SUMMARY, so it is the phase's last plan; cstack-reflect -> rsi runs once at its UNIFY over all four Phase 4 SUMMARY files; via /paul-config |
 | 2026-11-16 | `cstack_reflect: true` + `pstack_reflect: false` migrated to `reflect: cstack` (framework change: one option `none \| cstack \| pstack`) | behaviour unchanged: every plan's UNIFY runs cstack-reflect then rsi; the pstack phase panel does not run; learnings stays on; via /paul-config |
 | 2026-11-16 | Design option removed from paul-config (framework change) | design presets now follow the application's need: `paul-plan` applies `uxui` (and `design-research` when the spec has motion) before drafting the next UI phase, since DESIGN-STATE.md shows D3 done for landing and dashboard; keys unchanged until then |
@@ -105,4 +109,4 @@ preferences:
 | 2026-11-15 | Initial config: Security Audit enabled (profile standard), pstack + uxui presets written to SPECIAL-FLOWS.md, design_research enabled | via /seed launch default integrations |
 
 ---
-*Config created: 2026-11-15*
+*Config created: 2026-11-15 · last updated 2026-11-17*

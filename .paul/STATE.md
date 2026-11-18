@@ -11,27 +11,28 @@ about: "pricehub"
 See: .paul/PROJECT.md (updated 2026-11-15)
 
 **Core value:** VN fintech developers get broker-specific XAUUSD/BTCUSD quotes from many feeds through one API with per-quote provenance — without operating MT5 infrastructure — paying via VietQR/wallets.
-**Current focus:** Phase 4 — Data plane (4/4 plans planned; 04-01 + 04-02 applied, 04-03 ∥ 04-04 next)
+**Current focus:** Phase 5 Dashboard — 05-01 unified (scaffold + auth/consent + typed client + fixture); 05-02/03/04 pending apply
 
 ## Current Position
 
 Milestone: v0.1 MVP Sandbox (v0.1.0)
-Phase: 4 of 7 (Data plane) — plans 4 of 4 unified; PHASE 4 COMPLETE
-Plan: 04-03 + 04-04 unified (SSE plane + Python collector; wave-11 parallel delegates)
-Status: Loop closed; PHASE 4 COMPLETE — working data plane E2E-verified; Phase 0 exit still awaits operator evidence
-Last activity: 2026-11-16T19:35 — 04-02 complete: catalog+quotes/status+entitlement+ratelimit landed, gates green (usage 92.9/entitlement 94.0/ratelimit 90.6/apikeys 80.1/catalog 82.7/marketdata 86.5), flaky-401 root-caused to mint() keyid `_` collision (D-013) and fixed; D-013/D-014 + L-016/L-017 recorded
+Phase: 5 of 7 (Dashboard) — 05-01 unified; 05-02/03/04 drafted
+Plan: 05-02 (overview + playground + feeds + keys + usage) — next
+Status: All four Phase 5 plans created before any apply (phase rule); awaiting approval → APPLY
+Last activity: 2026-11-18 — 05-04 applied + unified (settings + admin + disclosure + OQ18 staff gate; phase 5 complete; reflect pass run, +5 learnings)
 
 Progress:
-- Milestone: [███░░░░░░░] 55% (12 of 22 plans unified; 16 of 22 planned)
+- Milestone: [████░░░░░░] 73% (16 of 22 plans unified; 20 of 22 planned)
 - Phase 3: [██████████] plans complete; sandbox live run = DEBT-009 (operator)
 - Phase 4: [██████████] plans complete; the working data plane E2E-verified end to end
+- Phase 5: [██████████] 100% (4 of 4 plans unified)
 
 ## Loop Position
 
 Current loop state:
 ```
 PLAN ──▶ APPLY ──▶ UNIFY
-  ✓        ✓        ✓     [04-03 + 04-04 closed; PHASE 4 COMPLETE; next: Phase 5 planning]
+  ✓        ✓        ✓     [05-01..05-04 unified 2026-11-18; Phase 5 complete]
 ```
 
 ## Accumulated Context
@@ -89,16 +90,25 @@ None yet (first plan not created).
 
 ## Session Continuity
 
-Last session: 2026-11-17T00:45
-Stopped at: 04-03 + 04-04 unified (wave-11 delegates; PHASE 4 COMPLETE) — the 20:10 handoff's locked Task-2 design was implemented and tested by the resumed session's delegate (sse handler per plan AC-3..AC-9, ingest publish hook, wiring); design divergences (Hub 8-slot channels vs latest-only, Mount signature) are tested implementations of the same semantics, noted in 04-03-SUMMARY.md
-Next action: /paul:plan 04-05?? no — Phase 4 is COMPLETE (4/4). Phase 5 (dashboard) next: turn design presets on via /paul-config before UI work. Phase 0 exit still awaits operator evidence
-Resume file: .paul/phases/04-data-plane/04-04-SUMMARY.md
+Last session: 2026-11-17/18 (D6 readiness review — operator invoked `/egm-review .paul/design/specs/pricehub.md implementation`)
+Stopped at: D6 COMPLETE — the full antagonistic loop ran 5 rounds (cap accepted under R-8) on the DetailedRange: every Blocker/Major fixed across rounds, settled nits declined, zero escalations/contests. Rulings recorded: D-019 (ponytail/caveman/context-budget standing), D-020 (Telegram-first alerts), D-021 (catalog = route_states + resolver; D-014 static wording superseded). DEBT-013(d) amended, DEBT-021 created (admin staff gate, webhook ack+signature, failover drill). Loop record: goldfish_review_report.md Stage 9 section + implementation_readiness_report.md
+Stopped at: Plans 05-01..05-04 created 2026-11-18 (all four before any apply, per the phase rule). Concurrent session clobbered this file's top blocks with stale pre-D6 content at 00:13 — restored here; its own SPECIAL-FLOWS addition (working-mode rows) kept. DEBT-020 (event:phase-05-plan, operator ruling on build-ahead OQ19) fired at planning and is surfaced to the operator — plans proceed under R-8, the row stays waiting.
+Next action: Phase 5 exit security review recorded (SECURITY-REVIEW-PHASE.md, guidance basis, incomplete on Windows validators; no Critical/High). Next: Phase 6 (billing backend / webhook ack + signature, DEBT-021(b)) or Phase 0 exit (operator evidence: DEBT-001/009). Commit untracked files (DEBT-022..026).
+Resume file: .paul/HANDOFF-2026-11-18.md
 Resume context:
-- 04-03 Task 1 landed uncommitted: internal/streamtoken (service/api/service_test), AC-1/AC-2 green, L-005 negative controls in TestConsumeBurnsTokenOnce
-- Task 2 design fully locked in handoff (root-mux token-only lane, ingest hooks ...any type-switch, SSE_* knobs, AC-5 source_changed ordering) — do not re-derive
-- Standing: R-8 auto-next, all in-session, sequential tests via TEST_POSTGRES_DSN@5433, everything stays uncommitted on main; cstack-reflect → rsi at UNIFY; 04-04 (wave 11) after 04-03
-DUE NOW (2026-11-16): DEBT-001 operator assets before any deploy; Phase 0 exit = 9/9 ops/phase0 gates + DEBT-001.
-Resume context: Design doc `.paul/design/specs/pricehub.md` is the build brief; review debt R1–R7 mapped into ROADMAP phase scopes
+- PAUSED 2026-11-18T00:55 at the DEBT-020 operator gate — the four Phase 5 plans are drafted, nothing applied; see HANDOFF-2026-11-18.md
+- Mode standard (reflect cstack, learnings on, security_audit on profile standard); working-mode skills ponytail/caveman/context-budget standing (D-019, R-10); uxui preset applied by paul-plan (10 rows)
+- Round-5 blocker worth remembering: the built admin-plane check is provisional `AnyAdminRole` and gates nothing (every signup is an Owner) — DEBT-021(a); Phase 5 security-review input
+- Standing: R-8 auto-continue/auto-approve; auto_commit false — design-track + review work stays uncommitted on main by operator choice
+- Phase 0 exit still awaits operator evidence (DEBT-001)
 
 ---
+- UNIFIED 2026-11-18: 05-01 (scaffold + auth/consent + typed client + fixture); SECURITY-REVIEW-05-01 PASS; DEBT-014 discharged; artifact debt DEBT-022/23/24 added (UNIFIED != LANDED, 54 untracked files). Next: /paul-plan 05-02.
+
+- UNIFIED 2026-11-18: 05-02 (overview+playground, feeds, keys, usage; build+smoke+lint green). Next: 05-03.
+
+- UNIFIED 2026-11-18: 05-03 (billing + checkout + SECURITY-REVIEW-05-03 PASS; M1/M2 correctness risks noted). Next: 05-04.
+
+- UNIFIED 2026-11-18: 05-04 (settings + admin + disclosure + OQ18 staff gate; phase 5 complete; reflect pass run, +5 learnings L-018..L-022). Next: phase exit security --full or Phase 6.
+
 *STATE.md — Updated after every significant action*

@@ -118,7 +118,7 @@ func TestPaymentMachineEdges(t *testing.T) {
 		if s := intentStatus(t, pool, in.ID); s != "pending" {
 			t.Fatalf("P1: %q", s)
 		}
-		applied, err := b.RecordPaymentEventAndMarkPaid(ctx, in.ID, "ptx-001", []byte(`{"raw":1}`), nil)
+		applied, err := b.RecordPaymentEventAndMarkPaid(ctx, in.ID, "ptx-001", []byte(`{"raw":1}`), true, nil)
 		if err != nil || !applied {
 			t.Fatalf("P2: applied=%v err=%v", applied, err)
 		}
@@ -154,11 +154,11 @@ func TestPaymentMachineEdges(t *testing.T) {
 	t.Run("P13 duplicate webhook idempotent", func(t *testing.T) {
 		in := newIntent(t, b, wsID)
 		_ = b.MarkPending(ctx, in.ID)
-		applied, err := b.RecordPaymentEventAndMarkPaid(ctx, in.ID, "ptx-dup", []byte(`{}`), nil)
+		applied, err := b.RecordPaymentEventAndMarkPaid(ctx, in.ID, "ptx-dup", []byte(`{}`), true, nil)
 		if err != nil || !applied {
 			t.Fatalf("first: applied=%v err=%v", applied, err)
 		}
-		applied, err = b.RecordPaymentEventAndMarkPaid(ctx, in.ID, "ptx-dup", []byte(`{}`), nil)
+		applied, err = b.RecordPaymentEventAndMarkPaid(ctx, in.ID, "ptx-dup", []byte(`{}`), true, nil)
 		if err != nil || applied {
 			t.Fatalf("duplicate: applied=%v err=%v (must be no-op)", applied, err)
 		}
@@ -262,7 +262,7 @@ func TestPaymentMachineEdges(t *testing.T) {
 	t.Run("CAS conflict: P2 driven twice from pending", func(t *testing.T) {
 		in := newIntent(t, b, wsID)
 		_ = b.MarkPending(ctx, in.ID)
-		applied, err := b.RecordPaymentEventAndMarkPaid(ctx, in.ID, "ptx-cas", []byte(`{}`), nil)
+		applied, err := b.RecordPaymentEventAndMarkPaid(ctx, in.ID, "ptx-cas", []byte(`{}`), true, nil)
 		if err != nil || !applied {
 			t.Fatalf("first P2: applied=%v err=%v", applied, err)
 		}
@@ -318,7 +318,7 @@ func TestSubscriptionMachineEdges(t *testing.T) {
 	// S8: expired -> active on payment (entitlements re-granted).
 	in := newIntent(t, b, wsID)
 	_ = b.MarkPending(ctx, in.ID)
-	applied, err := b.RecordPaymentEventAndMarkPaid(ctx, in.ID, "ptx-reactivate", []byte(`{}`), nil)
+	applied, err := b.RecordPaymentEventAndMarkPaid(ctx, in.ID, "ptx-reactivate", []byte(`{}`), true, nil)
 	if err != nil || !applied {
 		t.Fatalf("reactivate: applied=%v err=%v", applied, err)
 	}
@@ -382,7 +382,7 @@ func TestQueryLayerAndGuards(t *testing.T) {
 
 	in := newIntent(t, b, wsID)
 	_ = b.MarkPending(ctx, in.ID)
-	applied, err := b.RecordPaymentEventAndMarkPaid(ctx, in.ID, "ptx-q1", []byte(`{"amt":750000}`), nil)
+	applied, err := b.RecordPaymentEventAndMarkPaid(ctx, in.ID, "ptx-q1", []byte(`{"amt":750000}`), true, nil)
 	if err != nil || !applied {
 		t.Fatalf("paid: %v", err)
 	}
@@ -426,7 +426,7 @@ func TestQueryLayerAndGuards(t *testing.T) {
 	}
 	in2 := newIntent(t, b, wsID)
 	_ = b.MarkPending(ctx, in2.ID)
-	if _, err := b.RecordPaymentEventAndMarkPaid(ctx, in2.ID, "ptx-q2", []byte(`{}`), nil); err == nil {
+	if _, err := b.RecordPaymentEventAndMarkPaid(ctx, in2.ID, "ptx-q2", []byte(`{}`), true, nil); err == nil {
 		t.Error("payment against a suspended subscription must error (no edge)")
 	}
 

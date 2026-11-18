@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>pricehub — Feeds</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+@layer od-layout {
+  [hidden]:not([hidden="until-found" i]) { display: none !important; }
+  dialog:not([open]) { display: none !important; }
+  :where(.od-stack,.od-row,.od-row-top,.od-cluster,.od-grid,.od-field,.od-stat,.od-cell,.od-tile) > :where(*) { min-width: 0; }
+  .od-stack { display: flex; flex-direction: column; gap: var(--od-gap, 8px); }
+  .od-row { display: flex; align-items: center; gap: var(--od-gap, 8px); }
+  .od-row-top { display: flex; align-items: flex-start; gap: var(--od-gap, 8px); }
+  .od-cluster { display: flex; flex-wrap: wrap; align-items: center; gap: var(--od-gap, 8px); }
+  .od-fill { flex: 1 1 0; min-width: 0; }
+  .od-fixed { flex: none; }
+  .od-grid { display: grid; gap: var(--od-gap, 12px); grid-template-columns: repeat(var(--od-cols, 3), minmax(0, 1fr)); }
+  .od-stat, .od-field, .od-cell { display: grid; gap: var(--od-gap, 2px); }
+  :where(.od-stat,.od-field,.od-cell) > :where(*) { display: block; }
+  .od-icon { display: inline-block; inline-size: var(--od-icon-size, 1em); block-size: var(--od-icon-size, 1em); flex: none; }
+  .od-nowrap { white-space: nowrap; }
+}
+:root {
+  --ground: #133621;
+  --surface: #1a4429;
+  --hairline: rgba(179,165,94,0.20);
+  --gold: #f4d96c;
+  --gold-dim: #c9bd6e;
+  --ink-on-gold: #133621;
+  --radius: 16px;
+  --font-ui: "Hanken Grotesk", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "SF Mono", "Cascadia Mono", Consolas, monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  background: var(--ground);
+  color: var(--gold);
+  font-family: var(--font-ui);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+.mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+/* ---- app shell ---- */
+.shell {
+  display: grid;
+  grid-template-columns: 232px minmax(0, 1fr);
+  grid-template-rows: 64px minmax(0, 1fr);
+  height: 100vh;
+  grid-template-areas:
+    "sidebar topbar"
+    "sidebar content";
+}
+.sidebar {
+  grid-area: sidebar;
+  background: var(--ground);
+  border-right: 1px solid var(--hairline);
+  padding: 20px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+.topbar {
+  grid-area: topbar;
+  background: var(--ground);
+  border-bottom: 1px solid var(--hairline);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 32px;
+}
+.content { grid-area: content; overflow-y: auto; padding: 32px; }
+
+.wordmark { font-weight: 500; font-size: 22px; color: var(--gold); padding: 0 12px; letter-spacing: -0.01em; }
+.nav { display: flex; flex-direction: column; gap: 2px; }
+.nav a {
+  position: relative;
+  display: block;
+  padding: 10px 12px;
+  color: var(--gold-dim);
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 500;
+  border-radius: 8px;
+  transition: background 160ms ease-out, color 160ms ease-out;
+}
+.nav a:hover { background: rgba(179,165,94,0.10); color: var(--gold); }
+.nav a.active { color: var(--gold); }
+.nav a.active::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 8px;
+  bottom: 8px;
+  width: 4px;
+  background: repeating-linear-gradient(180deg, var(--gold) 0 4px, transparent 4px 7px);
+}
+.ws-name { font-weight: 500; font-size: 16px; color: var(--gold); }
+.lang-toggle {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--gold-dim);
+  background: transparent;
+  border: 1px solid var(--hairline);
+  border-radius: 8px;
+  padding: 6px 10px;
+  cursor: pointer;
+  transition: color 160ms ease-out, border-color 160ms ease-out;
+}
+.lang-toggle:hover { color: var(--gold); border-color: var(--gold); }
+.avatar {
+  inline-size: 36px;
+  block-size: 36px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  color: var(--gold);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* ---- panels ---- */
+.panel { background: var(--surface); border: 1px solid var(--hairline); }
+.panel + .panel { border-top: none; }
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--hairline);
+}
+.panel-title { font-weight: 500; font-size: 17px; color: var(--gold); }
+.panel-body { padding: 20px 24px; }
+
+h1 { font-size: 28px; font-weight: 500; color: var(--gold); margin-bottom: 24px; letter-spacing: -0.01em; }
+
+/* ---- buttons ---- */
+.btn-gold {
+  background: var(--gold);
+  color: var(--ink-on-gold);
+  border: none;
+  border-radius: var(--radius);
+  font-family: var(--font-ui);
+  font-weight: 500;
+  font-size: 15px;
+  padding: 10px 20px;
+  cursor: pointer;
+  transition: opacity 160ms ease-out;
+  white-space: nowrap;
+}
+.btn-gold:hover { opacity: 0.92; }
+.btn-gold:disabled { opacity: 0.4; cursor: default; }
+.btn-outline {
+  background: transparent;
+  color: var(--gold);
+  border: 1px solid var(--gold-dim);
+  border-radius: var(--radius);
+  font-family: var(--font-ui);
+  font-weight: 500;
+  font-size: 15px;
+  padding: 10px 20px;
+  cursor: pointer;
+  transition: border-color 160ms ease-out, background 160ms ease-out;
+  white-space: nowrap;
+}
+.btn-outline:hover { border-color: var(--gold); background: rgba(179,165,94,0.08); }
+.btn-outline.btn-sm { font-size: 14px; padding: 7px 14px; border-radius: 10px; }
+
+/* ---- feed rows ---- */
+.feed-list { background: var(--surface); border: 1px solid var(--hairline); }
+.feed-row { padding: 24px; }
+.feed-row + .feed-row { border-top: 1px solid var(--hairline); }
+.feed-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.feed-id { font-size: 18px; font-weight: 500; color: var(--gold); }
+.feed-meta { font-size: 14px; color: var(--gold-dim); margin-top: 4px; }
+.feed-status { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; flex: none; }
+.status-live { color: var(--gold); }
+.status-stale { color: var(--gold-dim); }
+
+.dot { inline-size: 8px; block-size: 8px; border-radius: 50%; flex: none; }
+.dot-gold { background: var(--gold); }
+.dot-muted { background: var(--gold-dim); opacity: 0.6; }
+
+.chips { display: flex; gap: 8px; margin-top: 16px; }
+.chip {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 14px;
+  color: var(--gold-dim);
+  border: 1px solid var(--hairline);
+  border-radius: 8px;
+  padding: 5px 12px;
+  background: transparent;
+  cursor: pointer;
+  transition: color 160ms ease-out, border-color 160ms ease-out, background 160ms ease-out;
+}
+.chip:hover { color: var(--gold); border-color: var(--gold); }
+.chip.selected {
+  color: var(--gold);
+  border: 1.5px solid var(--gold);
+  background: rgba(244,217,108,0.08);
+}
+
+.md-line { margin-top: 12px; font-size: 14px; color: var(--gold-dim); }
+.md-line .md-val { color: var(--gold); }
+.feed-foot {
+  margin-top: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.glossary { font-size: 14px; color: var(--gold-dim); font-style: italic; }
+
+/* degraded row */
+.feed-row.degraded { background: rgba(19,54,33,0.45); }
+.feed-row.degraded .feed-id,
+/* degraded is signalled by the status pill; no fade on the meta line (contrast) */
+
+/* ---- detail drawer ---- */
+.feed-detail { margin-top: 16px; border-top: 1px solid var(--hairline); padding-top: 16px; }
+.fd-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 24px; }
+.fd-item { display: grid; gap: 2px; }
+.fd-item dt { font-size: 14px; color: var(--gold-dim); }
+.fd-item dd { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 14px; color: var(--gold); }
+.fd-note { margin-top: 14px; font-size: 14px; color: var(--gold-dim); }
+
+/* misc */
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
+
+@media (max-width: 1024px) {
+  .sidebar { display: none; }
+  .shell { grid-template-columns: minmax(0, 1fr); grid-template-areas: "topbar" "content"; }
+  .fd-grid { grid-template-columns: 1fr; }
+  .feed-top { flex-direction: column; }
+}
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <span class="wordmark">pricehub</span>
+    <nav class="nav" aria-label="Điều hướng chính">
+      <a href="overview.html" data-i18n="navOverview">Tổng quan</a>
+      <a href="feeds.html" class="active" aria-current="page" data-i18n="navFeeds">Feeds</a>
+      <a href="api-keys.html" data-i18n="navKeys">API keys</a>
+      <a href="#" data-i18n="navUsage">Sử dụng</a>
+      <a href="#" data-i18n="navBilling">Thanh toán</a>
+      <a href="#" data-i18n="navSettings">Cài đặt</a>
+    </nav>
+  </aside>
+
+  <header class="topbar">
+    <span class="ws-name" data-i18n="workspace">Alpha Trading VN</span>
+    <div style="display:flex; align-items:center; gap:16px;">
+      <button type="button" class="lang-toggle" data-lang-toggle aria-pressed="false" aria-label="Switch language">EN</button>
+      <span class="avatar" aria-label="Người dùng NM">NM</span>
+    </div>
+  </header>
+
+  <main class="content">
+    <h1 data-i18n="pageHeading">Feeds</h1>
+
+    <section class="feed-list" aria-label="Danh sách feeds">
+      <!-- feed-001: live -->
+      <article class="feed-row" aria-labelledby="f1-id">
+        <div class="feed-top">
+          <div>
+            <span class="feed-id mono" id="f1-id">feed-001</span>
+            <p class="feed-meta" data-i18n="f1Meta">gen 2 · poll 1s · trễ trung bình 180ms</p>
+          </div>
+          <span class="feed-status status-live">
+            <span class="dot dot-gold" aria-hidden="true"></span>
+            <span data-i18n="live">trực tiếp</span>
+          </span>
+        </div>
+        <div class="chips" role="group" aria-label="Symbols của feed-001">
+          <button type="button" class="chip selected" data-chip aria-pressed="true">XAUUSD</button>
+          <button type="button" class="chip" data-chip aria-pressed="false">BTCUSD</button>
+        </div>
+        <p class="md-line"><span data-i18n="mdLabel">Siêu dữ liệu: </span><span class="md-val" data-i18n="mdVerified">đã xác minh</span></p>
+        <div class="feed-foot">
+          <span class="glossary" data-i18n="glossary">gen tăng +1 khi máy nguồn đổi</span>
+          <button type="button" class="btn-outline btn-sm" data-detail-toggle="d1" aria-expanded="false" data-i18n="viewDetail">Xem chi tiết</button>
+        </div>
+        <div class="feed-detail" id="d1" hidden>
+          <dl class="fd-grid">
+            <div class="fd-item"><dt data-i18n="fdEndpoint">Endpoint</dt><dd>/v1/feeds/feed-001/quotes</dd></div>
+            <div class="fd-item"><dt data-i18n="fdSource">Máy nguồn</dt><dd>mt5-hn-01.exness</dd></div>
+            <div class="fd-item"><dt data-i18n="fdLatency">Trễ trung bình (24h)</dt><dd>180ms</dd></div>
+            <div class="fd-item"><dt data-i18n="fdSymbols">Số symbol</dt><dd>2</dd></div>
+            <div class="fd-item"><dt data-i18n="fdSince">Hoạt động từ</dt><dd>2026-09-01 08:00:07</dd></div>
+            <div class="fd-item"><dt data-i18n="fdGen">Thế hệ hiện tại</dt><dd>gen 2</dd></div>
+          </dl>
+          <p class="fd-note" data-i18n="f1Note">Cả hai symbol đều nhận giá mỗi giây; collector ghi nhận 0 lần ngắt trong 24 giờ qua.</p>
+        </div>
+      </article>
+
+      <!-- feed-002: degraded -->
+      <article class="feed-row degraded" aria-labelledby="f2-id">
+        <div class="feed-top">
+          <div>
+            <span class="feed-id mono" id="f2-id">feed-002</span>
+            <p class="feed-meta" data-i18n="f2Meta">gen 3 · máy nguồn changed 14:02:11</p>
+          </div>
+          <span class="feed-status status-stale">
+            <span class="dot dot-muted" aria-hidden="true"></span>
+            <span data-i18n="stale">stale — 6,2s</span>
+          </span>
+        </div>
+        <div class="chips" role="group" aria-label="Symbols của feed-002">
+          <button type="button" class="chip" data-chip aria-pressed="false">XAUUSD</button>
+          <button type="button" class="chip" data-chip aria-pressed="false">BTCUSD</button>
+        </div>
+        <p class="md-line"><span data-i18n="mdLabel">Siêu dữ liệu: </span><span class="md-val" data-i18n="mdUnverified">chưa xác minh</span></p>
+        <div class="feed-foot">
+          <span class="glossary" data-i18n="glossary">gen tăng +1 khi máy nguồn đổi</span>
+          <button type="button" class="btn-outline btn-sm" data-detail-toggle="d2" aria-expanded="false" data-i18n="viewDetail">Xem chi tiết</button>
+        </div>
+        <div class="feed-detail" id="d2" hidden>
+          <dl class="fd-grid">
+            <div class="fd-item"><dt data-i18n="fdEndpoint">Endpoint</dt><dd>/v1/feeds/feed-002/quotes</dd></div>
+            <div class="fd-item"><dt data-i18n="fdSource">Máy nguồn</dt><dd>mt5-sg-04.santander</dd></div>
+            <div class="fd-item"><dt data-i18n="fdLatency">Trễ trung bình (24h)</dt><dd>1.240ms</dd></div>
+            <div class="fd-item"><dt data-i18n="fdSymbols">Số symbol</dt><dd>2</dd></div>
+            <div class="fd-item"><dt data-i18n="fdSince">Hoạt động từ</dt><dd>2026-10-12 09:31:44</dd></div>
+            <div class="fd-item"><dt data-i18n="fdGen">Thế hệ hiện tại</dt><dd>gen 3</dd></div>
+          </dl>
+          <p class="fd-note" data-i18n="f2Note">Máy nguồn chuyển tại 14:02:11; siêu dữ liệu đang chờ xác minh lại trước khi feed trở lại trạng thái trực tiếp.</p>
+        </div>
+      </article>
+    </section>
+  </main>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---- i18n ---- */
+  var I18N = {
+    navOverview: { vi: "Tổng quan", en: "Overview" },
+    navFeeds: { vi: "Feeds", en: "Feeds" },
+    navKeys: { vi: "API keys", en: "API keys" },
+    navUsage: { vi: "Sử dụng", en: "Usage" },
+    navBilling: { vi: "Thanh toán", en: "Billing" },
+    navSettings: { vi: "Cài đặt", en: "Settings" },
+    workspace: { vi: "Alpha Trading VN", en: "Alpha Trading VN" },
+    pageHeading: { vi: "Feeds", en: "Feeds" },
+    live: { vi: "trực tiếp", en: "live" },
+    stale: { vi: "stale — 6,2s", en: "stale — 6.2s" },
+    f1Meta: { vi: "gen 2 · poll 1s · trễ trung bình 180ms", en: "gen 2 · poll 1s · avg latency 180ms" },
+    f2Meta: { vi: "gen 3 · máy nguồn changed 14:02:11", en: "gen 3 · source machine changed 14:02:11" },
+    mdLabel: { vi: "Siêu dữ liệu: ", en: "Metadata: " },
+    mdVerified: { vi: "đã xác minh", en: "verified" },
+    mdUnverified: { vi: "chưa xác minh", en: "unverified" },
+    glossary: { vi: "gen tăng +1 khi máy nguồn đổi", en: "gen increments by +1 when the source machine changes" },
+    viewDetail: { vi: "Xem chi tiết", en: "View details" },
+    collapse: { vi: "Thu gọn", en: "Collapse" },
+    fdEndpoint: { vi: "Endpoint", en: "Endpoint" },
+    fdSource: { vi: "Máy nguồn", en: "Source machine" },
+    fdLatency: { vi: "Trễ trung bình (24h)", en: "Avg latency (24h)" },
+    fdSymbols: { vi: "Số symbol", en: "Symbols" },
+    fdSince: { vi: "Hoạt động từ", en: "Live since" },
+    fdGen: { vi: "Thế hệ hiện tại", en: "Current gen" },
+    f1Note: { vi: "Cả hai symbol đều nhận giá mỗi giây; collector ghi nhận 0 lần ngắt trong 24 giờ qua.", en: "Both symbols receive quotes every second; collector recorded 0 interruptions in the last 24 hours." },
+    f2Note: { vi: "Máy nguồn chuyển tại 14:02:11; siêu dữ liệu đang chờ xác minh lại trước khi feed trở lại trạng thái trực tiếp.", en: "Source machine switched at 14:02:11; metadata is awaiting re-verification before the feed returns to live." }
+  };
+  var lang = "vi";
+  var nodes = document.querySelectorAll("[data-i18n]");
+  function setLang(target) {
+    lang = target;
+    nodes.forEach(function (el) {
+      var entry = I18N[el.getAttribute("data-i18n")];
+      if (entry && entry[target]) el.textContent = entry[target];
+    });
+    document.documentElement.lang = target === "en" ? "en" : "vi";
+  }
+  var toggle = document.querySelector("[data-lang-toggle]");
+  if (toggle) {
+    toggle.addEventListener("click", function () {
+      setLang(lang === "vi" ? "en" : "vi");
+      toggle.textContent = lang === "vi" ? "EN" : "VI";
+      toggle.setAttribute("aria-pressed", lang === "en" ? "true" : "false");
+    });
+  }
+
+  /* ---- chips ---- */
+  document.querySelectorAll(".chips").forEach(function (group) {
+    var chips = group.querySelectorAll("[data-chip]");
+    chips.forEach(function (chip) {
+      chip.addEventListener("click", function () {
+        chips.forEach(function (c) {
+          var on = c === chip;
+          c.classList.toggle("selected", on);
+          c.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+      });
+    });
+  });
+
+  /* ---- detail toggles ---- */
+  document.querySelectorAll("[data-detail-toggle]").forEach(function (btn) {
+    var panel = document.getElementById(btn.getAttribute("data-detail-toggle"));
+    if (!panel) return;
+    btn.addEventListener("click", function () {
+      var open = !panel.hidden;
+      panel.hidden = open;
+      btn.setAttribute("aria-expanded", open ? "false" : "true");
+      btn.textContent = open ? I18N.viewDetail[lang] : I18N.collapse[lang];
+    });
+  });
+})();
+</script>
+</body>
+</html>

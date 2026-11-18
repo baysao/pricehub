@@ -1,56 +1,75 @@
-# Stage 5 — Initial Zoom Out Review: `.paul/design/specs/pricehub.md`
+# Zoom Out Report (Stage 5), pricehub.md
 
-Reviewer: egm-zoom-out (fresh context). Target: full file. Context sufficiency: PASS (objective and motivation determinable; traceable to sources; review history carried honestly).
+Run: 2026-11-17, `/egm-review .paul/design/specs/pricehub.md feature_spec`, fresh-context `egm-zoom-out` (REVIEW mode). Standards: zoom-out-standard.md, plus visual-design-standard.md for the landing and dashboard sections. Supersedes the earlier 2026-11-17 Stage 5 report.
 
-**Overall:** the document holds together unusually well at altitude — the argument runs demand-gate (Gate 0) → supply verification (Phase 0) → contract-first build, and the Alternatives section records re-open triggers instead of burying rejections. The findings below are the places where the argument does not survive its own logic, plus the resolved-plan content that was lost in translation.
+## Verdict
 
----
+Context is sufficient, and the core design stays simple and focused on the root problem. Most of the 8 Majors from the previous zoom-out are now closed in the text:
+- CUJ 6 / OQ8 now agree.
+- The token source is a single canonical file.
+- The SSE "deliberate middle" justification is added.
+- Item 20 and item 43 now carry triggers.
+- The phase vocabulary is defined.
+- The cron gap is owned by DEBT-011.
+- The file-plan drift is recorded in the Plan-vs-repo reconciliation.
 
-## Findings
+What remains: one sequencing gap at high altitude, two contradictions between the doc and the code or design, two gaps under the visual standard, and the dashboard section growing below the doc's level.
 
-### Major 1 — The Gate 0 instrument cannot produce the evidence that Alternative A's re-opening depends on
-- **Affected scope:** G6, The Problem, Alternative A
-- The doc rejects build-vs-buy "provisionally" and rules: "Ruling re-opens at Gate 0: if the demand artifact shows customers who don't need broker-specific pricing, this alternative wins on cost structure." But Gate 0's accept criteria are "≥ 5 presales or ≥ 10 named commitments" — a willingness-to-pay test for *feed-as-product*. A priced landing page selling broker feeds will collect demand for "gold prices" regardless of whether buyers care about broker-level provenance. Presales passing therefore does not rule on Alternative A; it can pass with provenance-sensitivity at zero. The concierge/discovery option *could* capture this, but the doc never says the artifact must record provenance-sensitivity per commitment. As written, the doc's own kill/re-open logic for its strongest challenge is decorative. Fix: add the discriminating question to the Gate 0 instrument, or reassign the Alternative A trigger to a test that can actually settle it.
+**0 Blocker, 5 Major, 6 Nit.**
 
-### Major 2 — The WebSocket rejection rationale indicts SSE nearly word-for-word, yet SSE escapes the trigger
-- **Affected scope:** Non-Goals, Alternative H, CUJ 3, file #18
-- Alternative H is rejected as "the largest speculative surface in the plan — … for an audience with zero named users; the PRD's own dashboard doesn't consume it," and WS is deferred behind a paying-customer trigger. Every clause of that argument except machinery size applies to the SSE endpoint too: zero named users, the dashboard polls status rather than consuming the customer stream, and the first push consumer is hypothetical — the ruling's own Overview line even says "SSE (or polling) covers streaming," i.e., polling is the acknowledged sufficient substitute. The doc applies the paying-customer trigger to WS but ships SSE unconditionally in Phase 1, with its whole token/stream-token/slow-consumer/session-cap apparatus. Either state why SSE escapes its own logic (near-zero marginal cost on Go's net/http, value of fixing stream semantics in the contract annex early), or apply the same trigger — polling-only V1 is strictly simpler (no stream-token endpoint, no slow-consumer policy, no session caps). At the exact seam a reviewer will pull, the argument is inconsistent.
+## Major
 
-### Major 3 — Resolved-plan decisions survived review but did not survive translation into the doc
-- **Affected scope:** Goals, Open Questions, Alternatives
-- The doc declares PLANNING.md as its design basis, but three review-won decisions are absent: (a) the guardrail metrics — `needs_reconciliation` < 5% of payments/month, zero duplicate-webhook processing, poll-success ≥ 99% definition; (b) the payment-conversion secondary metric; (c) PLANNING.md Design Decision #14 — Phase 2 feed expansion is *demand-gated* (feed N added only when feed N−1's revenue covers its ~400–600k VND/month marginal cost, or the operator accepts the loss) plus the pre-expansion cost annex. A reader of this doc alone concludes Phase 2 expansion is verification-gated — the exact posture the review dismantled — and that billing has no numeric guardrail. Carry them as goals/notes or extend the delegation explicitly.
+### 1. The doc does not state where Gate 0 stands, while build spend continues past it
+- **Scope:** Status header (lines 4-5); G6 (line 37); Alternatives preamble (line 207); Alternative C (lines 221-225); Implementation Plan header (line 289); D4 dashboard paragraph (line 171).
+- **Rationale:** G6 and D-003 say the demand artifact comes before spend. Alternatives A to C are "provisional until the Gate 0 demand artifact settles them," and Alternative C specifically cuts the dashboard. In the repo:
+  - DEBT-001 is still open: the presale page cannot deploy without the operator's QR and bank fields, so no demand artifact can exist yet.
+  - ROADMAP build Phases 2 to 4 are complete.
+  - This revision adds a full 8-view dashboard design track.
+- The only recorded sequencing override is D-009, and it covers drafting the contract annex only. A fresh reader cannot tell whether the provisional alternatives are still live.
+- **Fix:** one header line stating the Gate 0 status (instrument built, not deployed, DEBT-001), plus the owner ruling that covers the build-ahead spend, or a record that none exists.
 
-### Major 4 — The implementation plan builds surfaces whose controlling decisions are still open
-- **Affected scope:** file #45, file #27, files #24/#34, OQ7/OQ9/OQ10/OQ17
-- Three ordering conflicts between "Target Files" and the doc's own Open Questions: (a) the Overview "playground sub-view (live poll via short-lived in-browser token)" is a de facto pre-payment evaluation surface — precisely what OQ7 (trial/free tier) and OQ17 (what zero-entitlement accounts may query) exist to decide; it ships in Phase 1 with no recorded decision of what it may serve; (b) the Invoice entity ships with "sequential numbering" in Phase 1 while OQ10 is scheduled "before Phase 2" — if compliance imposes a scheme, Phase 1 numbering is the error-prone retrofit the review warned against; (c) the PaymentIntent lifecycle implements all nine states while the test plan admits `failed`, `refund_pending`, `refunded` are "reserved states marked unexercised" — refund policy is OQ9, undecided, so Phase 1 builds transitions that have no defined policy and will never run. Build the exercised sub-machine; extend when the OQs land.
+### 2. Component 2's entitlement description contradicts CUJ 2, OQ7 and the code
+- **Scope:** Technical Plan, Components item 2 (line 155).
+- **Rationale:** Line 155 says the check per request is `{feed, capability, region}`. CUJ 2 (line 90) and OQ7 (line 64) say the flat plan is one workspace-wide grant, and that the row shape is reserved for later plans. The code agrees with CUJ 2: `internal/entitlement/middleware.go` checks the feed with a `'*'` sentinel (D-004) and `capability = 'quotes'`. The `region` column (migration 0004, default `'VN'`) is written by `billing/machine.go` but never checked.
+- **Fix:** reword to "workspace grant (`'*'` = all feeds) + capability `quotes`; region stored, not enforced in V1".
 
-### Major 5 — Standing YAGNI items are committed as unconditional Phase 1 scope without a stated trigger
-- **Affected scope:** file #20, file #43, Components, Alternative C
-- The doc defers the minimum-slice question to Gate 0 — but then commits the exact items the review flagged as speculative-scale as unconditional scope: five roles (PRD AUTH-05 explicitly permits a reduced set in MVP; the only hard requirement is billing-vs-API-key permission separation), and dual-locale vi/en dictionaries for a product whose V1 customer population is 100% Vietnamese by non-goal. If Gate 0 passes, these are defensible; if it re-scopes per Alternative C, they are scrap — yet unlike everything else in the doc, these items carry no Gate 0 contingency and no one-line trigger (e.g., "en locale when the first non-vi requirement appears"). Tie them to the Gate 0 outcome like the rest of the plan, or record the trigger.
+### 3. The dashboard visual direction is detailed below the doc's level and duplicates the DESIGN.md exports
+- **Scope:** Dashboard visual direction (lines 158-182); Verification Plan, Rendered-surface gates (line 388).
+- **Rationale:** The section carries seeds and `draw.mjs` commands, the 13px clamp history, the 4.446:1 figure, "value-identical" diff notes, DEBT pointers and a file-name mapping. All of it also lives in the DESIGN.md exports and the token files, so the spec is a third copy. Drift is already visible:
+  - Palette (line 164) omits `muted-light #c9bd6e`, which is in `design-tokens.json`.
+  - Line 388 allows muted on surface "only >=24px regular", while `dashboard/DESIGN.md` rows 25-26 say both ">=24px" and "never `muted` below 18px". At 18 to 23px the rule cannot be read.
+- **Fix:** the spec keeps the idea, the rejected alternatives, the view contracts and the gate list. DESIGN.md owns palette values, thresholds, provenance commands and file mapping, and the spec links to it.
 
-### Nit 1 — Alert placement is contradictory
-File #4 ("alert-bot sidecar" in prod compose) vs file #32 (`go-core/internal/alerts/bot.go` in-core). Pick one owner; if core owns alerting, no sidecar.
+### 4. Dashboard Rule: thresholds are missing or are not numbers
+- **Scope:** Dashboard view contracts (lines 172-180).
+- **Rationale:**
+  - **usage:** the quota warning with the Nâng cấp CTA has no threshold. `usage.html` has none either.
+  - **admin:** "reconcile queue deltas" has no rule for when a queue item becomes a problem.
+  - **feeds and overview:** the stale rule is only "> 5 s pending OQ12".
+  - **overview:** the four numbers have no baselines.
+- **Fix:** add a numeric quota-warning threshold and an admin-queue rule, labeled as plan config when provisional (the stale rule is already labeled that way).
 
-### Nit 2 — Slow-consumer vocabulary drift between doc and plan
-CUJ 3 says "coalesced **or** dropped"; PLANNING.md says "coalesce **or** disconnect." "Dropped" is ambiguous (events dropped vs connection dropped) — a client-observable contract item. Keep the vocabulary identical until the contract annex fixes the one behavior.
+### 5. The responsive gate is applied to surfaces that are desktop-first by design
+- **Scope:** View-contract footnote (line 182); Rendered-surface gates (line 388).
+- **Rationale:** The dashboard is declared desktop-first (1440/768, "phone is not an MVP target"), but line 388 names `verify_responsive.mjs` (280-951px) without scoping it to the landing.
+  - Below 768 is unspecified for the dashboard: the "squeezed desktop" case the States Rule forbids leaving to the implementer.
+  - Billing on a phone: a customer cannot scan a QR shown on their own screen, and no fallback is specified.
+- **Fix:** scope the gate (landing 280-951; dashboard: a stated minimum width plus defined below-minimum behavior). Give checkout a phone fallback (bank-app deep link, or amount and reference to copy), or record that phone checkout is out of scope.
 
-### Nit 3 — The visual-direction block sits below the doc's altitude and references an unlisted artifact
-Palette hexes, typeface weights, seed numbers, re-deal commands duplicate `direction.json` (verified consistent, but it is the source of truth). The doc needs the decision, the rejection rationale, and the token-source pointer — the rest belongs to the build phase. Separately, `design-tokens.json` is "generated from this direction at build time" but no generator or tooling appears anywhere in the 60-file plan.
+## Nit
 
-### Nit 4 — The root README still promises WebSocket in V1
-The WS deferral was propagated to the PRD (inline amendment note) and PLANNING.md (revision note), but the repo root README blueprint still lists the WebSocket auth plane and the six WS message names as the V1 interface. A fresh reader triangulating from README gets a different contract than this doc's.
+6. **Competitor test** (line 163): the "stripe/band as price line" motif fits any market-data console. Name what belongs to pricehub (route generation and data age become the band).
+7. **Gate Rule wording** (line 388): it does not say the gates run on the production build, or whether Node 22 and Chrome are available in this environment.
+8. **Diagram** (lines 133-136): the inner REST/SSE box breaks the core box's outer border on two rows.
+9. **Alert placement** (item 4, line 148, item 32): drawn both as a sidecar and as a core package. Carried from the prior pass.
+10. **Speculative clause** (line 155): the "adapter canary, when a second live feed exists" text belongs in PLANNING.md or the runbook.
+11. **Header lines** (lines 4-5): process narrative ahead of the product summary. Shorten to the status plus one pointer to the reviews folder.
 
-### Nit 5 — OSS billing-engine reuse is never weighed in an otherwise thorough alternatives section
-The doc weighs payment-rail aggregators vs direct integration but never weighs billing-engine reuse (Lago/OpenMeter-class) for the subscription/entitlement/metering machinery. Hand-rolling is probably right here — per-invoice VietQR webhook entitlement is niche and OSS engines assume recurring card billing — but the consideration is absent. Codebase-reuse vector checked separately: the repo is greenfield (docs only), so all reuse is ecosystem-level, and the ecosystem choices made (Go stdlib SSE, SePay, Google OIDC, shadcn/ui) are standard.
+## Checked against the repo
 
----
-
-## What checked out under scrutiny (verified, not assumed)
-
-- Gate 0 sequencing is real: the implementation plan states Phase 0a/0 produce no production code, so the full Phase 1 file plan is contingent, not immediate.
-- The data plane is minimal and avoids premature optimization: RAM-only cache, no Redis/queue persistence, no k8s, ceilings documented as purchase criteria rather than promised (egress arithmetic checks out).
-- OQ numbering (1–18) matches PLANNING.md exactly; the conditional G3 metric and its redefinition rule are carried faithfully.
-- The contract-annex-first ordering (file #1 before any endpoint code) is enforced consistently across Goals, file plan, quality gates, and verification plan.
-- The 60-file plan stays at module altitude — no pseudocode, signatures, or loop-level detail; anti-weeds passes.
-
-**Severity summary:** 0 Blockers, 5 Major, 5 Nit. The Majors are all fixable with added sentences or small scope moves, not redesign.
+- **Code reuse:** no proposed utility duplicates existing code. Items 14, 16, 27, 28 and 30 are mapped correctly to existing files. Item 25 composes the SePay/vietqr render URL instead of building a bespoke encoder.
+- **Cron:** DEBT-011 is accurate; `go-core/cmd/` holds only `core/main.go`.
+- **Dashboard:** `dashboard/` holds only a Dockerfile, so items 42-53 are the outstanding work.
+- **Evidence:** all 8 dashboard views, their PNGs, DESIGN.md, tokens, tailwind config and qa-report exist.
+- **Imagery:** the waiver is explicit and gives a reason, and the testimonial section was dropped.
+- **Data plane:** still minimal.

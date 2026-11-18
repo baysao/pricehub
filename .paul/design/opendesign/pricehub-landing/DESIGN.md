@@ -16,7 +16,7 @@ Single accent, explicit values (verified against the QA screenshots):
 | `bg` | `#133621` | Page ground (bottle green) |
 | `surface` | `#1a4429` | Cards, ticker, code panel, section surfaces |
 | `ink` / `accent` | `#f4d96c` | All text on ground; buttons (solid gold, green text) |
-| `muted` | `#b3a55e` | Secondary text — **18px+ only on `surface`** (4.4:1); for smaller secondary text use `ink` at 70% opacity or lighten to `#c9bd6e` |
+| `muted` | `#b3a55e` | Secondary text on `surface` — only at ≥24px regular or ≥19px bold (18px regular measures 4.446:1, below the 4.5:1 AA-normal threshold; WCAG large text = 24px regular / 18.66px bold); for smaller secondary text use `ink` at 70% opacity or lighten to `#c9bd6e` (5.8:1) |
 | `accent-ink` | `#133621` | Text on gold buttons |
 | `live-dot` | `#f4d96c` | Collector-status dot (color never the only signal — always dot + text) |
 
@@ -27,7 +27,7 @@ Contrast rule: `ink` on `bg` and on `surface` passes AA at all sizes; `muted` on
 | Role | Face | Settings |
 |------|------|----------|
 | Display | Hanken Grotesk 500 | sentence case, leading 0.9–1.1, two lines max per heading |
-| Body | Hanken Grotesk 400 | leading 1.45–1.55, 16px+ body, never below 13px |
+| Body | Hanken Grotesk 400 | leading 1.45–1.55, 16px+ body, never below 14px (D-015) |
 | Numerals / code | Tabular monospace (JetBrains Mono or Roboto Mono) | all quotes, ages, stats, endpoints; `tabular-nums` enabled |
 
 Scale (5 steps): `--step-small: clamp(13px, 12.6px + 0.1vw, 14px)` · `--step-body: clamp(16px, 15.5px + 0.25vw, 19px)` · `--step-lead: clamp(20px, 18px + 0.7vw, 26px)` · `--step-head: clamp(28px, 20px + 2.8vw, 44px)` · `--step-display: clamp(56px, 40px + 6vw, 120px)` (pricing figure and footer wordmark only).

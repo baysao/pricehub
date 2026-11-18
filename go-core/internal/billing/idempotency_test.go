@@ -120,7 +120,7 @@ func TestIdempotencySuite(t *testing.T) {
 		if err := f.b.MarkPending(ctx, in.ID); err != nil {
 			t.Fatal(err)
 		}
-		applied, err := f.b.RecordPaymentEventAndMarkPaid(ctx, in.ID, "idem-rev-pay", []byte("{}"), nil)
+		applied, err := f.b.RecordPaymentEventAndMarkPaid(ctx, in.ID, "idem-rev-pay", []byte("{}"), true, nil)
 		if err != nil || !applied {
 			t.Fatalf("direct pay: applied=%v err=%v", applied, err)
 		}
@@ -210,7 +210,7 @@ func TestIdempotencySuite(t *testing.T) {
 			wg.Add(2)
 			go func() {
 				defer wg.Done()
-				_, _ = f.b.RecordPaymentEventAndMarkPaid(ctx, in.ID, "race-"+strconv.Itoa(i), []byte("{}"), nil)
+				_, _ = f.b.RecordPaymentEventAndMarkPaid(ctx, in.ID, "race-"+strconv.Itoa(i), []byte("{}"), true, nil)
 			}()
 			go func() {
 				defer wg.Done()

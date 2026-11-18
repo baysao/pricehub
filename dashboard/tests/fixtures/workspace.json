@@ -1,0 +1,194 @@
+{
+  "meta": {
+    "now": "2026-11-17T09:45:00+07:00",
+    "pinned_clock_note": "Pinned clock from the spec (Dashboard screens, Fixture). Every view's known-totals test reads answers from this file; answers are precomputed here, never recomputed in view code.",
+    "days_left_rule": "Days left round up.",
+    "number_formats": "VND uses the vi format in both locales; counts, percentages and durations follow the active locale; FX and crypto prices always use the en format.",
+    "source": "Spec section: Dashboard screens, Fixture (item 61). Cross-checked 2026-11-18."
+  },
+  "workspace": {
+    "name": "Alpha Trading VN",
+    "state": "trialing",
+    "trial_days_total": 7,
+    "trial_days_left": 4,
+    "trial_end": "2026-11-21T09:45:00+07:00",
+    "members": [
+      { "role": "owner" },
+      { "role": "developer" }
+    ]
+  },
+  "period": {
+    "type": "calendar_month",
+    "period_start": "2026-10-31T17:00:00.000Z",
+    "period_start_local": "2026-11-01 00:00 Asia/Ho_Chi_Minh",
+    "first_period": true
+  },
+  "calls": {
+    "this_period_total": 15100,
+    "last_period_total": null,
+    "keys": {
+      "key_prod": {
+        "label": "production-key",
+        "calls": 12650,
+        "last_used_at": "2026-11-17T09:41:00+07:00",
+        "status": "active",
+        "unused_days": 0
+      },
+      "key_stage": {
+        "label": "staging-key",
+        "calls": 2450,
+        "last_used_at": "2026-11-16T18:05:00+07:00",
+        "status": "active",
+        "unused_days": 0
+      }
+    }
+  },
+  "rate_limit": {
+    "limit": 6000,
+    "window": "3600s",
+    "bucket": "per_api_key",
+    "rate429_last_24h": 0
+  },
+  "feeds": {
+    "feed-001": {
+      "symbol": "XAUUSD",
+      "poll_interval_ms": 1000,
+      "quote_age_ms": 800,
+      "stale_threshold_ms": 5000,
+      "route_generation": 3,
+      "route_generation_yesterday": 3,
+      "collector": "connected",
+      "quote": "available",
+      "session_calendar": "open",
+      "last_heartbeat_ms": 2000
+    },
+    "feed-002": {
+      "symbol": "BTCUSD",
+      "poll_interval_ms": 1000,
+      "quote_age_ms": 1100,
+      "stale_threshold_ms": 5000,
+      "route_generation": 1,
+      "route_generation_yesterday": 1,
+      "collector": "connected",
+      "quote": "available",
+      "session_calendar": "open",
+      "last_heartbeat_ms": 2000
+    }
+  },
+  "prices": {
+    "XAUUSD": { "bid": "3021.08", "ask": "3021.12" },
+    "BTCUSD": { "bid": "97412.50", "ask": "97413.10" }
+  },
+  "billing": {
+    "invoices": [],
+    "plan_price_minor": 750000,
+    "currency": "VND",
+    "awaiting_payment": {
+      "order_code": "PH1-20261117-7F21",
+      "amount_minor": 750000,
+      "countdown_s": 872,
+      "countdown_display": "14:32",
+      "state": "pending"
+    }
+  },
+  "admin": {
+    "reconcile_open": 0,
+    "oldest_open_hours": null,
+    "feed_health": {
+      "feed-001": { "collector": "connected", "last_heartbeat_ms": 2000, "route_generation": 3 },
+      "feed-002": { "collector": "connected", "last_heartbeat_ms": 2000, "route_generation": 1 }
+    }
+  },
+  "variants": {
+    "V1": {
+      "name": "trial ending",
+      "overrides": {
+        "workspace": { "trial_days_left": 3 }
+      },
+      "expected": {
+        "overview": { "subscribe_prompt": "Đăng ký" }
+      }
+    },
+    "V2": {
+      "name": "paid, past due",
+      "overrides": {
+        "workspace": { "state": "past_due" },
+        "period": { "first_period": false },
+        "calls": { "last_period_total": 14300 },
+        "billing": { "past_due_entered_hours_ago": 30 }
+      },
+      "expected": {
+        "overview": {
+          "calls_delta": "+800",
+          "calls_delta_percent_vi": "+5,6%",
+          "renewal_banner": "42 giờ"
+        }
+      }
+    },
+    "V3": {
+      "name": "stale feed",
+      "overrides": {
+        "feeds": {
+          "feed-001": { "quote_age_ms": 6200, "quote": "stale" }
+        }
+      },
+      "expected": {
+        "feeds": { "feed-001": "Dữ liệu cũ" },
+        "overview": { "feed-001": "Dữ liệu cũ" }
+      }
+    },
+    "V4": {
+      "name": "rate limited",
+      "overrides": {
+        "rate_limit": { "rate429_last_24h": 12 }
+      },
+      "expected": {
+        "usage": { "count_429": "12", "limit": "6000" }
+      }
+    },
+    "V5": {
+      "name": "reconcile backlog",
+      "overrides": {
+        "admin": { "reconcile_open": 2, "oldest_open_hours": 26 }
+      },
+      "expected": {
+        "admin": { "reconcile_open": "2", "flagged_oldest": "26 h" }
+      }
+    },
+    "V6": {
+      "name": "collector silent",
+      "overrides": {
+        "feeds": {
+          "feed-002": { "last_heartbeat_ms": 45000, "collector": "disconnected" }
+        }
+      },
+      "expected": {
+        "admin": { "feed-002": "Mất kết nối collector" }
+      }
+    },
+    "V7": {
+      "name": "QR expired",
+      "overrides": {
+        "billing": {
+          "awaiting_payment": { "state": "expired" }
+        }
+      },
+      "expected": {
+        "billing": { "qr_expired": "Mã QR đã hết hạn", "action": "Tạo mã mới" }
+      }
+    },
+    "V8": {
+      "name": "key unused",
+      "overrides": {
+        "calls": {
+          "keys": {
+            "key_stage": { "last_used_at": "2026-10-17T09:45:00+07:00", "unused_days": 31 }
+          }
+        }
+      },
+      "expected": {
+        "api_keys": { "key_stage": "không dùng 30 ngày" }
+      }
+    }
+  }
+}

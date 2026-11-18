@@ -139,16 +139,16 @@ func (b *Billing) MarkPending(ctx context.Context, intentID string) error {
 // sentinel), audit row, receipt-pending marker (OQ13: email delivery is a
 // no-op until a provider is chosen), and the subscription application
 // (S2/S4/S6/S8 by current state). Returns applied=false for duplicates.
-func (b *Billing) RecordPaymentEventAndMarkPaid(ctx context.Context, intentID, providerTxID string, rawPayload []byte, actorUserID *string) (bool, error) {
+func (b *Billing) RecordPaymentEventAndMarkPaid(ctx context.Context, intentID, providerTxID string, rawPayload []byte, signatureOK bool, actorUserID *string) (bool, error) {
 	e, _ := findEdge(paymentEdges(), "P2")
 	applied := false
 	err := b.withTx(ctx, func(tx pgx.Tx) error {
 		var eventID string
 		err := tx.QueryRow(ctx, `
 			INSERT INTO payment_events (payment_intent_id, provider_transaction_id, raw_payload, signature_ok, processed_at, result)
-			VALUES ($1, $2, $3, true, now(), 'paid')
+			VALUES ($1, $2, $3, $4, now(), 'paid')
 			ON CONFLICT (provider_transaction_id) DO NOTHING
-			RETURNING id`, intentID, providerTxID, rawPayload).Scan(&eventID)
+			RETURNING id`, intentID, providerTxID, rawPayload, signatureOK).Scan(&eventID)
 		if errors.Is(err, pgx.ErrNoRows) {
 			// P13: duplicate webhook — idempotent no-op, state untouched.
 			applied = false
@@ -348,7 +348,6 @@ func (b *Billing) withTx(ctx context.Context, fn func(tx pgx.Tx) error) error {
 	}
 	return tx.Commit(ctx)
 }
-
 
 // EnsureTrialing applies S1 at signup (passthrough to the catalog store).
 func (b *Billing) EnsureTrialing(ctx context.Context, workspaceID, code string) error {

@@ -1,0 +1,20 @@
+{
+  "brand": "pricehub",
+  "navLabel": "Điều hướng chính",
+  "nav": {
+    "overview": "Tổng quan",
+    "feeds": "Feeds",
+    "apiKeys": "API keys",
+    "usage": "Sử dụng",
+    "billing": "Thanh toán",
+    "settings": "Cài đặt"
+  },
+  "topbar": {
+    "workspaceLabel": "Không gian làm việc",
+    "workspaceSample": "Alpha Trading VN"
+  },
+  "localeToggle": "EN",
+  "placeholderBody": "Nội dung sẽ được bổ sung trong các đợt xây dựng tiếp theo.",
+  "metadataTitle": "pricehub",
+  "metadataDescription": "Bảng điều khiển dữ liệu giá pricehub."
+}

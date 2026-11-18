@@ -8,6 +8,7 @@ import (
 	"encoding/json"
 	"errors"
 	"net/http"
+	"time"
 
 	"pricehub/core/internal/auth"
 	"pricehub/core/internal/authz"
@@ -284,6 +285,38 @@ func Mount(mux *http.ServeMux, sessions *auth.SessionStore, store *TenantStore) 
 			return
 		}
 		httpx.WriteJSON(w, r, http.StatusOK, map[string]any{"project": pr})
+	})))
+
+	// GET /v1/me/consent: the caller's ToS/privacy acceptance (plan 05-01 T3).
+	mux.HandleFunc("GET /v1/me/consent", func(w http.ResponseWriter, r *http.Request) {
+		userID, ok := sessionUser(w, r)
+		if !ok {
+			return
+		}
+		version, acceptedAt, accepted, err := store.TOSStatus(r.Context(), userID)
+		if err != nil {
+			httpx.WriteError(w, r, http.StatusInternalServerError, httpx.CodeInternal, "Consent lookup failed.", nil)
+			return
+		}
+		resp := map[string]any{"accepted": accepted, "tos_version": version}
+		if acceptedAt != nil {
+			resp["accepted_at"] = acceptedAt.Format(time.RFC3339)
+		}
+		httpx.WriteJSON(w, r, http.StatusOK, resp)
+	})
+
+	// POST /v1/me/consent: record acceptance of the current TOSVersion. The
+	// version comes from the server constant; the client cannot dictate it.
+	mux.Handle("POST /v1/me/consent", auth.RequireCSRF(sessions)(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		userID, ok := sessionUser(w, r)
+		if !ok {
+			return
+		}
+		if err := store.AcceptTOS(r.Context(), userID, TOSVersion); err != nil {
+			httpx.WriteError(w, r, http.StatusInternalServerError, httpx.CodeInternal, "Consent write failed.", nil)
+			return
+		}
+		httpx.WriteJSON(w, r, http.StatusOK, map[string]any{"accepted": true, "tos_version": TOSVersion})
 	})))
 }
 

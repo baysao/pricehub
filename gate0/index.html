@@ -430,8 +430,9 @@ pre.code .k { color: var(--c-text-2); }
 </svg>
 
 <!-- 1. Live ticker -->
-<div class="ticker surface" id="ticker" role="region" aria-label="Báo giá trực tiếp" data-ui>
+<div class="ticker surface" id="ticker" role="region" aria-label="Báo giá trực tiếp (dữ liệu mẫu)" data-ui>
   <span class="ticker-live label-en" lang="en"><span class="dot" aria-hidden="true"></span>live</span>
+  <span class="muted" lang="vi">· dữ liệu mẫu — schema theo hợp đồng</span>
   <div class="ticker-viewport">
     <div class="ticker-track">
       <ul class="ticker-list">
@@ -500,14 +501,14 @@ pre.code .k { color: var(--c-text-2); }
     </div>
   </section>
 
-  <!-- 3. Stats -->
-  <section class="stats surface" aria-label="Số liệu vận hành hôm nay">
+  <!-- 3. Stats — subject-true product facts (G5: owner-supplied or labeled targets; no invented operational maturity) -->
+  <section class="stats surface" aria-label="Thông số sản phẩm">
     <div class="wrap">
       <ul class="stats-grid">
-        <li class="stat"><span class="num">1.2M+</span><span class="cap">báo giá đã phục vụ hôm nay</span><span class="label-en" lang="en">quotes served today</span></li>
-        <li class="stat"><span class="num">4</span><span class="cap">feed đang live</span><span class="label-en" lang="en">feeds live</span></li>
-        <li class="stat"><span class="num">99.2%</span><span class="cap">lượt poll thành công</span><span class="label-en" lang="en">poll success</span></li>
-        <li class="stat"><span class="num">218ms</span><span class="cap">tuổi báo giá trung vị</span><span class="label-en" lang="en">median quote age</span></li>
+        <li class="stat"><span class="num">2</span><span class="cap">mã tài sản: XAUUSD · BTCUSD</span><span class="label-en" lang="en">symbols at launch</span></li>
+        <li class="stat"><span class="num">750.000₫</span><span class="cap">mỗi tháng, mọi feed — giá thử Gate 0</span><span class="label-en" lang="en">flat plan, Gate 0 test price</span></li>
+        <li class="stat"><span class="num">7 ngày</span><span class="cap">dùng thử toàn bộ feeds, không cần thẻ</span><span class="label-en" lang="en">full trial, no card</span></li>
+        <li class="stat"><span class="num">1 API</span><span class="cap">REST + SSE, schema đóng trong hợp đồng</span><span class="label-en" lang="en">one API, contract-frozen schemas</span></li>
       </ul>
     </div>
   </section>

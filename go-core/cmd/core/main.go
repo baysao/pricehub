@@ -125,7 +125,14 @@ func main() {
 		if err != nil {
 			return "", err
 		}
-		return tenants.AnyAdminRole(r.Context(), sess.UserID)
+		isStaff, err := tenants.IsOperatorStaff(r.Context(), sess.UserID)
+		if err != nil {
+			return "", err
+		}
+		if !isStaff {
+			return "", errors.New("not operator staff")
+		}
+		return authz.RoleAdmin, nil
 	}
 	authz.Mount(mux, resolveAdmin)
 	billing.MountAdmin(mux, sessions, billingOps, resolveAdmin)

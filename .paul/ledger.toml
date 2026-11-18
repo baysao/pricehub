@@ -264,3 +264,55 @@ action = "unify"
 phase = 4
 plan = "04-04"
 at = "2026-11-17T00:30:00+07:00"
+
+[[entry]]
+action = "plan"
+phase = 5
+plan = "05-01"
+at = "2026-11-18T00:40:00+07:00"
+
+[[entry]]
+action = "plan"
+phase = 5
+plan = "05-02"
+at = "2026-11-18T00:40:00+07:00"
+
+[[entry]]
+action = "plan"
+phase = 5
+plan = "05-03"
+at = "2026-11-18T00:40:00+07:00"
+
+[[entry]]
+action = "plan"
+phase = 5
+plan = "05-04"
+at = "2026-11-18T00:40:00+07:00"
+
+
+[[entry]]
+action = "unify"
+phase = 5
+plan = "05-01"
+at = "2026-11-18T11:00:00+07:00"
+
+
+[[entry]]
+action = "unify"
+phase = 5
+plan = "05-02"
+at = "2026-11-18T12:30:00+07:00"
+
+
+[[entry]]
+action = "unify"
+phase = 5
+plan = "05-03"
+at = "2026-11-18T13:30:00+07:00"
+
+
+[[entry]]
+action = "unify"
+phase = 5
+plan = "05-04"
+at = "2026-11-18T14:30:00+07:00"

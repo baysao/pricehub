@@ -1,62 +1,77 @@
-# Comprehension Test — pricehub.md (Stage 6)
+# Comprehension Report (Stage 6), pricehub.md
 
-Reviewer: egm-comprehension (fresh context). Target: `.paul/design/specs/pricehub.md`, FeatureRange 1..259 + DetailedRange 260..end.
+Run: 2026-11-17, `/egm-review ... feature_spec`, fresh-context `egm-comprehension`, no standard, FeatureRange 1..End. Supersedes the earlier 2026-11-17 Stage 6 report.
 
-Persona adopted: naive fresh reader, zero institutional knowledge of this project; general software knowledge assumed; document judged as written, with referenced files consulted only to confirm existence.
+**What this proposes**
 
-Both ranges could be paraphrased, so by the persona's paraphrase test there are no Blockers — but the architecture diagram is close to one, and the Major list below contains several points where two competent builders would diverge.
+pricehub is a paid market-data API for Vietnamese developers. The operator runs MetaTrader 5 terminals against broker accounts, normalizes their quotes into one versioned schema, and sells access per "feed": one provider, one MT5 server, one pool of a primary and a standby account. V1 serves latest quotes for XAUUSD and BTCUSD over REST and best-effort SSE (no WebSocket, history, SLA, cross-broker mixing or international customers). Each quote carries provenance: three timestamps, ages and a route generation. Billing uses dynamic VietQR through SePay webhooks under one flat plan of about 750.000 VND per month with a 7-day trial, manual renewal and a 72-hour past_due window. A Gate 0 priced landing page must produce demand evidence (at least 5 presales or 10 named commitments) before Phase 0 verification money is spent. The document also fixes a visual direction ("one-motif", bottle green and gold) for the landing page and an 8-view dashboard, and lists about 60 files to build.
 
-## Paraphrase: Feature Spec
+**How the existing system works, per this document**
 
-pricehub is a Vietnam-only market-data SaaS. The operator runs MetaTrader 5 terminals connected to broker feeds (candidates: GTC, Markets4you, Exness, Vantage, RoboForex), normalizes their quotes into one versioned API schema, and sells access per "feed" — where a feed is the purchasable unit of one provider + one MT5 server + one account pool. The motivation: running a per-broker MT5 terminal fleet yourself is uneconomical and per-broker integration is brittle, while Vietnamese developers can't pay foreign data APIs because global billing ignores VietQR/MoMo/ZaloPay. "Unified" means schema normalization plus failover *within* one feed's account pool — never cross-broker price mixing, no composite feed in V1.
+There are three deployed parts:
+- A Python collector on a Windows VPS per feed polls MT5 through the `mt5api` adapter and pushes versioned messages over TLS.
+- A Go core on a Linux VPS ingests those messages into a RAM-only TTL cache. It serves REST and SSE through entitlement middleware and runs billing (PaymentIntent lifecycle, SePay webhook, reconcile cron), OIDC sessions, workspaces, roles, API keys and audit.
+- A Next.js dashboard.
 
-The product is three separately deployed pieces, a split forced by constraints: MT5 only runs on Windows, so a Python collector sits on VN Windows VPSes (one or two terminals per 4 GB VPS), polling snapshots, stamping `observed_at`, sending heartbeats and route events, dial-out only; a Go core on a VN Linux VPS carries all public surface — versioned ingest gateway (N-1 protocol window), a RAM quote cache (TTL ~30s) as the *only* holding area for market data (nothing durable, ever, enforced by test), REST `/v1` for latest quotes, a best-effort SSE stream (WebSocket deliberately deferred behind a paying-customer trigger), billing (PaymentIntent lifecycle, SePay webhooks with Basic Auth + signature verification, ack-then-async inside 30s, a single-writer rule shared with a 5–15 min reconcile cron), entitlements keyed `{feed, capability, region}`, API keys, admin/reconciliation queue, metrics and a Telegram/Lark alert bot; and a Next.js vi/en dashboard with eight views. Customers pay via dynamic VietQR through SePay; MoMo/ZaloPay come only after merchant approval. Billing grants entitlement only on backend-confirmed, idempotent payment; exceptions land in `needs_reconciliation` or `UnmatchedTransaction` for an elevated admin to resolve with a full audit trail. Failover between primary and standby accounts inside a pool emits `source_changed` and bumps `route_generation` before serving new-route quotes; Bid/Ask is never mixed across routes or brokers. In-feed resilience only: if no valid standby exists the feed degrades to `degraded`/`unavailable` with alerts, never a silent broker switch.
+Postgres holds control-plane data only, and a storage-policy test enforces this. As of 2026-11-17, much of the Go core and the collector exist, often under different file names (the "Plan-vs-repo reconciliation" section). Not built yet: the reconcile cron wiring, metrics, alerts, ops runbooks and backups, and the whole dashboard (only a Dockerfile exists). The dashboard exists only as OpenDesign HTML mockups. The reviewer inferred this current state from a drift list, not from a stated summary, so it may be incomplete.
 
-Six goals anchor it: a working data plane with per-quote provenance; in-feed resilience; fast activation (under 10 minutes for 60% of month-1 signups — conditional on OQ7 granting a trial); trustworthy VN billing; an honest product surface (a "must-SAY" disclosure checklist mapped to customer surfaces); and demand evidence (Gate 0: ≥5 presales or ≥10 named commitments) before Phase 0 verification money is spent. Eighteen open questions are carried forward with phase deadlines. Nine alternatives (A–I) were weighed; A–C are *provisionally* rejected pending Gate 0 evidence (buying data instead of operating terminals, pivoting to a VN billing rail, and a minimum-slice re-scope), D–I are firmly rejected (payment aggregators, static QR, SG cloud, alternative languages, WebSocket in V1, an AEGIS audit skill). Non-functional requirements cover money-path security, OIDC session handling, tenant isolation, a storage-policy test, documented-not-promised performance ceilings (egress-bound, ~1,000+ concurrent streams), and a contract-annex-first rollout with compose-based rollback.
+## Findings (9 Major, 8 Nit)
 
-## Paraphrase: Detailed Implementation Plan
+### 1. Major: Product phases are never defined
+- **Scope:** Overview, G6, Non-Goals, Open Questions, Detailed Implementation Plan intro (line 289).
+- Phases 0a, 0, 1, 2 and 3 have to be pieced together from fragments.
+- Build-phase numbers appear unlabeled: "Phase 5 dashboard plans" (lines 182 and 388), "ROADMAP build Phases 2-4" (line 379), "ROADMAP 03-03" (line 309), "Phase 6 wiring" (line 289).
+- Missing: a one-line table of product phases (what each produces, what gates it) and a sentence on build-phase numbering.
 
-A greenfield monorepo, all Phase 1 scope unless a phase is named (Phase 0a/0 produce no production code except the Gate 0 landing page). The first deliverable is `CONTRACT.md`, the normative contract annex — error envelope and code vocabulary, pagination and rate-limit contracts, the SSE stream contract (with WS schemas as a reserved appendix), stream-token rules, a unified status schema, the closed payment/subscription transition tables, metric and alert definitions, admin routes, and `age_ms` naming — reviewed before any endpoint code. Repo scaffolding follows: .gitignore (keeping `.paul/` and `.taste-skill/` tracked as design evidence), dev and prod Docker Compose, and CI running matrix builds plus the storage-policy test and billing idempotency suite on every PR, with a ≥80% coverage gate on billing/auth/entitlement packages. Gate 0 is a static priced landing page with a waitlist form.
+### 2. Major: The entitlement model contradicts itself
+- **Scope:** Components item 2 (line 155) vs OQ7 (line 64) and CUJ 2 (line 90).
+- Components says the check per request is `{feed, capability, region}`.
+- OQ7 and CUJ 2 say the check is one workspace-level all-feeds grant.
 
-The Go core is ~28 files: config with a versioned, cross-field-validated feed-config schema; the versioned ingest endpoint (transport still gRPC-vs-WSS, auth mTLS-or-shared-secret); the RAM quote cache; catalog and quotes REST endpoints; readiness rules; the unified status endpoint; stream-token minting; the SSE endpoint; Google OIDC sessions; a five-role authz module; API key management; tenancy models plus SQL migrations for roughly sixteen entities (users through RouteChangeEvent); billing (plan catalog with immutable plan_versions, PaymentIntent lifecycle per the closed transition tables, SePay QR generation + webhook verification + idempotent activation, the reconcile cron and admin queue, an invoice skeleton with sequential numbering); audit; usage counting; admin API; metrics; the alert bot; and the two named test suites (storage-policy, tenancy isolation + billing idempotency).
+### 3. Major: Quota and rate limit don't fit together
+- **Scope:** OQ7 (line 64), dashboard view contracts (lines 172-177), item 29.
+- OQ7 says metering is a call counter plus one per-plan rate limit.
+- The fixtures show a call quota, quota left and a quota warning, and item 29 adds a "quota check".
+- Is there a blocking per-period cap? That is a behavior question, not a non-normative value.
 
-The Python collector is seven files: package config with `mt5api` as an evaluated dependency, the swappable adapter, a TLS transport with versioned messages and correlation IDs, the polling loop (snapshot + `observed_at`, heartbeat, route events with reason codes), config consumption, a supervised entrypoint, and tests including a mock-feed simulation. The dashboard is twelve files: the Next.js app shell re-printing the dealt visual direction `one-motif` (seed `1031134619`, Hanken Grotesk, bottle green/gold palette, one radius, one button shape, tokens from `design-tokens.json`), vi/en i18n from day one, Google login with a ToS consent gate, and the eight views (overview with a playground, feeds catalog, keys, usage, billing with the qr.md checkout blueprint, settings, admin) plus a typed API client and formatting helpers (decimal strings, no float math on prices). Ops adds six files: Caddy TLS, backup/restore scripts with a restore drill, the 3 AM silent-feed runbook, the reconcile runbook including manual refunds, the SePay sandbox-to-production cutover checklist, and the externally hosted status page setup. Post-Phase-1, the README is regenerated via EGM commands. Verification: builds, `go test` with the coverage gate, pytest, linters, scripted sandbox E2E (signup→quote, checkout→webhook→entitlement, exception payments, a failover drill, SSE reconnect), manual drills, and poll-success metric definitions implemented before collector alerting is trusted.
+### 4. Major: The "single-writer rule" is never explained
+- **Scope:** CUJ 2, Payment data flow, Components, items 9 and 24-26.
+- The rule is cited about eight times, but the doc never says which actor writes which rows, or how webhook and cron coordinate.
+- The closed transition tables and the state set are never listed or linked (CONTRACT.md §9 is named once, at item 34).
 
-## Findings
+### 5. Major: "Research Needed" is a dangling reference
+- **Scope:** Item 11 (line 311).
+- The doc has no Research Needed section.
+- The diagram says "shared secret" while item 11 says "mTLS/shared secret". Are ingest transport and auth decided?
 
-### Major
+### 6. Major: The current state of the system is implicit
+- **Scope:** Line 289 vs the Plan-vs-repo reconciliation (line 379).
+- "Greenfield monorepo" and "(Create)" everywhere, while the dense reconciliation paragraph shows much already exists.
+- Nothing states positively what is built and works today.
 
-1. **Major — The "three timestamps" are never enumerated.** Scope: G1, CUJ 1, API-deltas, NFR. The provenance payload is specified to contain "three timestamps" four times, but only `observed_at` is ever named. `age_ms: {observation, source_time}` names two *ages*, not three timestamps. A builder cannot construct the quote envelope from this document.
-2. **Major — The billing state machine is never enumerated in-document.** The plan repeatedly orders implementation "per the closed transition tables", but no state, transition, guard, side-effect, or actor is listed in this document; the tables are deferred to `CONTRACT.md`, itself a to-be-created file. The money-path design is unverifiable from the document that mandates it.
-3. **Major — The "single-writer rule" has no mechanism.** Stated five times; enforcement (advisory lock, per-row state-transition guard, serialized queue) never specified. Two builders will implement materially different concurrency control on the critical money path.
-4. **Major — "Environment-pinned `order_code`" is undefined.** Prefix convention? separate sequences? validation rejecting wrong-environment codes? What property of a transaction ID reveals its environment? The difference is exactly the cross-environment fraud surface the design cares about.
-5. **Major — The role model is never enumerated and its layers don't connect.** Five roles never named; API-key "scopes" undefined; interplay of workspace roles / key scopes / entitlement triples unstated; "elevated" role unidentified; OQ18's staff-vs-tenant choice may add a platform-admin role outside the five.
-6. **Major — Workspace vs Project semantics are undefined.** Both entities modeled, but what a Project contains/groups, where subscriptions/entitlements/keys/usage attach (workspace or project level), and why both exist are unstated. Entitlement scoping — the core of the product — is ambiguous.
-7. **Major — Promised behaviors with no target file.** Entitlement middleware, rate-limit enforcement, receipt/expiry email sending, and G3's onboarding/activation event log have no file in the plan; a builder following the file list ships a product that cannot send receipts or check entitlements.
-8. **Major — The architecture diagram is malformed.** Box borders broken, columns interleave, an arrow reads backwards ("Public dashboard ──► UsageCounter" — the dashboard does not write usage). Topology must be reconstructed from prose.
-9. **Major — Referenced artifacts without paths.** `docs/prd.md` and `docs/qr.md` are cited by ID but never pathed; PLANNING.md path appears once; item 11's "per Research Needed" names no locatable artifact.
-10. **Major — The visual-direction section presumes an undefined toolchain.** Taste-skill process jargon undefined in-document; `draw.mjs` home unstated; `design-tokens.json` "generated at build time" with no generator named, no build step, no committed copy.
-11. **Major — Stream-token semantics contradict themselves.** Line 164 leaves "single-use vs multi-use" open; item 17 states it as decided; item 45 introduces a third, undefined "short-lived in-browser token".
-12. **Major — Status vocabulary is incomplete and its discriminator undefined.** `degraded` vs `unavailable` criteria stated nowhere; the full enum lives in the not-yet-written unified status schema; alert behavior and dashboard display inherit the ambiguity.
-13. **Major — The `capability` vocabulary is never defined.** Allowed `capability` set for the `{feed, capability, region}` triples never enumerated; middleware, catalog filtering, plans, and pricing all depend on it.
-14. **Major — The ingest transport is undecided with no decision owner.** "gRPC vs WSS per Research Needed" shapes code on both sides of the wire; no phase, owner, or deadline attaches to the decision.
+### 7. Major: The visual-direction section is dense with undefined process terms
+- **Scope:** Lines 158-182.
+- Undefined: "dealt", "direction carries", "house rules", "design-kit gates", "inspect gate", "known-totals check", "`data-ui` marker", "app-screen fragments", "four-picture floor".
+- "This document's own precedence ruling" (line 170) refers back to nothing earlier.
+- Several gates live under `~/.agents/...`, outside the repo.
 
-### Nit
+### 8. Major: The landing-page relationship is unclear
+- **Scope:** Item 6, item 42, Status line, line 169, line 388.
+- `gate0/index.html` and the OpenDesign landing export both exist. Which ships, and which is reference evidence?
+- The landing's argument sits under "Dashboard visual direction".
 
-15. Process jargon undefined (Goldfish, EGM, slash commands) — team-process terms unlinked.
-16. No phase map — 0a/0/1/2/3 scattered, never laid out in order; V1 ≡ Phase 1 only inferable.
-17. Range-valued parameters with no selection rule (cron "5–15 min", QR expiry "15–30 min") — never pinned or assigned to config.
-18. `mt5api` never identified (concrete package name).
-19. Undefined micro-terms: "verified-vs-unknown" (who verifies), "canary" (no file), "re-auth hook", "reserved states marked unexercised", "watchdog behavior".
-20. Invoice numbering timing tension — Phase 1 invents a provisional scheme OQ10 later overrides; unacknowledged.
-21. "Poll-success definition … session calendar" unexplained; the verification gate depends on them.
-22. Unnamed minor choices: migration tool, OIDC library, backup object storage, status-page host.
-23. Disclosure-to-surface mapping absent — G5 enumerates must-SAY items; the mapping table exists only in PLANNING.md.
-24. Business-process terms without criteria: what makes a feed/standby "verified"; what counts as a "presale" vs "named commitment" for Gate 0.
-25. Item 20 formatting artifact ("`roles` note — authz module:") inconsistent with sibling entries.
-26. Catalog "entitlement-filtered" soft-predecides OQ17 (what zero-entitlement accounts can query).
-27. The storage-policy test asserts wording that lives in PLANNING.md, external to this document.
-28. "E2E (sandbox): scripted flow against staging" mixes SePay-sandbox with deployment-staging terminology.
-29. "PRD DATA-05 wording follows" is directionally ambiguous (who follows whom).
+### 9. Major: Who resolves reconciliation is unclear
+- **Scope:** CUJ 4, G4, item 30, OQ18.
+- "Elevated admin", a customer-side "Admin" role, and OQ18 open (operator staff vs elevated customers).
 
-Confirmed-existence notes: `.paul/PLANNING.md`, `.paul/design/concepts_brief.md`, `.taste-skill/direction.json` exist; `docs/prd.md` and `docs/qr.md` exist but are never pathed in the spec; `<project>/design-tokens.json` does not exist yet, consistent with "generated at build time" but with no generator specified.
+### Nits
+10. **Route generation** is used from G1 but defined only at item 46 (line 352). "Route" itself is undefined.
+11. **`mt5api`** is never described. "PRD DATA-03" points into a Vietnamese-language PRD.
+12. **Status-line terms:** "Stage-9 pass" is undefined (lines 4-5), and "the company" is never distinguished from "the operator" (line 16).
+13. **Line 155:** the adapter-canary parenthetical is a comma splice and can't be parsed.
+14. **Line 165, 13px vs 14px:** edit the tokens or override them at build time?
+15. **Line 388:** which text may use the muted colour on the surface is not stated.
+16. **Line 174, trial wording:** "trial <= 3 days -> emphasized renew state", but a trial is not renewed. CUJ 6 gives no countdown lead time.
+17. **Line 248:** Alternative G says "WS->SSE fan-out" while WebSocket is out of V1.
+
+**Checked:** CONTRACT.md §3 (`entitlement_expired` = 403) and DECISIONS.md D-005 both match the doc.

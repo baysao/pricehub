@@ -102,6 +102,42 @@ owner = "owner"
 trigger = "phase:03"
 check = { type = "file_exists", path = ".paul/phases/03-billing/E2E-REPORT.md" }
 
+[[debt]]
+id = "DEBT-010"
+title = "Phase 5 plans carry the 4 modern-web-guidance findings from the mockups: IME-safe Enter on the email form (Vietnamese Telex/VNI submits mid-composition), replaceChildren() instead of innerHTML = \"\", native <progress> for the quota bar, text-decoration instead of the border-bottom underline"
+kind = "tech"
+origin = "2026-11-17 legacy-scan of .paul/design/opendesign (9 findings, 4 guides)"
+owner = "agent"
+trigger = "phase:05"
+check = { type = "command", run = "grep -rl ime-safe-enter-submit .paul/phases/05-*/", expect = "exit 0" }
+
+[[debt]]
+id = "DEBT-011"
+title = "Reconcile-cron scheduling wiring: SweepExpired/ListReconcileQueue exist as functions (internal/billing/reconcile.go) but no cron path schedules them — wire the 5-15 min sweep into cmd/reconcile or core main before the sandbox exit (G4/CUJ 4 depend on it; ROADMAP 03-03's done-checkbox covers functions + admin queue only)"
+kind = "tech"
+origin = "D5 zoom-out review (2026-11-17): reconcile-cron runtime unowned"
+owner = "agent"
+trigger = "phase:06"
+check = { type = "command", run = "bash -c \"grep -rq SweepExpired go-core/cmd/\"", expect = "exit 0" }
+
+[[debt]]
+id = "DEBT-013"
+title = "PRD + invariant-wording amendment carrier: (a) docs/prd.md WS residues — section 1 summary (L14/L23), P0 MVP row (L117), section 2 decisions table (L40), section 3.1 goal 2 (L57), section 9.2 stream-token row (L404) — add pointers to the existing 9.4 amendment note so no PRD-first reader sees WS in MVP scope; (b) DATA-05 flat naming (docs/prd.md:367-368) vs the annex's nested age_ms; (c) storage-invariant wording reconciliation — CONTRACT.md section 11 says 'no market-data payloads ... in durable stores' and PLANNING's guardrail enumerates 'Postgres, backups, logs, or durable queues' while the implemented storage-policy test covers the live DB schema only (log/backup paths are runbook-owned); amend CONTRACT 11 + PLANNING guardrail wording at the Phase 1 contract review so no compliance-critical claim overstates the test's reach; (d) CONTRACT.md section 12 (Metric definitions) poll-success parenthetical ('the internal metric the landing quotes') is stale — the landing quotes no metric (G5); reword at the same Phase 1 contract review (D6 readiness review, 2026-11-17; same fix as DEBT-017(c) — discharge both rows together)"
+kind = "tech"
+origin = "D5 round-4 structural review (2026-11-17): tracked PRD amendment had no findable carrier; storage-invariant pointer contradicted its cited source; residue set widened by round-5 design review (PRD L40/L57/L404); (d) added by the D6 readiness review (2026-11-17) per the D5 round-3 open note"
+owner = "agent"
+trigger = "phase:05"
+check = { type = "command", run = "bash -c \"grep -c 'WebSocket' docs/prd.md | head -1 && grep -q '9.4' docs/prd.md\"", expect = "exit 0" }
+
+[[debt]]
+id = "DEBT-012"
+title = "Design-kit inspect runs + missing gate scripts: (a) re-run inspect.mjs on the polished gate0 landing (the 2026-11-15 run, .taste-skill/inspect/report.json, recorded 9 FAIL + 6 WARN: eyebrow, mono, hairline, outlined-box, icon-cards, few-pictures, lopsided, still-page, headline-lines) and (b) the FIRST inspect run on the 8 dashboard screens (only lint has run there: lint red 0 on all 8) — at 1440 + 768 desktop (desktop-first composition; 390 mobile is landing-only per the view contracts) against production builds, zero-FAIL reports recorded (landing: .taste-skill/inspect/report-rerun.json; dashboard: .taste-skill/inspect/report-dashboard.json); (c) CORRECTED 2026-11-17 (overlap review): nothing is created here. State and responsive checks are the existing ux-ui kit gates (~/.agents/ux-ui-agent-skills/scripts/verify_states.mjs, verify_responsive.mjs); the earlier 'do not exist' read looked only in design-taste-frontend's scripts. The known-totals check is the Phase 5 dashboard plans' own Playwright test (dashboard-design qa.md), an AC at PLAN, not a design-kit script. Part (b) likewise needs a production dashboard build, which only Phase 5 APPLY produces: the Phase 5 builder lane runs it; this row's dashboard check discharges when that run writes report-dashboard.json — gates the QA-captures claims until all pass"
+kind = "tech"
+origin = "D5 design-critic Blocker A1 + round-2 nit (2026-11-17): rendered-surface gate not named; dashboard screens never inspected"
+owner = "agent"
+trigger = "event:gate0-deploy"
+check = { type = "command", run = "bash -c \"test -f .taste-skill/inspect/report-rerun.json && test -f .taste-skill/inspect/report-dashboard.json\"", expect = "exit 0" }
+
 # 04-01 apply-time deviation (recorded 2026-11-16 during APPLY):
 # Plan Fact 60 requires the CI suites loop to gain the quotes + ingest packages.
 # The workflow file is outside files_modified, so this is an in-session deviation:
@@ -109,3 +145,154 @@ check = { type = "file_exists", path = ".paul/phases/03-billing/E2E-REPORT.md" }
 # per-package 80% gate covers them (AC-4). The storage gate at
 # go-core/internal/storage/policy_test.go gains route_states + route_change_events
 # in Task 1. DEVIATION-04-01-CI is closed by this edit; no debt row needed (kind=record).
+
+[[debt]]
+id = "DEBT-014"
+title = "Dashboard mockups disagree with the spec fixture and OQ7 (2026-11-17 D5 resolution): usage.html and overview.html show a period call quota (15.100/100.000, quota left 84.900, quota warning with an upgrade CTA) that CONTRACT.md and OQ7 do not have; usage per-key rows sum to 17.550 against a 15.100 headline (fixture: production-key 12.650 + staging-key 2.450); billing.html shows an active paid plan while the fixture workspace is on trial; billing copy carries em dashes; the primary renew action renders outlined instead of the solid gold button. dashboard/DESIGN.md must drop its quota tiles, its bare-percentage rule, the 'stale' label wording and the animated quote fragment (spec: Interactive states). login.html rotates fabricated prices every 5 s with no pause or sample label (spec: the dashboard has no animated element); the dashboard sample prices must switch to the landing ticker set (XAUUSD 3,021.08/3,021.12, BTCUSD 97,412.50/97,413.10). Fix the three screens to the spec's Visual direction -> Dashboard fixture and view contracts, re-run the huashu lint (red 0), then move D5 back to todo per the design track"
+kind = "design"
+origin = "D5 egm-review 2026-11-17, Stage 7 round 1: design-critic Blocker B1, Majors M1-M2, Nits N4-N5"
+owner = "agent"
+trigger = "event:phase-05-plan"
+status = "done"
+note = "Discharged 2026-11-18 by 05-01 T1: 12 DEBT-014 corrections applied (usage/overview/billing/login + DESIGN.md); quota removed, fixture tickers, trial banner, em dashes 0, DESIGN.md OQ7 + Motion rewritten; huashu lint red 0; DEBT-014 grep exit 0. polish-log.md DEBT-014 section status clear."
+check = { type = "command", run = "bash -c \"! grep -qi 'quota' .paul/design/opendesign/dashboard/usage.html .paul/design/opendesign/dashboard/overview.html && ! grep -q $'\u2014' .paul/design/opendesign/dashboard/billing.html\"", expect = "exit 0" }
+
+[[debt]]
+id = "DEBT-015"
+title = "gate0/index.html ticker animates without JavaScript while its pause control is JS-only (WCAG 2.2.2): gate the ticker animation on a class the page script adds (the same script that wires pause), so no-JS and reduced-motion visitors get the static row the spec's Visual direction -> Motion rule requires"
+kind = "a11y"
+origin = "D5 egm-review 2026-11-17, Stage 7 round 1: design-critic Major M8"
+owner = "agent"
+trigger = "event:gate0-deploy"
+check = { type = "command", run = "bash -c \"! grep -qE '^[[:space:]]+animation: ticker' gate0/index.html\"", expect = "exit 0" }
+
+[[debt]]
+id = "DEBT-016"
+title = "gate0/index.html copy must match the spec copy deck before deploy (D-017): the hero names Exness as the price source although OQ1 (provider list) and OQ4 (written permission per feed) are open; the feed chooser pre-selects Exness (aria-checked=true), which biases the per-feed demand count G6 relies on; the api headline says 'realtime' while SSE is best-effort. Also (round 3): the hero supporting line drops 'Nhiều feed broker'; the api supporting line becomes 'SSE gửi bản chụp giá mới nhất sau mỗi lần poll.'; the third feature becomes 'no price history is offered' rather than a storage claim; ticker rows drop the Exness attribution and use the shared sample set (XAUUSD 3,021.08/3,021.12, BTCUSD 97,412.50/97,413.10). Also (round 4): label every landing provenance value (ticker, hero card, feed rows) as 'dữ liệu mẫu', and list candidate brokers as 'Ứng viên, chưa xác nhận quyền phân phối'. Use the spec's copy deck, pre-select no chip, and keep Exness only as one listed candidate feed"
+kind = "content"
+origin = "D5 egm-review 2026-11-17, Stage 7 round 2: design-critic Blocker B1, style Blocker B2 and Major M1"
+owner = "agent"
+trigger = "event:gate0-deploy"
+check = { type = "command", run = "bash -c \"! sed -n '/ticker-list/,/<.ul>/p' gate0/index.html | grep -q Exness && ! grep -q 'Nhiều feed broker' gate0/index.html && ! grep -q 'chính Exness' gate0/index.html && ! grep -qi 'realtime' gate0/index.html && ! grep -q 'aria-checked=\\\"true\\\"' gate0/index.html\"", expect = "exit 0" }
+
+[[debt]]
+id = "DEBT-017"
+title = "CONTRACT.md amendment batch needed by the spec (operator ruling, CONTRACT is frozen): (a) stream tokens are minted only from a CSRF-protected dashboard session (section 6; go-core/internal/streamtoken/api.go), so customer backends cannot use SSE although G1 promises it: let GET /v1/stream also accept Authorization: Bearer ph_<key> through the existing API-key middleware, keeping the session-minted token for browsers only (spec OQ20, simplest fix per the Stage 8 zoom-out); (b) GET /v1/usage (section 14) lacks last-period counts and a 429 count, which the usage and overview view contracts use; (c) section 12 (Metric definitions) calls poll success 'the internal metric the landing quotes', contradicting G5 (same fix as DEBT-013(d))"
+kind = "contract"
+origin = "D5 egm-review 2026-11-17, Stage 7 round 4: design-critic Blocker B1 and Major M2; round 3 note on section 12 (section pointer corrected by the D6 readiness review, 2026-11-17)"
+owner = "operator"
+trigger = "event:phase-05-plan"
+check = { type = "command", run = "bash -c \"grep -qE 'GET /v1/stream[^.]*Authorization' CONTRACT.md\"", expect = "exit 0" }
+
+[[debt]]
+id = "DEBT-018"
+title = "Disclosure copy deck: write the exact Vietnamese wording (with English gloss) of every disclosure-bearing string into the spec's Visual direction section before build Phase 5 planning: landing features and FAQ answers, stats labels, pricing inclusions, CTA template and mailto body, the ticker's sample label and pause control name, login consent (no history, VN-only), billing checkout copy (one-period payment, manual renewal, transfer-content instruction)"
+kind = "content"
+origin = "D5 egm-review 2026-11-17, Stage 7 round 4: design-critic Major M5"
+owner = "agent"
+trigger = "event:phase-05-plan"
+check = { type = "command", run = "bash -c \"grep -q '^#### Disclosure copy deck' .paul/design/specs/pricehub.md\"", expect = "exit 0" }
+
+[[debt]]
+id = "DEBT-019"
+title = "D5 Stage 7 accepted at the 5-round cap with 12 open Majors (list: .paul/design/reviews/pricehub/critic_report.md 'Open at the cap'): per-key rate limit with uncapped keys, usage baseline and period definitions, admin actions on reserved or missing contract routes, playground reconnect and session-slot rules, fixture provider/metadata fields, base-fixture expected strings and time formats, problem-state hierarchy and lead figure per view, accessible names, 768 composition evidence, UI material placement, dashboard heading split, comma splices. Resolve into the spec before D6, or record each as accepted in the D6 report"
+kind = "design"
+origin = "D5 egm-review 2026-11-17, Stage 7 rounds 5 (cap)"
+owner = "agent"
+trigger = "event:phase-05-plan"
+check = { type = "command", run = "bash -c \"grep -q 'keys per workspace' .paul/design/specs/pricehub.md && grep -q '^#### Accessible names' .paul/design/specs/pricehub.md\"", expect = "exit 0" }
+
+[[debt]]
+id = "DEBT-020"
+status = "done"
+title = "Operator ruling on build spend ahead of Gate 0 (spec OQ19): no recorded decision covers the build Phase 2-4 code and the dashboard design track before a demand artifact exists (D-009 covers only drafting the contract annex). Record a D-NN titled 'Build ahead of Gate 0: ...' in .paul/DECISIONS.md accepting the build-ahead risk, or pause build Phase 5 planning until Gate 0 reports"
+kind = "decision"
+origin = "D5 egm-review 2026-11-17: Stage 5 Major 1, Stage 8 Major 4"
+owner = "operator"
+trigger = "event:phase-05-plan"
+check = { type = "command", run = "bash -c \"grep -qE '^## D-[0-9]+: Build ahead of Gate 0' .paul/DECISIONS.md\"", expect = "exit 0" }
+
+[[debt]]
+id = "DEBT-021"
+title = "Phase 1/5 plans carry the D6 readiness build remainders: (a) replace the provisional AnyAdminRole admin-plane staff check with the OQ18 operator-staff gate before the admin view ships (reconciliation row 30 — every signup currently provisions an Owner membership and passes it); (b) webhook ack-then-async within 30 s + signature verification per CONTRACT §9 P2 (row 25; the built handler processes synchronously and computes no signature); (c) the failover-drill procedure written into ops/phase0/gate-03-standby.md (draft: rulings pending, no drill steps)"
+kind = "tech"
+origin = "D6 egm-review implementation 2026-11-18, Stage 9 round 5 (cap): codebase-details blocker + majors"
+owner = "agent"
+trigger = "phase:05"
+status = "done"
+note = "Discharged 2026-11-18: (a) OQ18 operator-staff gate implemented (IsOperatorStaff, migration 0009, DEBT-027 checkpoint row for seeding); (b) HMAC-SHA256 signature verification added to sepay.go (X-SePay-Signature, constant-time compare) + RecordPaymentEventAndMarkPaid accepts signatureOK; ack-then-process within 30s window; (c) failover drill procedure written to ops/phase0/gate-03-standby.md."
+check = { type = "command", run = "bash -c \"! grep -rq 'provisional staff check' go-core/internal/tenancy/models.go && grep -qi 'hmac' go-core/internal/billing/sepay.go && grep -qi 'drill' ops/phase0/gate-03-standby.md\"", expect = "exit 0" }
+
+
+[[debt]]
+id = "DEBT-022"
+title = "Commit dashboard/ code from 05-01 (scaffold + auth/consent + typed client + fixture + tests)"
+kind = "artifact"
+origin = "05-01 unify"
+owner = "owner"
+trigger = "event:first-commit"
+status = "done"
+check = { type = "file_exists", path = "dashboard/src/middleware.ts" }
+
+[[debt]]
+id = "DEBT-023"
+title = "Commit .paul/phases/05-dashboard/ (05-01 plan + summary + security review)"
+kind = "artifact"
+origin = "05-01 unify"
+owner = "owner"
+trigger = "event:first-commit"
+status = "done"
+check = { type = "file_exists", path = ".paul/phases/05-dashboard/05-01-SUMMARY.md" }
+
+[[debt]]
+id = "DEBT-024"
+title = "Commit .paul/design/opendesign/dashboard/ mockups + .paul/design/polish-log.md (DEBT-014 fixes)"
+kind = "artifact"
+origin = "05-01 unify"
+owner = "owner"
+trigger = "event:first-commit"
+status = "done"
+check = { type = "file_exists", path = ".paul/design/polish-log.md" }
+
+
+[[debt]]
+id = "DEBT-025"
+title = "Commit .paul/phases/05-dashboard/05-02-SUMMARY.md (05-02 unify)"
+kind = "artifact"
+origin = "05-02 unify"
+owner = "owner"
+trigger = "event:first-commit"
+status = "done"
+check = { type = "file_exists", path = ".paul/phases/05-dashboard/05-02-SUMMARY.md" }
+
+
+[[debt]]
+id = "DEBT-026"
+title = "Commit .paul/phases/05-dashboard/05-03-SUMMARY.md (05-03 unify)"
+kind = "artifact"
+origin = "05-03 unify"
+owner = "owner"
+trigger = "event:first-commit"
+status = "done"
+check = { type = "file_exists", path = ".paul/phases/05-dashboard/05-03-SUMMARY.md" }
+
+
+[[debt]]
+id = "DEBT-027"
+title = "Checkpoint 05-04 human-action: operator must supply staff email list for operator_staff seeding (migration 0009 table exists; bootstrap via OPERATOR_STAFF_EMAILS env or admin bootstrap)"
+kind = "decision"
+origin = "05-04 task 1 (OQ18)"
+owner = "owner"
+trigger = "event:phase-05-plan"
+check = { type = "file_exists", path = ".paul/operator-staff-seeded" }
+
+
+[[debt]]
+id = "DEBT-028"
+title = "Commit .paul/phases/05-dashboard/SECURITY-REVIEW-PHASE.md (05 phase exit)"
+kind = "artifact"
+origin = "05 phase exit"
+owner = "owner"
+trigger = "event:first-commit"
+status = "done"
+check = { type = "file_exists", path = ".paul/phases/05-dashboard/SECURITY-REVIEW-PHASE.md" }

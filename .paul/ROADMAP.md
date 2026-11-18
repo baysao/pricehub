@@ -29,7 +29,7 @@ Phases: 0 of 7 complete
 | 2 | Auth, tenancy & API keys | 3 | Plans complete (phase exit pending) | - |
 | 3 | Billing (SePay/VietQR) | 4 | Plans complete (sandbox live run = DEBT-009) | - |
 | 4 | Data plane (collector, ingest, cache, REST+SSE) | 4 | Plans complete; working data plane E2E-verified | - |
-| 5 | Dashboard (8 views, vi/en) | 4 | Not started | - |
+| 5 | Dashboard (8 views, vi/en) | 4 | Planning (05-01..04 drafted) | - |
 | 6 | Ops, hardening & sandbox exit | 3 | Not started | - |
 
 ## Phase Details

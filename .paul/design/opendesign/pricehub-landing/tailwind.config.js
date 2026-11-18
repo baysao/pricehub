@@ -32,7 +32,7 @@ module.exports = {
         "band-h": "56px",
       },
       fontSize: {
-        "step-small": "clamp(13px, 12.6px + 0.1vw, 14px)",
+        "step-small": "14px",
         "step-body": "clamp(16px, 15.5px + 0.25vw, 19px)",
         "step-lead": "clamp(20px, 18px + 0.7vw, 26px)",
         "step-head": "clamp(28px, 20px + 2.8vw, 44px)",

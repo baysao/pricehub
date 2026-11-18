@@ -27,7 +27,7 @@
     "stripeBandHeight": { "$type": "dimension", "$value": "56px" }
   },
   "typography": {
-    "stepSmall": { "$type": "dimension", "$value": "clamp(13px, 12.6px + 0.1vw, 14px)" },
+    "stepSmall": { "$type": "dimension", "$value": "14px" },
     "stepBody": { "$type": "dimension", "$value": "clamp(16px, 15.5px + 0.25vw, 19px)" },
     "stepLead": { "$type": "dimension", "$value": "clamp(20px, 18px + 0.7vw, 26px)" },
     "stepHead": { "$type": "dimension", "$value": "clamp(28px, 20px + 2.8vw, 44px)" },

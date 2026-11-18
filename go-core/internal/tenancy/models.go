@@ -23,17 +23,17 @@ var (
 )
 
 type Workspace struct {
-	ID        string    `json:"id"`
-	Name      string    `json:"name"`
-	CreatedAt time.Time `json:"created_at"`
+	ID        string     `json:"id"`
+	Name      string     `json:"name"`
+	CreatedAt time.Time  `json:"created_at"`
 	Role      authz.Role `json:"role"`
 }
 
 type Member struct {
-	UserID    string    `json:"user_id"`
-	Email     string    `json:"email"`
+	UserID    string     `json:"user_id"`
+	Email     string     `json:"email"`
 	Role      authz.Role `json:"role"`
-	CreatedAt time.Time `json:"created_at"`
+	CreatedAt time.Time  `json:"created_at"`
 }
 
 type Project struct {
@@ -144,8 +144,8 @@ func (s *TenantStore) WorkspaceRole(ctx context.Context, userID, workspaceID str
 	return authz.Role(role), nil
 }
 
-// AnyAdminRole reports whether the user holds admin or owner in ANY workspace
-// (provisional staff check; reserved per OQ18).
+// AnyAdminRole reports whether the user holds admin or owner in ANY workspace.
+// Retained for compatibility; new code should prefer IsOperatorStaff.
 func (s *TenantStore) AnyAdminRole(ctx context.Context, userID string) (authz.Role, error) {
 	var role string
 	err := s.pool.QueryRow(ctx, `
@@ -156,6 +156,19 @@ func (s *TenantStore) AnyAdminRole(ctx context.Context, userID string) (authz.Ro
 		return "", err
 	}
 	return authz.Role(role), nil
+}
+
+// IsOperatorStaff reports whether userID is an operator staff member (OQ18).
+// Staff are identified outside workspace memberships, so a workspace Owner is
+// NOT automatically an operator. Seeded via env (OPERATOR_STAFF_EMAILS) or
+// admin bootstrap.
+func (s *TenantStore) IsOperatorStaff(ctx context.Context, userID string) (bool, error) {
+	var exists bool
+	err := s.pool.QueryRow(ctx, `SELECT EXISTS (SELECT 1 FROM operator_staff WHERE user_id = $1)`, userID).Scan(&exists)
+	if err != nil {
+		return false, err
+	}
+	return exists, nil
 }
 
 func (s *TenantStore) ListMembers(ctx context.Context, wsID string) ([]Member, error) {

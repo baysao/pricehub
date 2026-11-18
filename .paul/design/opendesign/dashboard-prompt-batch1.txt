@@ -1,0 +1,24 @@
+Desktop web app at 1440x900, dark theme, Vietnamese locale (default; an "EN" language toggle sits in the top bar — ALL visible copy is Vietnamese including table headers, empty states and button labels). Product: pricehub, a market-data API for Vietnam serving XAUUSD/BTCUSD quotes from MT5 broker feeds; these screens are the logged-in customer dashboard.
+
+Design system (apply exactly; gold is the only accent):
+- Page ground #133621 (bottle green), panels/tables #1a4429 (surface), hairline borders rgba(179,165,94,0.20). No drop shadows, no gradients, no glassmorphism, no blue/violet, no emoji.
+- Ink/text and accent: #f4d96c (gold) — headings, nav text, and the figures that matter. Secondary text: #c9bd6e (never darker below 18px on surface). Text on gold buttons: #133621. Body copy 16px+, nothing below 13px.
+- Hanken Grotesk for UI (500 headings / 400 body); JetBrains Mono with tabular numerals for EVERY number, price, timestamp, key, order code and endpoint.
+- One radius everywhere: 16px. One button shape: solid gold pill-rectangle with green text; focus = 2px gold outline offset 2px; disabled = 40% opacity.
+- Motif: a striped band (reading as a price line) recurs as the active-nav indicator, KPI tile top edges and section separators.
+- Status is always dot + text (gold dot = live), never color alone. No ✓ characters (drawn check marks only). No lorem; realistic data, numbers that add up. Prices keep international format (4,187.40); VND amounts use Vietnamese format (750.000₫).
+- Motion: slow crossfade only (1.6s); everything else feedback-only; honor prefers-reduced-motion.
+
+App shell (screens 2-4): left sidebar on ground #133621 with wordmark "pricehub", nav items: Tổng quan / Feeds / API keys / Sử dụng / Thanh toán / Cài đặt; active item carries the striped-band indicator. Top bar: workspace name "Alpha Trading VN", "EN" toggle, avatar circle "NM". Content area: surface panels joined by hairlines into one sheet (rules, not floating cards).
+
+Generate 4 screens:
+
+1. login.html — centered auth card on ground: wordmark "pricehub", one gold button "Tiếp tục với Google" with a drawn Google G mark, consent checkbox "Tôi đồng ý với Điều khoản dịch vụ và Chính sách quyền riêng tư" (gold underlined links), caption "Chỉ phục vụ khách hàng tại Việt Nam." Under the card, a quiet mono ticker fragment: XAUUSD 4,187.40 / 4,188.10 · BTCUSD 103,250.50 / 103,258.90.
+
+2. overview.html — heading "Tổng quan". Trial banner on surface: "Dùng thử còn 4 ngày — tất cả feeds đã mở" + gold button "Nâng cấp". Then 4 KPI tiles hairline-joined into one band, each with a striped top edge, one large mono figure, gold unit, one status line: "Lượt gọi tháng này" 15.100 (cập nhật 2 phút trước); "Quota còn lại" 84.900 calls; "Feeds đang sống" 2/2 (gold dot + "trực tiếp"); "Gói" 750.000₫ (mỗi tháng). Below: quickstart panel with two tabs REST | SSE showing GET /v1/quotes/latest?symbols=XAUUSD and a 4-line curl snippet in mono; beside it a live quote fragment card (data-ui): XAUUSD bid 4,187.40 / ask 4,188.10 mono, age 142ms, "gen 2 · feed-001", status "collector đã kết nối" with gold dot.
+
+3. feeds.html — heading "Feeds". Two wide feed rows (product framing): feed-001 with chips XAUUSD + BTCUSD (drawn chips, selected = gold outline), status "trực tiếp" (gold dot), "gen 2 · poll 1s · trễ trung bình 180ms", metadata attribute "Siêu dữ liệu: đã xác minh"; feed-002 degraded row: status "stale — 6,2s" (dot + text, muted), "gen 3 · máy nguồn changed 14:02:11", metadata "Siêu dữ liệu: chưa xác minh". Each row ends with a small glossary line: "gen tăng +1 khi máy nguồn đổi" and one outline button "Xem chi tiết".
+
+4. api-keys.html — heading "API keys" + one gold button "Tạo khóa mới". Table (mono for keys and dates): Tên / Khóa / Tạo lúc / Dùng gần nhất / Trạng thái / Hành động — 3 rows: "production-key" ph_live_9f3…•••• active; "staging-key" ph_test_2a8…•••• active; "old-key" ph_live_6c1…•••• revoked (muted row, status "đã thu hồi", action "Xóa"). Outline action "Thu hồi" on active rows. Over the table, a modal overlay "Khóa hiển thị một lần": mono secret ph_live_9f3Kx7Qm2Lp8Vn4Tw6Yr1Zc5Bd0Hj9Gs in a copy field, warning "Sao chép ngay — khóa không hiển thị lần nữa", gold button "Đã sao chép" + outline "Đóng".
+
+Generate all 4 screens now.

@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "kind": "html",
+  "title": "feeds.html",
+  "entry": "feeds.html",
+  "renderer": "html",
+  "status": "complete",
+  "exports": [
+    "html",
+    "pdf",
+    "zip"
+  ],
+  "createdAt": "2026-11-16T18:06:52.365Z",
+  "updatedAt": "2026-11-16T18:06:52.365Z",
+  "metadata": {
+    "inferred": true,
+    "reconciled": true
+  }
+}

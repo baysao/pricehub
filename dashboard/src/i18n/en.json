@@ -1,0 +1,20 @@
+{
+  "brand": "pricehub",
+  "navLabel": "Primary navigation",
+  "nav": {
+    "overview": "Overview",
+    "feeds": "Feeds",
+    "apiKeys": "API keys",
+    "usage": "Usage",
+    "billing": "Billing",
+    "settings": "Settings"
+  },
+  "topbar": {
+    "workspaceLabel": "Workspace",
+    "workspaceSample": "Alpha Trading VN"
+  },
+  "localeToggle": "VI",
+  "placeholderBody": "Content will be added in upcoming build waves.",
+  "metadataTitle": "pricehub",
+  "metadataDescription": "The pricehub price data dashboard."
+}

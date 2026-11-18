@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>pricehub · Thanh toán</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+@layer od-layout {
+  [hidden]:not([hidden="until-found" i]) { display: none !important; }
+  dialog:not([open]) { display: none !important; }
+  :where(.od-stack,.od-row,.od-row-top,.od-cluster,.od-grid,.od-field,.od-stat,.od-cell,.od-tile) > :where(*) { min-width: 0; }
+  .od-stack { display: flex; flex-direction: column; gap: var(--od-gap, 8px); }
+  .od-row { display: flex; align-items: center; gap: var(--od-gap, 8px); }
+  .od-row-top { display: flex; align-items: flex-start; gap: var(--od-gap, 8px); }
+  .od-cluster { display: flex; flex-wrap: wrap; align-items: center; gap: var(--od-gap, 8px); }
+  .od-fill { flex: 1 1 0; min-width: 0; }
+  .od-fixed { flex: none; }
+  .od-grid { display: grid; gap: var(--od-gap, 12px); grid-template-columns: repeat(var(--od-cols, 3), minmax(0, 1fr)); }
+  .od-stat, .od-field, .od-cell { display: grid; gap: var(--od-gap, 2px); }
+  :where(.od-stat,.od-field,.od-cell) > :where(*) { display: block; }
+  .od-icon { display: inline-block; inline-size: var(--od-icon-size, 1em); block-size: var(--od-icon-size, 1em); flex: none; }
+  .od-nowrap { white-space: nowrap; }
+}
+:root {
+  --ground: #133621;
+  --surface: #1a4429;
+  --hairline: rgba(179,165,94,0.20);
+  --gold: #f4d96c;
+  --gold-dim: #c9bd6e;
+  --ink-on-gold: #133621;
+  --radius: 16px;
+  --font-ui: "Hanken Grotesk", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "SF Mono", "Cascadia Mono", Consolas, monospace;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  background: var(--ground);
+  color: var(--gold);
+  font-family: var(--font-ui);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+.mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+/* ---- app shell ---- */
+.shell {
+  display: grid;
+  grid-template-columns: 232px minmax(0, 1fr);
+  grid-template-rows: 64px minmax(0, 1fr);
+  height: 100vh;
+  grid-template-areas:
+    "sidebar topbar"
+    "sidebar content";
+}
+.sidebar {
+  grid-area: sidebar;
+  background: var(--ground);
+  border-right: 1px solid var(--hairline);
+  padding: 20px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+.topbar {
+  grid-area: topbar;
+  background: var(--ground);
+  border-bottom: 1px solid var(--hairline);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 32px;
+}
+.content { grid-area: content; overflow-y: auto; padding: 32px; }
+
+.wordmark { font-weight: 500; font-size: 22px; color: var(--gold); padding: 0 12px; letter-spacing: -0.01em; }
+.nav { display: flex; flex-direction: column; gap: 2px; }
+.nav a {
+  position: relative;
+  display: block;
+  padding: 10px 12px;
+  color: var(--gold-dim);
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 500;
+  border-radius: 8px;
+  transition: background 160ms ease-out, color 160ms ease-out;
+}
+.nav a:hover { background: rgba(179,165,94,0.10); color: var(--gold); }
+.nav a.active { color: var(--gold); }
+.nav a.active::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 8px;
+  bottom: 8px;
+  width: 4px;
+  background: repeating-linear-gradient(180deg, var(--gold) 0 4px, transparent 4px 7px);
+}
+.ws-name { font-weight: 500; font-size: 16px; color: var(--gold); }
+.lang-toggle {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--gold-dim);
+  background: transparent;
+  border: 1px solid var(--hairline);
+  border-radius: 8px;
+  padding: 6px 10px;
+  cursor: pointer;
+  transition: color 160ms ease-out, border-color 160ms ease-out;
+}
+.lang-toggle:hover { color: var(--gold); border-color: var(--gold); }
+.avatar {
+  inline-size: 36px;
+  block-size: 36px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  color: var(--gold);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+h1 { font-size: 28px; font-weight: 500; color: var(--gold); margin-bottom: 24px; letter-spacing: -0.01em; }
+
+/* ---- buttons ---- */
+.btn-gold {
+  background: var(--gold);
+  color: var(--ink-on-gold);
+  border: none;
+  border-radius: var(--radius);
+  font-family: var(--font-ui);
+  font-weight: 500;
+  font-size: 15px;
+  padding: 10px 20px;
+  cursor: pointer;
+  transition: opacity 160ms ease-out;
+  white-space: nowrap;
+}
+.btn-gold:hover { opacity: 0.92; }
+.btn-gold:disabled { opacity: 0.4; cursor: default; }
+.btn-outline {
+  background: transparent;
+  color: var(--gold);
+  border: 1px solid var(--gold-dim);
+  border-radius: var(--radius);
+  font-family: var(--font-ui);
+  font-weight: 500;
+  font-size: 15px;
+  padding: 10px 20px;
+  cursor: pointer;
+  transition: border-color 160ms ease-out, background 160ms ease-out;
+  white-space: nowrap;
+}
+.btn-outline:hover { border-color: var(--gold); background: rgba(179,165,94,0.08); }
+.btn-outline.btn-sm { font-size: 14px; padding: 7px 14px; border-radius: 10px; }
+
+/* ---- two-column layout ---- */
+.two-col {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: stretch;
+}
+.two-col .panel { height: 100%; }
+
+/* ---- panels ---- */
+.panel { background: var(--surface); border: 1px solid var(--hairline); }
+.panel + .panel { border-top: none; }
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--hairline);
+}
+.panel-title { font-weight: 500; font-size: 17px; color: var(--gold); }
+.panel-body { padding: 20px 24px; }
+
+/* striped top edge */
+.top-edge { position: relative; }
+.top-edge::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: repeating-linear-gradient(90deg, var(--gold) 0 10px, transparent 10px 18px);
+  opacity: 0.7;
+}
+
+/* ---- plan card ---- */
+.plan-name { font-weight: 500; font-size: 20px; color: var(--gold); }
+.plan-price { font-size: 34px; font-weight: 500; line-height: 1.15; color: var(--gold); margin-top: 8px; white-space: nowrap; }
+.plan-price .per { font-family: var(--font-ui); font-size: 15px; color: var(--gold-dim); font-weight: 400; margin-left: 6px; }
+.plan-cover { margin-top: 6px; font-size: 14px; color: var(--gold-dim); }
+.plan-status { margin-top: 18px; display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; color: var(--gold); }
+.renew-row {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--hairline);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.renew-text { font-size: 14px; color: var(--gold-dim); }
+.renew-text .mono { color: var(--gold); }
+
+/* ---- checkout ---- */
+.checkout-grid { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 24px; align-items: start; }
+.qr-block {
+  inline-size: 148px;
+  block-size: 148px;
+  background: #fdfbf2;
+  border-radius: 12px;
+  padding: 10px;
+  flex: none;
+}
+.qr-block svg { display: block; inline-size: 100%; block-size: 100%; }
+.pay-meta { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.pay-amount { font-size: 30px; font-weight: 500; color: var(--gold); white-space: nowrap; }
+.order-field {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--ground);
+  border: 1px solid var(--hairline);
+  border-radius: 8px;
+  padding: 10px 14px;
+  max-width: 100%;
+}
+.order-field code {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 14px;
+  color: var(--gold);
+  white-space: nowrap;
+  overflow-x: auto;
+  flex: 1 1 auto;
+  scrollbar-width: none;
+}
+.copy-inline {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--gold-dim);
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: 8px;
+  padding: 5px 10px;
+  cursor: pointer;
+  transition: color 160ms ease-out, border-color 160ms ease-out;
+}
+.copy-inline:hover { color: var(--gold); border-color: var(--gold); }
+.countdown-row { display: flex; align-items: baseline; gap: 10px; }
+.countdown { font-size: 30px; font-weight: 500; color: var(--gold); }
+.countdown-label { font-size: 14px; color: var(--gold-dim); }
+.pay-status { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; color: var(--gold); flex-wrap: wrap; }
+.pay-caption { font-size: 14px; color: var(--gold-dim); }
+
+.dot { inline-size: 8px; block-size: 8px; border-radius: 50%; flex: none; }
+.dot-gold { background: var(--gold); }
+
+/* ---- table ---- */
+.invoices { margin-top: 24px; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+thead th {
+  text-align: left;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--gold-dim);
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--hairline);
+  white-space: nowrap;
+}
+tbody td {
+  padding: 16px 20px;
+  font-size: 15px;
+  border-bottom: 1px solid var(--hairline);
+  vertical-align: middle;
+}
+tbody tr:last-child td { border-bottom: none; }
+.status { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; white-space: nowrap; }
+.inv-empty { font-size: 14px; color: var(--gold-dim); }
+
+/* misc */
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.muted-note { font-size: 14px; color: var(--gold-dim); margin-top: 12px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
+
+@media (max-width: 1024px) {
+  .sidebar { display: none; }
+  .shell { grid-template-columns: minmax(0, 1fr); grid-template-areas: "topbar" "content"; }
+  .two-col { grid-template-columns: 1fr; }
+  .checkout-grid { grid-template-columns: 1fr; justify-items: start; }
+}
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <span class="wordmark">pricehub</span>
+    <nav class="nav" aria-label="Điều hướng chính">
+      <a href="overview.html" data-i18n="navOverview">Tổng quan</a>
+      <a href="feeds.html" data-i18n="navFeeds">Feeds</a>
+      <a href="api-keys.html" data-i18n="navKeys">API keys</a>
+      <a href="usage.html" data-i18n="navUsage">Sử dụng</a>
+      <a href="billing.html" class="active" aria-current="page" data-i18n="navBilling">Thanh toán</a>
+      <a href="settings.html" data-i18n="navSettings">Cài đặt</a>
+    </nav>
+  </aside>
+
+  <header class="topbar">
+    <span class="ws-name" data-i18n="workspace">Alpha Trading VN</span>
+    <div style="display:flex; align-items:center; gap:16px;">
+      <button type="button" class="lang-toggle" data-lang-toggle aria-pressed="false" aria-label="Switch language">EN</button>
+      <span class="avatar" aria-label="Người dùng NM">NM</span>
+    </div>
+  </header>
+
+  <main class="content">
+    <h1 data-i18n="pageHeading">Thanh toán</h1>
+
+    <div class="two-col">
+      <!-- plan card -->
+      <section class="panel top-edge" aria-labelledby="plan-title">
+        <div class="panel-head">
+          <span class="panel-title" id="plan-title" data-i18n="planTitle">Gói dịch vụ</span>
+        </div>
+        <div class="panel-body">
+          <span class="plan-name" data-i18n="planName">Gói Flat</span>
+          <div class="plan-price mono">750.000₫<span class="per" data-i18n="perMonth">mỗi tháng</span></div>
+          <p class="plan-cover" data-i18n="planCover">tất cả feeds</p>
+          <div class="plan-status">
+            <span class="dot dot-gold" aria-hidden="true"></span>
+            <span data-i18n="subStatus">đang dùng thử</span>
+          </div>
+          <div class="renew-row">
+            <span class="renew-text"><span data-i18n="renewLabel">Dùng thử đến </span><span class="mono">21-11-2026</span><span data-i18n="renewDays"> (còn 4 ngày)</span></span>
+            <button type="button" class="btn-gold" id="renewBtn" data-i18n="renewBtn">Gia hạn ngay</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- checkout panel -->
+      <section class="panel top-edge" aria-labelledby="checkout-title">
+        <div class="panel-head">
+          <span class="panel-title" id="checkout-title" data-i18n="checkoutTitle">Thanh toán qua VietQR</span>
+        </div>
+        <div class="panel-body">
+          <div class="checkout-grid">
+            <div class="qr-block" role="img" aria-label="Mã VietQR cho giao dịch PH1-20261117-7F21">
+              <svg viewBox="0 0 29 29" shape-rendering="crispEdges" aria-hidden="true">
+                <rect width="29" height="29" fill="#fdfbf2"/>
+                <g fill="#133621">
+                  <path d="M0 0h7v1H0zM0 1h1v1H0zM6 1h1v1H6zM0 2h1v1H0zM2 2h1v1H2zM3 2h1v1H3zM4 2h1v1H4zM6 2h1v1H6zM0 3h1v1H0zM2 3h1v1H2zM4 3h1v1H4zM6 3h1v1H6zM0 4h1v1H0zM2 4h1v1H2zM3 4h1v1H3zM4 4h1v1H4zM6 4h1v1H6zM0 5h1v1H0zM6 5h1v1H6zM0 6h7v1H0z"/>
+                  <path d="M22 0h7v1h-7zM22 1h1v1h-1zM28 1h1v1h-1zM22 2h1v1h-1zM24 2h1v1h-1zM25 2h1v1h-1zM26 2h1v1h-1zM28 2h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM26 3h1v1h-1zM28 3h1v1h-1zM22 4h1v1h-1zM24 4h1v1h-1zM25 4h1v1h-1zM26 4h1v1h-1zM28 4h1v1h-1zM22 5h1v1h-1zM28 5h1v1h-1zM22 6h7v1h-7z"/>
+                  <path d="M0 22h7v1H0zM0 23h1v1H0zM6 23h1v1H6zM0 24h1v1H0zM2 24h1v1H2zM3 24h1v1H3zM4 24h1v1H4zM6 24h1v1H6zM0 25h1v1H0zM2 25h1v1H2zM4 25h1v1H4zM6 25h1v1H6zM0 26h1v1H0zM2 26h1v1H2zM3 26h1v1H3zM4 26h1v1H4zM6 26h1v1H6zM0 27h1v1H0zM6 27h1v1H6zM0 28h7v1H0z"/>
+                  <path d="M9 0h1v1H9zM11 0h1v1H11zM14 0h1v1H14zM16 0h1v1H16zM19 0h1v1H19zM9 1h1v1H9zM12 1h1v1H12zM13 1h1v1H13zM17 1h1v1H17zM10 2h1v1h-1zM13 2h1v1h-1zM15 2h1v1h-1zM18 2h1v1h-1zM9 3h1v1H9zM11 3h1v1H11zM12 3h1v1H12zM16 3h1v1H16zM18 3h1v1H18zM10 4h1v1h-1zM14 4h1v1h-1zM17 4h1v1h-1zM19 4h1v1h-1zM9 5h1v1H9zM12 5h1v1H12zM13 5h1v1H13zM16 5h1v1H16zM20 5h1v1H20zM9 6h1v1H9zM11 6h1v1H11zM14 6h1v1H14zM18 6h1v1H18zM10 7h1v1h-1zM13 7h1v1h-1zM15 7h1v1h-1zM17 7h1v1h-1zM19 7h1v1h-1z"/>
+                  <path d="M20 9h1v1h-1zM23 9h1v1h-1zM25 9h1v1h-1zM28 9h1v1h-1zM9 10h1v1H9zM12 10h1v1h-1zM14 10h1v1h-1zM17 10h1v1h-1zM19 10h1v1h-1zM21 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM10 11h1v1h-1zM13 11h1v1h-1zM16 11h1v1h-1zM20 11h1v1h-1zM23 11h1v1h-1zM27 11h1v1h-1zM9 12h1v1H9zM11 12h1v1H11zM14 12h1v1H14zM18 12h1v1H18zM22 12h1v1h-1zM25 12h1v1h-1zM28 12h1v1h-1zM10 13h1v1h-1zM12 13h1v1h-1zM15 13h1v1h-1zM17 13h1v1h-1zM19 13h1v1h-1zM24 13h1v1h-1zM26 13h1v1h-1zM9 14h1v1H9zM13 14h1v1H13zM16 14h1v1H16zM18 14h1v1H18zM21 14h1v1h-1zM23 14h1v1h-1zM27 14h1v1h-1zM10 15h1v1h-1zM12 15h1v1h-1zM14 15h1v1h-1zM17 15h1v1h-1zM20 15h1v1h-1zM22 15h1v1h-1zM25 15h1v1h-1zM28 15h1v1h-1zM9 16h1v1H9zM11 16h1v1H11zM15 16h1v1H15zM18 16h1v1H18zM19 16h1v1h-1zM24 16h1v1h-1zM26 16h1v1h-1zM10 17h1v1h-1zM13 17h1v1h-1zM16 17h1v1h-1zM21 17h1v1h-1zM23 17h1v1h-1zM27 17h1v1h-1zM9 18h1v1H9zM12 18h1v1H12zM14 18h1v1H14zM17 18h1v1H17zM20 18h1v1h-1zM22 18h1v1h-1zM25 18h1v1h-1zM28 18h1v1h-1z"/>
+                  <path d="M9 20h1v1H9zM11 20h1v1H11zM13 20h1v1H13zM16 20h1v1H16zM19 20h1v1H19zM22 20h1v1h-1zM25 20h1v1h-1zM28 20h1v1h-1zM10 21h1v1h-1zM12 21h1v1h-1zM15 21h1v1h-1zM17 21h1v1h-1zM20 21h1v1h-1zM23 21h1v1h-1zM26 21h1v1h-1zM9 22h1v1H9zM14 22h1v1H14zM18 22h1v1H18zM21 22h1v1h-1zM24 22h1v1h-1zM27 22h1v1h-1zM10 23h1v1h-1zM12 23h1v1h-1zM16 23h1v1h-1zM19 23h1v1h-1zM22 23h1v1h-1zM26 23h1v1h-1zM9 24h1v1H9zM11 24h1v1H11zM13 24h1v1H13zM15 24h1v1H15zM17 24h1v1H17zM20 24h1v1h-1zM23 24h1v1h-1zM25 24h1v1h-1zM28 24h1v1h-1zM10 25h1v1h-1zM14 25h1v1h-1zM16 25h1v1h-1zM18 25h1v1h-1zM21 25h1v1h-1zM24 25h1v1h-1zM27 25h1v1h-1zM9 26h1v1H9zM12 26h1v1H12zM13 26h1v1H13zM17 26h1v1H17zM19 26h1v1h-1zM22 26h1v1h-1zM25 26h1v1h-1zM28 26h1v1h-1zM10 27h1v1h-1zM15 27h1v1h-1zM18 27h1v1h-1zM20 27h1v1h-1zM23 27h1v1h-1zM26 27h1v1h-1zM9 28h1v1H9zM11 28h1v1H11zM14 28h1v1H14zM16 28h1v1H16zM19 28h1v1H19zM22 28h1v1h-1zM24 28h1v1h-1zM27 28h1v1h-1z"/>
+                </g>
+              </svg>
+            </div>
+            <div class="pay-meta">
+              <span class="pay-amount mono">750.000₫</span>
+              <div class="order-field">
+                <code id="orderCode">PH1-20261117-7F21</code>
+                <button type="button" class="copy-inline" id="copyOrder" data-i18n="copyBtn">Sao chép</button>
+              </div>
+              <div class="countdown-row">
+                <span class="countdown mono" id="countdown">14:32</span>
+                <span class="countdown-label" data-i18n="countdownLabel">thời gian còn lại</span>
+              </div>
+              <div class="pay-status">
+                <span class="dot dot-gold" aria-hidden="true"></span>
+                <span data-i18n="payWaiting">Đang chờ thanh toán, kiểm tra sau mỗi 3-5 giây</span>
+              </div>
+              <p class="pay-caption" data-i18n="payCaption">Thanh toán được xác nhận qua webhook SePay, bằng chứng duy nhất.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- invoices -->
+    <section class="panel invoices" aria-labelledby="inv-title">
+      <div class="panel-head">
+        <span class="panel-title" id="inv-title" data-i18n="invTitle">Hóa đơn</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th data-i18n="thInvoice">Mã hóa đơn</th>
+              <th data-i18n="thPeriod">Kỳ</th>
+              <th data-i18n="thAmount">Số tiền</th>
+              <th data-i18n="thStatus">Trạng thái</th>
+              <th style="text-align:right;" data-i18n="thDownload">Tải PDF</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td colspan="5" class="inv-empty" data-i18n="invEmpty">Chưa có hóa đơn nào. Hóa đơn sẽ xuất hiện sau lần thanh toán đầu tiên.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="sr-only" role="status" id="liveStatus" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---- i18n ---- */
+  var I18N = {
+    navOverview: { vi: "Tổng quan", en: "Overview" },
+    navFeeds: { vi: "Feeds", en: "Feeds" },
+    navKeys: { vi: "API keys", en: "API keys" },
+    navUsage: { vi: "Sử dụng", en: "Usage" },
+    navBilling: { vi: "Thanh toán", en: "Billing" },
+    navSettings: { vi: "Cài đặt", en: "Settings" },
+    workspace: { vi: "Alpha Trading VN", en: "Alpha Trading VN" },
+    pageHeading: { vi: "Thanh toán", en: "Billing" },
+    planTitle: { vi: "Gói dịch vụ", en: "Plan" },
+    planName: { vi: "Gói Flat", en: "Flat plan" },
+    perMonth: { vi: "mỗi tháng", en: "per month" },
+    planCover: { vi: "tất cả feeds", en: "all feeds" },
+    subStatus: { vi: "đang dùng thử", en: "on trial" },
+    renewLabel: { vi: "Dùng thử đến ", en: "Trial until " },
+    renewDays: { vi: " (còn 4 ngày)", en: " (4 days left)" },
+    renewBtn: { vi: "Gia hạn ngay", en: "Renew now" },
+    checkoutTitle: { vi: "Thanh toán qua VietQR", en: "Pay via VietQR" },
+    copyBtn: { vi: "Sao chép", en: "Copy" },
+    copiedAck: { vi: "Đã sao chép mã đơn.", en: "Order code copied." },
+    countdownLabel: { vi: "thời gian còn lại", en: "time remaining" },
+    payWaiting: { vi: "Đang chờ thanh toán, kiểm tra sau mỗi 3-5 giây", en: "Waiting for payment, rechecking every 3-5 seconds" },
+    payCaption: { vi: "Thanh toán được xác nhận qua webhook SePay, bằng chứng duy nhất.", en: "Payment is confirmed via the SePay webhook, the single source of proof." },
+    invTitle: { vi: "Hóa đơn", en: "Invoices" },
+    thInvoice: { vi: "Mã hóa đơn", en: "Invoice" },
+    thPeriod: { vi: "Kỳ", en: "Period" },
+    thAmount: { vi: "Số tiền", en: "Amount" },
+    thStatus: { vi: "Trạng thái", en: "Status" },
+    thDownload: { vi: "Tải PDF", en: "Download PDF" },
+    invEmpty: { vi: "Chưa có hóa đơn nào. Hóa đơn sẽ xuất hiện sau lần thanh toán đầu tiên.", en: "No invoices yet. Invoices appear after your first payment." }
+  };
+  var lang = "vi";
+  var nodes = document.querySelectorAll("[data-i18n]");
+  function setLang(target) {
+    lang = target;
+    nodes.forEach(function (el) {
+      var entry = I18N[el.getAttribute("data-i18n")];
+      if (entry && entry[target]) el.textContent = entry[target];
+    });
+    document.documentElement.lang = target === "en" ? "en" : "vi";
+  }
+  var toggle = document.querySelector("[data-lang-toggle]");
+  if (toggle) {
+    toggle.addEventListener("click", function () {
+      setLang(lang === "vi" ? "en" : "vi");
+      toggle.textContent = lang === "vi" ? "EN" : "VI";
+      toggle.setAttribute("aria-pressed", lang === "en" ? "true" : "false");
+    });
+  }
+
+  var liveStatus = document.getElementById("liveStatus");
+
+  /* ---- copy order code ---- */
+  var copyBtn = document.getElementById("copyOrder");
+  var orderCode = document.getElementById("orderCode");
+  copyBtn.addEventListener("click", function () {
+    var text = orderCode.textContent;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).catch(function () {});
+    }
+    var original = I18N.copyBtn[lang];
+    copyBtn.textContent = "OK";
+    liveStatus.textContent = I18N.copiedAck[lang];
+    setTimeout(function () { copyBtn.textContent = original; }, 1200);
+  });
+
+  /* ---- countdown ---- */
+  var countdownEl = document.getElementById("countdown");
+  var seconds = 14 * 60 + 32;
+  function renderCountdown() {
+    var m = Math.floor(seconds / 60);
+    var s = seconds % 60;
+    countdownEl.textContent = (m < 10 ? "0" + m : m) + ":" + (s < 10 ? "0" + s : s);
+  }
+  renderCountdown();
+  setInterval(function () {
+    if (seconds > 0) {
+      seconds -= 1;
+      renderCountdown();
+    }
+  }, 1000);
+
+  /* ---- renew ack ---- */
+  document.getElementById("renewBtn").addEventListener("click", function () {
+    liveStatus.textContent = lang === "vi" ? "Đã ghi nhận yêu cầu gia hạn." : "Renewal request noted.";
+  });
+})();
+</script>
+</body>
+</html>

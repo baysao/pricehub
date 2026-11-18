@@ -15,20 +15,20 @@ status = "in_progress"
 phases = 7
 
 [phase]
-number = 4
-name = "Data plane (collector, ingest, cache, REST+SSE)"
-status = "in_progress"
+number = 5
+name = "Dashboard (8 views, vi/en)"
+status = "complete"
 plans_completed = 4
 
 [loop]
-position = "IDLE"
-plan = "04-04"
-plan_path = "phases/04-data-plane/04-04-PLAN.md"
+position = "UNIFIED"
+plan = "05-01"
+plan_path = "phases/05-dashboard/05-01-PLAN.md"
 
 [satellite]
 groom = true
 
 [stats]
-total_plans = 14
+total_plans = 18
 total_phases = 0
-last_activity = "2026-11-17T00:45:00+07:00"
+last_activity = "2026-11-18T14:30:00+07:00"

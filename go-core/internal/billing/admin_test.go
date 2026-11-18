@@ -7,6 +7,7 @@ package billing
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"net/http"
 	"net/http/httptest"
 	"os"
@@ -90,7 +91,14 @@ func newAdminFixture(t *testing.T) *adminFixture {
 		if err != nil {
 			return "", err
 		}
-		return tenants.AnyAdminRole(r.Context(), sess.UserID)
+		isStaff, err := tenants.IsOperatorStaff(r.Context(), sess.UserID)
+		if err != nil {
+			return "", err
+		}
+		if !isStaff {
+			return "", errors.New("not operator staff")
+		}
+		return authz.RoleAdmin, nil
 	}
 	mux := http.NewServeMux()
 	MountAdmin(mux, sessions, b, resolveAdmin)

@@ -72,6 +72,7 @@ None yet.
 - No market-data payloads in any durable store (DB, backups, logs, queues) — automated storage-policy test
 - Collector↔core ingest protocol versioned with N-1 window; customer APIs all under `/v1`
 - Single-VPS ceilings documented not promised (egress-bound, ~1,000+ concurrent streams known limit)
+- **Browser Support:** Baseline widely available. Newly available features only when feature-detected, with a fallback of at most 20 lines and no new dependency (D-016). Target traffic: Chrome on Android, Safari on iOS, desktop Chrome/Edge.
 
 ### Business Constraints
 
