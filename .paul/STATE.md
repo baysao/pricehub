@@ -11,28 +11,29 @@ about: "pricehub"
 See: .paul/PROJECT.md (updated 2026-11-15)
 
 **Core value:** VN fintech developers get broker-specific XAUUSD/BTCUSD quotes from many feeds through one API with per-quote provenance — without operating MT5 infrastructure — paying via VietQR/wallets.
-**Current focus:** Phase 5 Dashboard — 05-01 unified (scaffold + auth/consent + typed client + fixture); 05-02/03/04 pending apply
+**Current focus:** Phase 6 Ops — plans 06-01/06-02/06-03 created (all before any apply, phase rule); 06-01 next
 
 ## Current Position
 
 Milestone: v0.1 MVP Sandbox (v0.1.0)
-Phase: 5 of 7 (Dashboard) — 05-01 unified; 05-02/03/04 drafted
-Plan: 05-02 (overview + playground + feeds + keys + usage) — next
-Status: All four Phase 5 plans created before any apply (phase rule); awaiting approval → APPLY
-Last activity: 2026-11-18 — 05-04 applied + unified (settings + admin + disclosure + OQ18 staff gate; phase 5 complete; reflect pass run, +5 learnings)
+Phase: 6 of 7 (Ops, hardening & sandbox exit) — plans drafted, none applied
+Plan: 06-01 (alerting sidecar + runbooks + backup/restore drill) — next
+Status: All three Phase 6 plans created before any apply (phase rule); operator debt DEBT-001/009/027 still waiting (human-only, not blocking)
+Last activity: 2026-11-18 — Phase 6 kickoff (06-01/02/03 plans created; paul.toml/STATE.md updated)
 
 Progress:
-- Milestone: [████░░░░░░] 73% (16 of 22 plans unified; 20 of 22 planned)
+- Milestone: [█████░░░░░] 78% (16 of 25 plans unified; 25 of 25 planned)
 - Phase 3: [██████████] plans complete; sandbox live run = DEBT-009 (operator)
 - Phase 4: [██████████] plans complete; the working data plane E2E-verified end to end
 - Phase 5: [██████████] 100% (4 of 4 plans unified)
+- Phase 6: [░░░░░░░░░░] 0% (0 of 3 plans applied; 06-01 next)
 
 ## Loop Position
 
 Current loop state:
 ```
 PLAN ──▶ APPLY ──▶ UNIFY
-  ✓        ✓        ✓     [05-01..05-04 unified 2026-11-18; Phase 5 complete]
+  ✓        ☐        ☐     [06-01..06-03 drafted 2026-11-18; 06-01 next]
 ```
 
 ## Accumulated Context

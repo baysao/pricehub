@@ -15,20 +15,20 @@ status = "in_progress"
 phases = 7
 
 [phase]
-number = 5
-name = "Dashboard (8 views, vi/en)"
-status = "complete"
-plans_completed = 4
+number = 6
+name = "Ops, hardening & sandbox exit"
+status = "in_progress"
+plans_completed = 0
 
 [loop]
-position = "UNIFIED"
-plan = "05-01"
-plan_path = "phases/05-dashboard/05-01-PLAN.md"
+position = "PLAN"
+plan = "06-01"
+plan_path = "phases/06-ops/06-01-PLAN.md"
 
 [satellite]
 groom = true
 
 [stats]
-total_plans = 18
+total_plans = 21
 total_phases = 0
-last_activity = "2026-11-18T14:30:00+07:00"
+last_activity = "2026-11-18T20:45:00+07:00"
