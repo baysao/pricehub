@@ -10,6 +10,8 @@ import (
 
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
+
+	"pricehub/core/internal/sqlcompat"
 )
 
 // ErrUnknownFeed: the feed is not pre-registered in route_states. The server
@@ -40,7 +42,7 @@ func (t *RouteTracker) Ingest(ctx context.Context, feedID, instanceID string) (g
 	var currentGen int
 	var currentInstance string
 	err = tx.QueryRow(ctx,
-		`SELECT generation, source_instance_id FROM route_states WHERE feed_id = $1 FOR UPDATE`,
+		`SELECT generation, source_instance_id FROM route_states WHERE feed_id = $1`+sqlcompat.ForUpdate,
 		feedID).Scan(&currentGen, &currentInstance)
 	if err != nil {
 		if errors.Is(err, pgx.ErrNoRows) {

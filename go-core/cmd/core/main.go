@@ -46,8 +46,19 @@ func main() {
 	logger := slog.New(slog.NewJSONHandler(os.Stdout, &slog.HandlerOptions{Level: logLevel(cfg.LogLevel)}))
 	slog.SetDefault(logger)
 
+	pgsqlite := cfg.DBEngine == "pgsqlite"
+	poolCfg, err := pgxpool.ParseConfig(cfg.PostgresDSN)
+	if err != nil {
+		slog.Error("pgx pool", "err", err.Error())
+		os.Exit(1)
+	}
+	if pgsqlite {
+		pgsqliteTune(poolCfg)
+		slog.Warn("DB_ENGINE=pgsqlite: dev-only SQLite backend, not for production")
+	}
+
 	ctx, cancel := context.WithTimeout(context.Background(), 30*time.Second)
-	pool, err := pgxpool.New(ctx, cfg.PostgresDSN)
+	pool, err := pgxpool.NewWithConfig(ctx, poolCfg)
 	cancel()
 	if err != nil {
 		slog.Error("pgx pool", "err", err.Error())
@@ -55,7 +66,11 @@ func main() {
 	}
 	defer pool.Close()
 
-	if err := runMigrations(cfg.PostgresDSN); err != nil {
+	migrate := func() error { return runMigrations(cfg.PostgresDSN) }
+	if pgsqlite {
+		migrate = func() error { return runPgsqliteMigrations(context.Background(), pool) }
+	}
+	if err := migrate(); err != nil {
 		slog.Error("migrations", "err", err.Error())
 		os.Exit(1)
 	}
@@ -87,7 +102,11 @@ func main() {
 	}
 
 	mux := http.NewServeMux()
-	health.Mount(mux, pool, config.Complete)
+	var pinger health.DBPinger = pool
+	if pgsqlite {
+		pinger = selectOnePinger{pool}
+	}
+	health.Mount(mux, pinger, config.Complete)
 
 	sessions := auth.NewSessionStore(pool, cfg.SessionTTL)
 	tenants := tenancy.NewTenantStore(pool)

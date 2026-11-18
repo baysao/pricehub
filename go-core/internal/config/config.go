@@ -17,6 +17,7 @@ type Config struct {
 	OAuthRedirectURL     string
 	OAuthStateKey        string // HMAC key for the signed state/nonce cookie
 	PostgresDSN          string
+	DBEngine             string // DB_ENGINE: "postgres" (default) or "pgsqlite" (dev only)
 	SessionTTL           time.Duration
 	LogLevel             string
 	AnnexVersion         string
@@ -70,6 +71,7 @@ func Parse() (Config, error) {
 		c.SessionTTL = d
 	}
 	c.LogLevel = envOr("LOG_LEVEL", "info")
+	c.DBEngine = envOr("DB_ENGINE", "postgres")
 	c.AnnexVersion = envOr("ANNEX_VERSION", "0.1.0")
 	c.SepayWebhookUsername = os.Getenv("SEPAY_WEBHOOK_USERNAME")
 	c.SepayWebhookPassword = os.Getenv("SEPAY_WEBHOOK_PASSWORD")

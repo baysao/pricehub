@@ -12,6 +12,7 @@ import (
 	"github.com/jackc/pgx/v5/pgxpool"
 
 	"pricehub/core/internal/authz"
+	"pricehub/core/internal/sqlcompat"
 )
 
 var (
@@ -244,7 +245,7 @@ func (s *TenantStore) ChangeMemberRole(ctx context.Context, wsID, targetUserID, 
 		// Lock the owner rows for the workspace so two concurrent demotions or a
 		// concurrent demote+remove cannot orphan the workspace (SEC-012 fix).
 		if _, err := tx.Exec(ctx,
-			`SELECT id FROM memberships WHERE workspace_id = $1 AND role = 'owner' FOR UPDATE`,
+			`SELECT id FROM memberships WHERE workspace_id = $1 AND role = 'owner'`+sqlcompat.ForUpdate,
 			wsID); err != nil {
 			return err
 		}
@@ -285,7 +286,7 @@ func (s *TenantStore) RemoveMember(ctx context.Context, wsID, targetUserID strin
 	}
 	if authz.Role(current) == authz.RoleOwner {
 		if _, err := tx.Exec(ctx,
-			`SELECT id FROM memberships WHERE workspace_id = $1 AND role = 'owner' FOR UPDATE`,
+			`SELECT id FROM memberships WHERE workspace_id = $1 AND role = 'owner'`+sqlcompat.ForUpdate,
 			wsID); err != nil {
 			return err
 		}
