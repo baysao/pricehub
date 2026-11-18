@@ -1,0 +1,37 @@
+# Canary override (Phase 6, plan 06-02): single replica of core-api on the
+# canary port behind the prod caddy, so a tagged build can be smoke-checked
+# before promotion to docker-compose.prod.yml. Secrets come from .env.prod
+# (never committed). Used by .github/workflows/deploy.yml canary job.
+
+services:
+  core-api-canary:
+    build: ../../go-core
+    restart: unless-stopped
+    env_file:
+      - path: .env.prod
+        required: false
+    environment:
+      # Canary serves the same image as core-api but isolated; DB is shared on
+      # purpose (migration-compatible by contract; no split-brain writes).
+      PORT: "8080"
+    ports:
+      - "127.0.0.1:8081:8080"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://localhost:8080/healthz"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  postgres:
+    # reference the prod postgres service; compose merge provides it
+    extends:
+      file: docker-compose.prod.yml
+      service: postgres
+
+volumes:
+  # created by docker-compose.prod.yml on the same host; canary only reuses it
+  ph_pg_prod:
+    external: true

@@ -1,0 +1,95 @@
+# pricehub deploy (Phase 6, plan 06-02): build images on a release tag, run the
+# canary first, smoke-check it, then require explicit operator promotion to the
+# full prod compose (D-011: pricehub.giaodich.online). All host-specific values
+# come from repository/env secrets; nothing is embedded here.
+
+name: deploy
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - name: Build go-core (core-api + alertbot) images
+        run: |
+          docker build -t pricehub/core-api:${{ github.sha }} go-core
+          docker build -f go-core/cmd/alertbot/Dockerfile -t pricehub/alertbot:${{ github.sha }} go-core
+      - name: Build dashboard image
+        run: docker build -t pricehub/dashboard:${{ github.sha }} dashboard
+      - name: Push images (registry from secrets; skipped when not configured)
+        if: ${{ env.REGISTRY != '' }}
+        env:
+          REGISTRY: ${{ secrets.DEPLOY_REGISTRY }}
+          REGISTRY_USER: ${{ secrets.DEPLOY_REGISTRY_USER }}
+          REGISTRY_PASSWORD: ${{ secrets.DEPLOY_REGISTRY_PASSWORD }}
+        run: |
+          echo "$REGISTRY_PASSWORD" | docker login "$REGISTRY" -u "$REGISTRY_USER" --password-stdin
+          for img in core-api alertbot dashboard; do
+            docker tag "pricehub/$img:${{ github.sha }}" "$REGISTRY/pricehub/$img:${{ github.ref_name }}"
+            docker push "$REGISTRY/pricehub/$img:${{ github.ref_name }}"
+          done
+
+  canary:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate canary compose
+        run: docker compose -f ops/compose/docker-compose.canary.yml config -q
+      - name: Deploy canary to host
+        env:
+          HOST: ${{ secrets.DEPLOY_HOST }}
+          SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+        run: |
+          [ -n "$HOST" ] && [ -n "$SSH_KEY" ] || { echo "DEPLOY_HOST / DEPLOY_SSH_KEY not configured: canary deploy skipped (operator one-time setup pending)"; exit 1; }
+          install -m 600 /dev/null key
+          printf '%s' "$SSH_KEY" > key
+          ssh -i key -o StrictHostKeyChecking=accept-new "$HOST" \
+            'cd /srv/pricehub && git fetch --tags && git checkout ${{ github.ref_name }} && docker compose -f ops/compose/docker-compose.canary.yml pull && docker compose -f ops/compose/docker-compose.canary.yml up -d'
+
+  smoke:
+    needs: canary
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Smoke canary (health + auth + one quotes request)
+        env:
+          CANARY_URL: ${{ secrets.CANARY_BASE_URL }}
+        run: |
+          [ -n "$CANARY_URL" ] || { echo "CANARY_BASE_URL not configured: smoke skipped"; exit 1; }
+          curl -fsS --max-time 10 "$CANARY_URL/healthz"
+          curl -fsS --max-time 10 -o /dev/null -w '%{http_code}\n' "$CANARY_URL/auth/me" | grep -Eq '^(401|200)$'
+          curl -fsS --max-time 10 -H "Authorization: Bearer ${{ secrets.CANARY_API_KEY }}" "$CANARY_URL/v1/quotes/latest?symbol=XAUUSD" | head -c 400
+          echo
+
+  promote:
+    needs: smoke
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+      - name: Promote canary to prod compose
+        env:
+          HOST: ${{ secrets.DEPLOY_HOST }}
+          SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+        run: |
+          [ -n "$HOST" ] && [ -n "$SSH_KEY" ] || { echo "DEPLOY_HOST / DEPLOY_SSH_KEY not configured"; exit 1; }
+          install -m 600 /dev/null key
+          printf '%s' "$SSH_KEY" > key
+          ssh -i key -o StrictHostKeyChecking=accept-new "$HOST" \
+            'cd /srv/pricehub && docker compose -f ops/compose/docker-compose.prod.yml pull && docker compose -f ops/compose/docker-compose.prod.yml up -d && docker compose -f ops/compose/docker-compose.prod.yml ps'
+      - name: Post-promote smoke
+        env:
+          PROD_URL: ${{ secrets.PROD_BASE_URL }}
+        run: |
+          curl -fsS --max-time 10 "$PROD_URL/healthz"
