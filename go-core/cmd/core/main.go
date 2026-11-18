@@ -81,12 +81,14 @@ func main() {
 	// must already exist (they sign in via OIDC first); unknown emails are
 	// logged and skipped, not created.
 	if emails := os.Getenv("OPERATOR_STAFF_EMAILS"); emails != "" {
+		// Own context: the pool-creation ctx above is already cancelled.
+		seedCtx, seedCancel := context.WithTimeout(context.Background(), 30*time.Second)
 		for _, e := range strings.Split(emails, ",") {
 			e = strings.ToLower(strings.TrimSpace(e))
 			if e == "" {
 				continue
 			}
-			tag, err := pool.Exec(ctx, `INSERT INTO operator_staff (user_id)
+			tag, err := pool.Exec(seedCtx, `INSERT INTO operator_staff (user_id)
 				SELECT id FROM users WHERE lower(email) = $1
 				ON CONFLICT (user_id) DO NOTHING`, e)
 			if err != nil {
@@ -99,6 +101,7 @@ func main() {
 				slog.Info("operator staff seeded", "email", e)
 			}
 		}
+		seedCancel()
 	}
 
 	mux := http.NewServeMux()
