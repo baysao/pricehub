@@ -56,14 +56,20 @@ services:
       - dashboard
 
   alert-bot:
-    build: ../../ops/alert-bot
-    profiles: ["alerts"]
+    build:
+      context: ../../go-core
+      dockerfile: cmd/alertbot/Dockerfile
     restart: unless-stopped
     env_file:
       - path: .env.prod
         required: false
-    # Telegram/Lark dispatch wiring lands in Phase 6 (spec item 32); the sidecar
-    # topology exists here so prod builds stay coherent.
+    environment:
+      ALERT_HEALTH_URLS: "http://core-api:8080/healthz,http://core-api:8080/readyz"
+    depends_on:
+      - core-api
+    # Telegram-first alert sidecar (D-020, Phase 6 06-01): polls health endpoints,
+    # dispatches to Telegram via TELEGRAM_BOT_TOKEN/TELEGRAM_CHAT_ID; without
+    # creds it degrades to log-only and never crashes.
 
 volumes:
   ph_pg_prod:

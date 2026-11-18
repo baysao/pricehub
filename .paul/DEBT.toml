@@ -296,3 +296,15 @@ owner = "owner"
 trigger = "event:first-commit"
 status = "done"
 check = { type = "file_exists", path = ".paul/phases/05-dashboard/SECURITY-REVIEW-PHASE.md" }
+
+
+[[debt]]
+id = "DEBT-029"
+title = "Backup/restore drill (06-01 AC-4): engine offline (kiri WSL WSL_E_USER_NOT_FOUND); run backup.ps1 + restore into scratch DB + row-count compare when engine repaired"
+kind = "artifact"
+origin = "06-01 task 4"
+owner = "owner"
+trigger = "event:kiri-engine-repaired"
+status = "open"
+check = { type = "file_exists", path = ".paul/phases/06-ops/BACKUP-RESTORE-DRILL.md" }
+note = "Drill BLOCKED by engine: kiri WSL2 distro cannot resolve root user (WSL_E_USER_NOT_FOUND in kiri diag logs). Operator-level WSL repair needed (wsl --shutdown/--update or distro reinstall). backup.ps1 + restore.md written and statically verified; drill NOT executed - do not fabricate."
