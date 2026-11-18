@@ -1,9 +1,20 @@
-# pricehub dev compose (spec target file 3): core-api, postgres:16, dashboard dev,
-# collector-sim (mock feed), optional webhook tunnel.
+# pricehub dev compose (spec target file 3).
+#
+# Two layers:
+#   default         infra only (postgres). Code runs natively on the host via
+#                   scripts/dev.sh: `scripts/dev.sh dev` = infra up + core,
+#                   dashboard, collector with rebuild-on-change.
+#   profile "app"   the same code built as containers (the production images),
+#                   for a prod-like smoke run: `scripts/dev.sh app up`.
+#
 # Data handling (CONTRACT.md section 11): postgres holds control-plane data only.
 # The only literal credential in this file is the dev-only postgres bootstrap.
+# Runtime: Kiri (D-008). Run through `kiri compose ...` or scripts/dev.sh.
+
+name: pricehub
 
 services:
+  # ---------------------------------------------------------------- infra
   postgres:
     image: postgres:16-alpine
     environment:
@@ -12,15 +23,23 @@ services:
       POSTGRES_DB: pricehub
     volumes:
       - ph_pg_dev:/var/lib/postgresql/data
+    # Loopback only, on 55432 (same as CI) so a native PostgreSQL on 5432
+    # never collides. Native code connects to localhost:55432.
+    ports:
+      - "127.0.0.1:55432:5432"
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U pricehub -d pricehub"]
       interval: 5s
       timeout: 3s
       retries: 10
-    # 5432 stays internal in dev too; attach with: docker compose exec postgres psql
 
+  # ------------------------------------------------- app (profile: app)
   core-api:
+    profiles: ["app"]
     build: ./go-core
+    env_file:
+      - path: .env
+        required: false
     environment:
       POSTGRES_DSN: postgres://pricehub:pricehub-dev-only@postgres:5432/pricehub?sslmode=disable
       LOG_LEVEL: debug
@@ -32,22 +51,31 @@ services:
       - "8080:8080"
 
   dashboard:
-    build: ./dashboard
+    profiles: ["app"]
+    build:
+      # repo root: the build reads ../design-tokens.json (scripts/gen-tokens.mjs)
+      context: .
+      dockerfile: dashboard/Dockerfile
     environment:
-      NEXT_PUBLIC_API_BASE: http://localhost:8080
+      CORE_API_URL: http://core-api:8080
+    depends_on:
+      - core-api
     ports:
       - "3000:3000"
 
   collector-sim:
-    build: ./collector-sim
+    profiles: ["app"]
+    build:
+      context: ./collector
+      dockerfile: ../collector-sim/Dockerfile
     environment:
-      CORE_INGEST_URL: http://core-api:8080/ingest
-      POLL_INTERVAL_MS: "1000"
+      PRICEHUB_INGEST_URL: http://core-api:8080
+      PRICEHUB_INGEST_SECRET: ${INGEST_SHARED_SECRET:-}
     depends_on:
       - core-api
 
   # Optional: expose the SePay webhook endpoint to the sandbox over a tunnel.
-  # Start with: docker compose --profile tunnel up webhook-tunnel
+  # Start with: kiri compose --profile tunnel up webhook-tunnel
   webhook-tunnel:
     image: ngrok/ngrok:alpine
     profiles: ["tunnel"]

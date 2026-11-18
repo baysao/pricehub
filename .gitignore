@@ -33,6 +33,12 @@ terminal_*/
 # NOTE (spec line 269): .paul/, .taste-skill/, design-tokens.json, and gate0/
 # are design evidence and stay TRACKED. Do not add them here.
 
+# Dev CLI state (scripts/dev.sh): native binaries, logs, pids
+.dev/
+
+# Backup SQL dumps contain user PII; never commit (backup.ps1 writes here)
+ph-backup-*.sql
+
 # Third-party sources cloned locally, not committed. scripts/dev.sh builds the
 # dev db server from vendor/pgsqlite (see AGENTS.md "Dev workflow").
 vendor/

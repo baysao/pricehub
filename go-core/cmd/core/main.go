@@ -190,6 +190,29 @@ func main() {
 		slog.Info("ingest not mounted: INGEST_SHARED_SECRET unset")
 	}
 
+	// Reconcile sweep (DEBT-011): cron edges P3/P6 (PLANNING.md payment
+	// machine) run in-process on the configured cadence instead of a separate
+	// reconcile binary.
+	if cfg.ReconcileInterval > 0 {
+		go func(interval time.Duration) {
+			ticker := time.NewTicker(interval)
+			defer ticker.Stop()
+			for range ticker.C {
+				sctx, scancel := context.WithTimeout(context.Background(), 2*time.Minute)
+				n, err := billingOps.SweepExpired(sctx)
+				scancel()
+				if err != nil {
+					slog.Error("reconcile sweep", "err", err.Error())
+					continue
+				}
+				if n > 0 {
+					slog.Info("reconcile sweep", "expired_intents", n)
+				}
+			}
+		}(cfg.ReconcileInterval)
+		slog.Info("reconcile sweep wired", "interval", cfg.ReconcileInterval.String())
+	}
+
 	handler := httpx.RequestID(mux)
 	srv := &http.Server{Addr: ":8080", Handler: handler, ReadHeaderTimeout: 10 * time.Second}
 	slog.Info("core listening", "addr", ":8080", "annex", cfg.AnnexVersion)

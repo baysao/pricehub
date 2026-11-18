@@ -1,4 +1,11 @@
-# scaffold stub - replaced in Phase 4 (spec target file 41 owns the real collector;
-# the sim grows a mock-feed loop then, wired to CORE_INGEST_URL)
+# collector-sim: the real collector package running its MockAdapter (the
+# mt5api adapter is Windows-only and decided by Phase 0 gate-04). Build context
+# is ./collector; see docker-compose.yml.
 FROM python:3.12-alpine
-CMD ["sleep", "infinity"]
+WORKDIR /app
+COPY pyproject.toml ./
+COPY collector/ ./collector/
+COPY config/ ./config/
+RUN pip install --no-cache-dir . && adduser -D -u 10001 collector
+USER collector
+ENTRYPOINT ["python", "-m", "collector.main", "--config", "config/feed-001.yaml"]

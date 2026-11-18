@@ -22,6 +22,7 @@ import (
 var controlPlaneTables = map[string]bool{
 	"users": true, "sessions": true,
 	"workspaces": true, "memberships": true, "projects": true,
+	"operator_staff": true, // OQ18 operator-staff roster; emails/user ids only, no payloads
 	"api_keys": true, "events": true,
 	"plans": true, "plan_versions": true, "subscriptions": true,
 	"payment_intents": true, "payment_events": true,

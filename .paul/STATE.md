@@ -11,29 +11,29 @@ about: "pricehub"
 See: .paul/PROJECT.md (updated 2026-11-15)
 
 **Core value:** VN fintech developers get broker-specific XAUUSD/BTCUSD quotes from many feeds through one API with per-quote provenance — without operating MT5 infrastructure — paying via VietQR/wallets.
-**Current focus:** Phase 6 Ops — plans 06-01/06-02/06-03 created (all before any apply, phase rule); 06-01 next
+**Current focus:** Milestone v0.1.0 complete — awaiting next milestone definition
 
 ## Current Position
 
-Milestone: v0.1 MVP Sandbox (v0.1.0)
-Phase: 6 of 7 (Ops, hardening & sandbox exit) — plans drafted, none applied
-Plan: 06-01 (alerting sidecar + runbooks + backup/restore drill) — next
-Status: All three Phase 6 plans created before any apply (phase rule); operator debt DEBT-001/009/027 still waiting (human-only, not blocking)
-Last activity: 2026-11-18 — Phase 6 kickoff (06-01/02/03 plans created; paul.toml/STATE.md updated)
+Milestone: v0.1 MVP Sandbox (v0.1.0) — ✅ complete 2026-11-18
+Phase: None active (all 7 phases complete)
+Plan: None
+Status: Milestone v0.1.0 complete — debt gate clear (0 overdue · 11 waiting · 20 done), security audit 0 crit/high/med (SEC-031 Low fixed inline), backup/restore drill PASS; ready for next milestone
+Last activity: 2026-11-18 — milestone close (MILESTONES.md entry, PROJECT.md evolved, ROADMAP reorganized + archived to .paul/milestones/0.1.0-ROADMAP.md, version 0.1.0)
 
 Progress:
-- Milestone: [█████░░░░░] 78% (16 of 25 plans unified; 25 of 25 planned)
+- Milestone: [██████████] 100% (22 of 22 plans unified; 7 of 7 phases complete)
 - Phase 3: [██████████] plans complete; sandbox live run = DEBT-009 (operator)
 - Phase 4: [██████████] plans complete; the working data plane E2E-verified end to end
 - Phase 5: [██████████] 100% (4 of 4 plans unified)
-- Phase 6: [░░░░░░░░░░] 0% (0 of 3 plans applied; 06-01 next)
+- Phase 6: [██████████] 100% (3 of 3 plans unified)
 
 ## Loop Position
 
 Current loop state:
 ```
-PLAN ──▶ APPLY ──▶ UNIFY
-  ✓        ☐        ☐     [06-01..06-03 drafted 2026-11-18; 06-01 next]
+○ ○ ○
+[Milestone v0.1.0 complete 2026-11-18 — ready for next: /paul:discuss-milestone or /paul:milestone]
 ```
 
 ## Accumulated Context
@@ -91,17 +91,9 @@ None yet (first plan not created).
 
 ## Session Continuity
 
-Last session: 2026-11-17/18 (D6 readiness review — operator invoked `/egm-review .paul/design/specs/pricehub.md implementation`)
-Stopped at: D6 COMPLETE — the full antagonistic loop ran 5 rounds (cap accepted under R-8) on the DetailedRange: every Blocker/Major fixed across rounds, settled nits declined, zero escalations/contests. Rulings recorded: D-019 (ponytail/caveman/context-budget standing), D-020 (Telegram-first alerts), D-021 (catalog = route_states + resolver; D-014 static wording superseded). DEBT-013(d) amended, DEBT-021 created (admin staff gate, webhook ack+signature, failover drill). Loop record: goldfish_review_report.md Stage 9 section + implementation_readiness_report.md
-Stopped at: Plans 05-01..05-04 created 2026-11-18 (all four before any apply, per the phase rule). Concurrent session clobbered this file's top blocks with stale pre-D6 content at 00:13 — restored here; its own SPECIAL-FLOWS addition (working-mode rows) kept. DEBT-020 (event:phase-05-plan, operator ruling on build-ahead OQ19) fired at planning and is surfaced to the operator — plans proceed under R-8, the row stays waiting.
-Next action: Phase 5 exit security review recorded (SECURITY-REVIEW-PHASE.md, guidance basis, incomplete on Windows validators; no Critical/High). Next: Phase 6 (billing backend / webhook ack + signature, DEBT-021(b)) or Phase 0 exit (operator evidence: DEBT-001/009). Commit untracked files (DEBT-022..026).
-Resume file: .paul/HANDOFF-2026-11-18.md
-Resume context:
-- PAUSED 2026-11-18T00:55 at the DEBT-020 operator gate — the four Phase 5 plans are drafted, nothing applied; see HANDOFF-2026-11-18.md
-- Mode standard (reflect cstack, learnings on, security_audit on profile standard); working-mode skills ponytail/caveman/context-budget standing (D-019, R-10); uxui preset applied by paul-plan (10 rows)
-- Round-5 blocker worth remembering: the built admin-plane check is provisional `AnyAdminRole` and gates nothing (every signup is an Owner) — DEBT-021(a); Phase 5 security-review input
-- Standing: R-8 auto-continue/auto-approve; auto_commit false — design-track + review work stays uncommitted on main by operator choice
-- Phase 0 exit still awaits operator evidence (DEBT-001)
+Last session: 2026-11-18 (Phase 6 apply: 06-01/06-02 unified earlier; 06-03 applied — see below)
+Stopped at: 06-03 UNIFY complete — reflect cstack at phase scope (06-01/02/03 SUMMARYs), LEARNINGS +2 (L-023 SQL temp-file, L-024 flip-after-proof), DEBT +2 artifact rows (DEBT-030/031), SUMMARY counts corrected from debt.py (0 overdue · 11 waiting · 20 done), ledger entry appended.
+Next action: /paul:discuss-milestone or /paul:milestone to define the next milestone.
 
 ---
 - UNIFIED 2026-11-18: 05-01 (scaffold + auth/consent + typed client + fixture); SECURITY-REVIEW-05-01 PASS; DEBT-014 discharged; artifact debt DEBT-022/23/24 added (UNIFIED != LANDED, 54 untracked files). Next: /paul-plan 05-02.
@@ -111,5 +103,13 @@ Resume context:
 - UNIFIED 2026-11-18: 05-03 (billing + checkout + SECURITY-REVIEW-05-03 PASS; M1/M2 correctness risks noted). Next: 05-04.
 
 - UNIFIED 2026-11-18: 05-04 (settings + admin + disclosure + OQ18 staff gate; phase 5 complete; reflect pass run, +5 learnings L-018..L-022). Next: phase exit security --full or Phase 6.
+
+- APPLIED 2026-11-18: 06-01 (alert sidecar cmd/alertbot + Telegram, runbooks 3am-incident/reconcile, backup.ps1 + restore.md; drill BLOCKED → DEBT-029).
+- APPLIED 2026-11-18: 06-02 (canary deploy.yml build→smoke→promote on v* tags, docker-compose.canary.yml, CI security job govulncheck+npm audit+gitleaks, govulncheck 14→11 stdlib allowlisted, a11y Playwright 0 violations).
+- APPLIED 2026-11-18: 06-03 (DEBT-011 reconcile wiring RECONCILE_INTERVAL + SweepExpired ticker in cmd/core; 0009 operator_staff user_id TEXT→UUID; admin_test 401 OQ18 fix + operator_staff allowlist; suite SUITE_FAIL=0; 13-ACCEPTANCE.md 8 §13 rows PASS; RISK-CLOSURE.md R1-R7 + docs/architecture.md; SECURITY-REVIEW-PHASE.md SEC-024..030; debt gate overdue=0; DEBT-011/027/029 discharged; backup/restore drill PASS). Next: UNIFY 06-03 → phase exit security --full.
+
+- UNIFIED 2026-11-18: 06-03 (reflect cstack phase scope; LEARNINGS L-023/L-024; DEBT-030/031 artifact rows; counts 0 overdue · 11 waiting · 20 done; R-11/D-023 caveman-for-.paul/ recorded). Phase 6 complete. Next: phase exit security --full.
+
+- MILESTONE COMPLETE 2026-11-18: v0.1 MVP Sandbox (v0.1.0) — 7 phases, 22 plans, 2026-11-15→2026-11-18; debt gate clear (0 overdue · 11 waiting · 20 done); security audit 0 crit/high/med (SEC-031 Low fixed); ROADMAP archived to .paul/milestones/0.1.0-ROADMAP.md; version 0.1.0 (PROJECT/ROADMAP/STATE/config).
 
 *STATE.md — Updated after every significant action*

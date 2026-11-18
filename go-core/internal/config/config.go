@@ -31,6 +31,7 @@ type Config struct {
 	SSEKeepalive         time.Duration // section 6 keep-alive interval
 	SSEIdleResend        time.Duration // section 6 idle re-send cap
 	SSESaturation        time.Duration // section 6 sustained-saturation window
+	ReconcileInterval    time.Duration // SweepExpired cadence, clamped 5-15 min (DEBT-011); 0 disables
 }
 
 // required returns the variables that must be present, bound to c's fields;
@@ -126,6 +127,25 @@ func Parse() (Config, error) {
 			return Config{}, fmt.Errorf("SSE_SATURATION_MS: %w", err)
 		}
 		c.SSESaturation = time.Duration(ms) * time.Millisecond
+	}
+	// Reconcile sweep cadence (DEBT-011): PLANNING degradation rules pin the
+	// expiry sweep between 5 and 15 minutes; 0 disables the sweep goroutine.
+	c.ReconcileInterval = 10 * time.Minute
+	if v := os.Getenv("RECONCILE_INTERVAL"); v != "" {
+		d, err := time.ParseDuration(v)
+		if err != nil {
+			return Config{}, fmt.Errorf("RECONCILE_INTERVAL: %w", err)
+		}
+		if d < 0 {
+			return Config{}, fmt.Errorf("RECONCILE_INTERVAL must be >= 0, got %s", d)
+		}
+		if d > 0 && d < 5*time.Minute {
+			d = 5 * time.Minute
+		}
+		if d > 15*time.Minute {
+			d = 15 * time.Minute
+		}
+		c.ReconcileInterval = d
 	}
 	if len(c.OAuthStateKey) < 32 {
 		return Config{}, errors.New("OAUTH_STATE_KEY must be at least 32 bytes")

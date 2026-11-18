@@ -11,24 +11,24 @@ source = "https://chrisai.cv/skool"
 [milestone]
 name = "v0.1 MVP Sandbox"
 version = "0.1.0"
-status = "in_progress"
+status = "complete"
 phases = 7
 
 [phase]
 number = 6
 name = "Ops, hardening & sandbox exit"
-status = "in_progress"
-plans_completed = 0
+status = "complete"
+plans_completed = 3
 
 [loop]
-position = "PLAN"
-plan = "06-01"
-plan_path = "phases/06-ops/06-01-PLAN.md"
+position = "UNIFY"
+plan = "06-03"
+plan_path = "phases/06-ops/06-03-PLAN.md"
 
 [satellite]
 groom = true
 
 [stats]
-total_plans = 21
+total_plans = 22
 total_phases = 0
-last_activity = "2026-11-18T20:45:00+07:00"
+last_activity = "2026-11-18T18:52:00+07:00"

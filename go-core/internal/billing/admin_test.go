@@ -54,6 +54,7 @@ func newAdminFixture(t *testing.T) *adminFixture {
 		"../../migrations/0003_api_keys_events.up.sql",
 		"../../migrations/0004_billing.up.sql",
 		"../../migrations/0005_billing_admin.up.sql",
+		"../../migrations/0009_operator_staff.up.sql",
 	} {
 		sql, err := os.ReadFile(f)
 		if err != nil {
@@ -86,6 +87,9 @@ func newAdminFixture(t *testing.T) *adminFixture {
 		t.Fatal(err)
 	}
 
+	// Admin plane is operator staff (OQ18): the fixtured admin sits in
+	// operator_staff so resolveAdmin returns RoleAdmin.
+	_, _ = pool.Exec(ctx, `INSERT INTO operator_staff (user_id) VALUES ($1)`, adminID)
 	resolveAdmin := func(r *http.Request) (authz.Role, error) {
 		sess, err := sessions.FromRequest(r.Context(), r)
 		if err != nil {
@@ -172,10 +176,12 @@ func TestAdminReconcile(t *testing.T) {
 		t.Fatal("queue empty")
 	}
 
-	// Non-admin denied (403 forbidden envelope).
+	// Non-admin denied (OQ18: non-staff at the admin plane resolves to an
+	// error, and RequireRole maps any resolver error to the 401
+	// unauthenticated envelope — denial must not leak role information).
 	rec = f.req("GET", "/v1/admin/reconcile-queue", f.devSid, "", "")
-	if rec.Code != http.StatusForbidden {
-		t.Errorf("dev queue: want 403, got %d", rec.Code)
+	if rec.Code != http.StatusUnauthorized {
+		t.Errorf("dev queue: want 401, got %d", rec.Code)
 	}
 
 	// No session: 401.

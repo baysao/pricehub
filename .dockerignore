@@ -1,0 +1,18 @@
+# Root build context is used by the dashboard image; keep it small.
+**/node_modules
+**/.next
+**/test-results
+**/__pycache__
+**/.pytest_cache
+**/.ruff_cache
+.git
+.dev
+.paul
+.taste-skill
+.freebuff
+.claude
+gate0
+docs
+ops
+.env
+.env.*

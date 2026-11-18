@@ -33,7 +33,10 @@ services:
     # no public ports: caddy fronts it on the docker network
 
   dashboard:
-    build: ../../dashboard
+    build:
+      # repo root: the build reads design-tokens.json next to dashboard/
+      context: ../..
+      dockerfile: dashboard/Dockerfile
     restart: unless-stopped
     env_file:
       - path: .env.prod

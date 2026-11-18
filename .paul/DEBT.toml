@@ -115,6 +115,7 @@ check = { type = "command", run = "grep -rl ime-safe-enter-submit .paul/phases/0
 id = "DEBT-011"
 title = "Reconcile-cron scheduling wiring: SweepExpired/ListReconcileQueue exist as functions (internal/billing/reconcile.go) but no cron path schedules them — wire the 5-15 min sweep into cmd/reconcile or core main before the sandbox exit (G4/CUJ 4 depend on it; ROADMAP 03-03's done-checkbox covers functions + admin queue only)"
 kind = "tech"
+status = "done"
 origin = "D5 zoom-out review (2026-11-17): reconcile-cron runtime unowned"
 owner = "agent"
 trigger = "phase:06"
@@ -305,6 +306,39 @@ kind = "artifact"
 origin = "06-01 task 4"
 owner = "owner"
 trigger = "event:kiri-engine-repaired"
-status = "open"
+status = "done"
 check = { type = "file_exists", path = ".paul/phases/06-ops/BACKUP-RESTORE-DRILL.md" }
-note = "Drill BLOCKED by engine: kiri WSL2 distro cannot resolve root user (WSL_E_USER_NOT_FOUND in kiri diag logs). Operator-level WSL repair needed (wsl --shutdown/--update or distro reinstall). backup.ps1 + restore.md written and statically verified; drill NOT executed - do not fabricate."
+note = "Drill EXECUTED 2026-11-18 under 06-03 after kiri engine repair: pg_dump ph-test-pg (31,066 bytes) -> ph_restore_scratch restore exit 0 -> row counts match (users 1/1, workspaces 1/1, payment_events 0/0, entitlements 0/0) -> login spot-check ok -> scratch dropped. Evidence: .paul/phases/06-ops/BACKUP-RESTORE-DRILL.md."
+
+
+[[debt]]
+id = "DEBT-030"
+title = "Commit .paul/phases/06-ops/ 06-03 docs: 06-03-PLAN, 06-03-SUMMARY, 13-ACCEPTANCE, RISK-CLOSURE, SECURITY-REVIEW-PHASE, BACKUP-RESTORE-DRILL"
+kind = "artifact"
+origin = "06-03 unify"
+owner = "owner"
+trigger = "event:first-commit"
+status = "done"
+check = { type = "file_exists", path = ".paul/phases/06-ops/06-03-SUMMARY.md" }
+
+
+[[debt]]
+id = "DEBT-031"
+title = "Commit 06-03 code + config: go-core (config.go, cmd/core/main.go, billing/admin_test.go, storage/policy_test.go, migrations/0009), 3 Dockerfiles, docker-compose.yml, ops/compose/docker-compose.prod.yml, .dockerignore, .env.example, .gitignore, docs/architecture.md, AGENTS.md, CLAUDE.md, scripts/dev.sh"
+kind = "artifact"
+origin = "06-03 unify"
+owner = "owner"
+trigger = "event:first-commit"
+status = "done"
+check = { type = "file_exists", path = "docs/architecture.md" }
+
+[[debt]]
+id = "DEBT-032"
+title = "Tag v0.1.0 after first commit of 06-03 (milestone work is UNIFIED but uncommitted; auto_commit=false standing — tag must point at the commit that lands it)"
+kind = "artifact"
+origin = "0.1.0 milestone complete"
+owner = "owner"
+trigger = "event:first-commit"
+status = "waiting"
+check = { type = "command", run = "git rev-parse -q --verify refs/tags/v0.1.0", expect_exit = 0 }
+note = "Run: git add -A; git commit -m 'milestone: land 06-03 ops exit'; git tag -a v0.1.0 -m 'v0.1 MVP Sandbox — 7 phases, 22 plans'. Auto_commit=false so the commit is operator-gated."
