@@ -9,6 +9,7 @@ import (
 	"log/slog"
 	"net/http"
 	"os"
+	"strings"
 	"time"
 
 	"github.com/golang-migrate/migrate/v4"
@@ -59,6 +60,31 @@ func main() {
 		os.Exit(1)
 	}
 	slog.Info("migrations applied")
+
+	// Operator-staff seeding (DEBT-027 / OQ18): comma-separated emails in
+	// OPERATOR_STAFF_EMAILS upsert existing users into operator_staff. Users
+	// must already exist (they sign in via OIDC first); unknown emails are
+	// logged and skipped, not created.
+	if emails := os.Getenv("OPERATOR_STAFF_EMAILS"); emails != "" {
+		for _, e := range strings.Split(emails, ",") {
+			e = strings.ToLower(strings.TrimSpace(e))
+			if e == "" {
+				continue
+			}
+			tag, err := pool.Exec(ctx, `INSERT INTO operator_staff (user_id)
+				SELECT id FROM users WHERE lower(email) = $1
+				ON CONFLICT (user_id) DO NOTHING`, e)
+			if err != nil {
+				slog.Error("operator staff seed", "email", e, "err", err.Error())
+				continue
+			}
+			if tag.RowsAffected() == 0 {
+				slog.Warn("operator staff seed: user not found (must sign in first)", "email", e)
+			} else {
+				slog.Info("operator staff seeded", "email", e)
+			}
+		}
+	}
 
 	mux := http.NewServeMux()
 	health.Mount(mux, pool, config.Complete)
